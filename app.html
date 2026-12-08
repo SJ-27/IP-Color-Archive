@@ -63,7 +63,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--fg);outline-off
 .switch:hover{border:0}
 .sqBtn{border-radius:8px;padding:.34rem .75rem}
 .galWrap{position:absolute;right:1rem;top:1rem;z-index:8}
-.stage:has(#wDesc:not([hidden])) .galWrap,.stage:has(#wDesc:not([hidden])) .galTag{opacity:0;pointer-events:none}
+.galWrap.off{display:none}
 .galWrap{transition:opacity .3s}
 .galWrap #galBtn{background:rgba(10,12,22,.72);backdrop-filter:blur(6px)}
 .pop.galPop{position:absolute;right:0;top:calc(100% + .5rem);width:15rem;padding:.6rem;gap:.2rem;z-index:30}
@@ -397,7 +397,7 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
     <div class="stage" id="stage">
       <button class="navArr l" id="navPrev" aria-label="이전 천체" hidden>‹</button><button class="navArr r" id="navNext" aria-label="다음 천체" hidden>›</button>
       <div class="galTag" id="galTag" hidden></div>
-      <div class="galWrap"><button class="sqBtn" id="galBtn" aria-expanded="false" aria-controls="galPop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg><span id="galLbl">다른 성단 구경하기</span></button><div class="pop galPop" id="galPop" hidden></div></div>
+      <div class="galWrap off"><button class="sqBtn" id="galBtn" aria-expanded="false" aria-controls="galPop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg><span id="galLbl">다른 성단 구경하기</span></button><div class="pop galPop" id="galPop" hidden></div></div>
       <canvas id="sky" aria-hidden="true"></canvas>
       <svg id="svg" viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet" role="img" aria-label="작품별 인상 천체 배치">
         <rect id="hit" x="-5000" y="-5000" width="11000" height="11000" fill="transparent"></rect>
@@ -742,7 +742,7 @@ Promise.all([fetch('data.json').then(r=>{if(!r.ok) throw new Error(r.status);ret
   document.getElementById('wDescB').innerHTML='<p class="none">관측 자료(data.json)를 불러오지 못했다. 같은 폴더에 data.json이 있는지 확인해 주세요.</p>';
 });
 function start(DATA){
-const GALS=DATA.galaxies||[], GAL=GALS.find(g=>decodeURIComponent(location.hash)==='#g='+g.key)||null;
+const SHOW_GAL=false, GALS=DATA.galaxies||[], GAL=SHOW_GAL&&GALS.find(g=>decodeURIComponent(location.hash)==='#g='+g.key)||null;
 const IPS=GAL?GAL.ips:DATA.ips, SITES=DATA.sites||['리뷰'];
 (()=>{const btn=document.getElementById('galBtn'), pop=document.getElementById('galPop'), tag=document.getElementById('galTag');
   if(!GALS.length){btn.parentNode.hidden=true;return}
@@ -975,7 +975,9 @@ function fitVB(){
   if(!state.zoomed){if(state.mapOver||!clusterMode()) goHome(); else clampMap()}
 }
 let CLG=[], ROOT=16;
-const remUnits=()=>{const r=stage.getBoundingClientRect(); return ROOT/Math.max(.01,Math.min(r.width/vb.w,r.height/vb.h))};
+let STR=null; const stageRect=()=>STR||(STR=stage.getBoundingClientRect());
+addEventListener('resize',()=>{STR=null});
+const remUnits=()=>{const r=stageRect(); return ROOT/Math.max(.01,Math.min(r.width/vb.w,r.height/vb.h))};
 function drawBg(){
   gBg.innerHTML=''; $('ringTop').innerHTML=''; CLG=[]; ORB=[];
   const zs=()=>vb.w/1000;
@@ -987,7 +989,7 @@ function drawBg(){
       const g=el('g',{class:'clg'});
       g.appendChild(el('circle',{r:o.rad-6,fill:'transparent',class:'clhit'}));
       o.pl.forEach(c=>g.appendChild(el('circle',{r:c.clOrb,fill:'none',stroke:c.pending?'#262C40':'#2A3149','stroke-width':.8,'stroke-dasharray':c.pending?'2 4':''})));
-      const t=el('text',{y:o.rad,'font-weight':700,fill:'#B9BED0','text-anchor':'middle','font-family':'Hahmlet, serif',class:'cltitle'}); t.textContent=o.ip.title; g.appendChild(t); RL.push({t,fs:1.06,dy:1});
+      const t=el('text',{y:o.rad,'font-weight':700,fill:'#B9BED0','text-anchor':'middle','font-family':'Wooju, sans-serif',class:'cltitle'}); t.textContent=o.ip.title; g.appendChild(t); RL.push({t,fs:1.06,dy:1});
       g.addEventListener('click',e=>{if(justDragged) return; e.stopPropagation(); if(state.mapOver){nearAt(o.x,o.y);touch();return} enterSystem(o.ip); touch()});
       g.addEventListener('pointerenter',()=>{tip.hidden=false;tip.textContent=state.mapOver?`${o.ip.title} 쪽으로 다가가기`:`${o.ip.title} 행성계로 들어가기`;tip.dataset.i='cl'+CL.indexOf(o)});
       g.addEventListener('pointerleave',()=>{tip.hidden=true});
@@ -1014,14 +1016,14 @@ function drawBg(){
     const glow=el('circle',{cx:SYS.cx,cy:SYS.cy,r:SYS.starR*2.6,fill:`url(#${gid})`}); glow.style.pointerEvents='none'; gBg.appendChild(glow);
     planets.forEach((c,i)=>{
       const rr=SYS.r0+i*SYS.gap, o=el('circle',{cx:SYS.cx,cy:SYS.cy,r:rr,fill:'none',stroke:'#2A3149','stroke-width':1}); gBg.appendChild(o); ORB.push({o,c});
-      const t=el('text',{x:SYS.cx+rr*Math.cos(-.5)+6,y:SYS.cy-rr*Math.sin(-.5)+14,fill:'#7C829A','font-family':'Noto Sans KR, sans-serif'});
+      const t=el('text',{x:SYS.cx+rr*Math.cos(-.5)+6,y:SYS.cy-rr*Math.sin(-.5)+14,fill:'#7C829A','font-family':'Wooju, sans-serif'});
       t.textContent=state.psort==='dist'?DIST[c.dist][0]:state.psort==='pos'?(c.col?'수집 중':`호평 ${c.pos}%`):String(c.year); gBg.appendChild(t); RL.push({t,fs:.76});
     });
     if(COMETS.some(c=>c.ip===ip)){let d='';for(let i=0;i<=80;i++){const p=cometPos(i/80*6.283);d+=(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)} gBg.appendChild(el('path',{d:d+'Z',fill:'none',stroke:'#2A3149','stroke-dasharray':'2 7'}))}
-    const t1=el('text',{class:'systitle',x:VB0.x+30,y:690,'font-weight':700,fill:'#ECEDF4','font-family':'Hahmlet, serif'}); t1.textContent=ip.title; gBg.appendChild(t1); RL.push({t:t1,fs:1.5});
-    const t2=el('text',{class:'systitle',x:VB0.x+30,y:720,fill:'#A3A8BC','font-family':'Noto Sans KR, sans-serif'}); t2.textContent=`${ip.origin} 원작 ${ip.oyear}, ${ip.subgenre||ip.genre||''}, 행성 ${planets.filter(c=>!c.col).length}개${planets.some(c=>c.col)?`, 수집 중 ${planets.filter(c=>c.col).length}개`:''}`; gBg.appendChild(t2); RL.push({t:t2,fs:.9});
+    const t1=el('text',{class:'systitle',x:VB0.x+30,y:690,'font-weight':700,fill:'#ECEDF4','font-family':'Wooju, sans-serif'}); t1.textContent=ip.title; gBg.appendChild(t1); RL.push({t:t1,fs:1.5});
+    const t2=el('text',{class:'systitle',x:VB0.x+30,y:720,fill:'#A3A8BC','font-family':'Wooju, sans-serif'}); t2.textContent=`${ip.origin} 원작 ${ip.oyear}, ${ip.subgenre||ip.genre||''}, 행성 ${planets.filter(c=>!c.col).length}개${planets.some(c=>c.col)?`, 수집 중 ${planets.filter(c=>c.col).length}개`:''}`; gBg.appendChild(t2); RL.push({t:t2,fs:.9});
   }
-  const K=remUnits(); RL.forEach(o=>o.t.style.fontSize=(o.fs*K).toFixed(2)+'px');
+  const K=remUnits(); setFS(K);
 }
 const REFS=ITEMS.map((c,i)=>{
   const ref=buildChip(gChips,c,'c'+i);
@@ -1105,7 +1107,7 @@ function revText(r,cut){
   o+=esc(t.slice(i,lim)); return lim<t.length?o+'… <u class="more">더 보기</u>':o}
 const revRows=(list,rest=0)=>`<ul class="rlist">${list.map(r=>`<li${r.pro?' class="pro"':''}><button data-r="${r.id}" title="${esc(r.text)}">${emoShape(r,15)}<span>${proBy(r)}${revText(r,true)}${r.orig?` <em class="trn">(${r.lang}에서 번역됨)</em>`:''}${r.ox?`<i class="oxt">${r.ox}</i>`:''}</span></button></li>`).join('')}${rest>0?`<li class="rest">대표 반응 ${list.length}건만 보여 줍니다. 그 외 댓글 ${rest.toLocaleString()}건</li>`:''}</ul>`;
 const hookRevs=p=>p.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{openReview(REVIEW.get(b.dataset.r));touch()}));
-function hookThumb(p){p.querySelectorAll('button.thumb').forEach(b=>{
+function hookThumb(p){if(!(window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','1/1'))) requestAnimationFrame(()=>p.querySelectorAll('.thumb').forEach(t=>{t.style.height=Math.round(t.offsetWidth*(t.classList.contains('sq')?1:4/3))+'px'}));p.querySelectorAll('button.thumb').forEach(b=>{
   const im=b.querySelector('img'), fit=()=>{if(!im.naturalWidth) return; const r=Math.min(4/3,Math.max(1,im.naturalHeight/im.naturalWidth)); b.style.aspectRatio=`1 / ${r.toFixed(3)}`};
   if(im.complete) fit(); else im.addEventListener('load',fit,{once:true});
   b.addEventListener('click',e=>{e.stopPropagation(); lastFocus=b; card.classList.add('wide');
@@ -1534,8 +1536,10 @@ document.addEventListener('fullscreenchange',()=>fsBtn.setAttribute('aria-presse
 const carTrack=$('carTrack'), CAR_W=68;
 carTrack.innerHTML=[0,1,2].map(k=>IPS.map((ip,i)=>`<button class="ci" data-i="${i}"${k===1?'':' tabindex="-1" aria-hidden="true"'}><b>${ip.title}</b></button>`).join('')).join('');
 const carEls=[...carTrack.children], NI=IPS.length; let carX=0, carVel=0, carTgtI=0, carDrag=null, carMoved=false;
-const carC=j=>carEls[j].offsetLeft+carEls[j].offsetWidth/2;
-const carSet=()=>carEls[NI].offsetLeft-carEls[0].offsetLeft;
+let carCache=null, carCur=-1, carTx='';
+const carC=j=>{if(!carCache) carCache=carEls.map(e=>e.offsetLeft+e.offsetWidth/2); return carCache[j]};
+const carSet=()=>carC(NI)-carC(0);
+addEventListener('resize',()=>{carCache=null}); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{carCache=null});
 function carNear(i){let best=NI+i,d=1e9; for(const k of [0,1,2]){const j=k*NI+i, e=Math.abs(carC(j)-carX); if(e<d){d=e;best=j}} return best}
 function carGo(id){const i=IPS.findIndex(x=>x.id===id); if(i<0) return; carTgtI=i; carVel=0}
 $('sysCar').addEventListener('pointerdown',e=>{carDrag={x:e.clientX,p:carX,t:performance.now(),lx:e.clientX}; carMoved=false; carTgtI=null; e.stopPropagation()});
@@ -1545,8 +1549,9 @@ $('sysCar').addEventListener('wheel',e=>{e.preventDefault(); e.stopPropagation()
 carTrack.addEventListener('click',e=>{const b=e.target.closest('.ci'); if(!b||carMoved) return; const ip=IPS[+b.dataset.i]; setSysIp(ip.id); carGo(ip.id); touch()});
 let carInit=false;
 function carFrame(dt){
-  if(!carEls[0].offsetWidth) return;
-  const W=carSet();
+  if(state.view!=='sys') {carCur=-1; return}
+  if(!carCache&&!carEls[0].offsetWidth) return;
+  const W=carSet(); if(!W) {carCache=null; return}
   if(!carInit){carX=carC(NI+Math.max(0,IPS.findIndex(x=>x.id===state.sysIp))); carInit=true}
   if(!carDrag){
     if(carTgtI!=null){const t=carC(carNear(carTgtI)); carX+=(t-carX)*Math.min(1,dt*6); if(Math.abs(t-carX)<.3) carX=t}
@@ -1554,8 +1559,8 @@ function carFrame(dt){
   }
   const lo=carC(NI)-W/2, hi=lo+W;
   if(carX<lo){carX+=W; if(carDrag) carDrag.p+=W} else if(carX>=hi){carX-=W; if(carDrag) carDrag.p-=W}
-  carTrack.style.transform=`translateX(${(-carX).toFixed(1)}px)`;
-  const cur=IPS.findIndex(x=>x.id===state.sysIp); carEls.forEach((e,j)=>e.classList.toggle('on',j%NI===cur));
+  const tx=`translateX(${(-carX).toFixed(1)}px)`; if(tx!==carTx){carTx=tx; carTrack.style.transform=tx}
+  const cur=IPS.findIndex(x=>x.id===state.sysIp); if(cur!==carCur){carCur=cur; carEls.forEach((e,j)=>e.classList.toggle('on',j%NI===cur))}
 }
 let drag=null, justDragged=false;
 const LIM=()=>{if(clusterMode()){const f=(k,W)=>{const lo=OVER[k],hi=OVER[k]+OVER[W]-vbT[W];return hi<lo?[(lo+hi)/2,(lo+hi)/2]:[lo,hi]},[x0,x1]=f('x','w'),[y0,y1]=f('y','h');return {x0,x1,y0,y1}} return {x0:VB0.x-320,x1:VB0.x+320,y0:VB0.y-220,y1:VB0.y+220}};
@@ -1735,7 +1740,7 @@ function sizeSky(){
   stars=Array.from({length:n},(_,i)=>({x:rnd(i+.13)*r.width,y:rnd(i+.71)*r.height,s:.35+Math.pow(rnd(i+.37),3)*1.6,p:rnd(i+.93)*6.28,w:.4+rnd(i+.55)*1.6,c:rnd(i+.21)<.15?'200,215,255':rnd(i+.21)>.92?'255,226,200':'236,237,244'}));
 }
 function drawSky(t){
-  const r=stage.getBoundingClientRect(); sctx.clearRect(0,0,r.width,r.height);
+  const r=stageRect(); sctx.clearRect(0,0,r.width,r.height);
   const px=(vb.x+vb.w/2-500)*.03, py=(vb.y+vb.h/2-375)*.03;
   for(const s of stars){
     const a=.18+.6*(.5+.5*Math.sin(t*s.w+s.p));
@@ -1745,10 +1750,13 @@ function drawSky(t){
   }
 }
 let resizeT=0;
-new ResizeObserver(()=>{ROOT=parseFloat(getComputedStyle(document.documentElement).fontSize)||16; sizeSky(); clearTimeout(resizeT); resizeT=setTimeout(()=>{fitVB(); if(state.view==='sys') setupSystem(); drawBg()},120)}).observe(stage);
+new ResizeObserver(()=>{STR=null; ROOT=parseFloat(getComputedStyle(document.documentElement).fontSize)||16; sizeSky(); clearTimeout(resizeT); resizeT=setTimeout(()=>{fitVB(); if(state.view==='sys') setupSystem(); drawBg()},120)}).observe(stage);
 const spd=c=>{const d=Math.min(1,Math.abs(c.pos-50)/50); return (c.pos>=50?1:-1)*(.012+.988*Math.pow(d,1.6))};
-let lastTs=0, sf=1, fno=0;
+let lastTs=0, sf=1, fno=0, fsRL=null, fsK=0, fsN=0, lastVB='';
+const LITE=/Web0S|webOS|SmartTV|NetCast/i.test(navigator.userAgent)||/[?&]lite\b/.test(location.search);
+function setFS(K){if(RL===fsRL&&K===fsK&&RL.length===fsN) return; fsRL=RL; fsK=K; fsN=RL.length; RL.forEach(o=>o.t.style.fontSize=(o.fs*K).toFixed(2)+'px')}
 function frame(ts){
+  if(LITE&&ts-lastTs<31){requestAnimationFrame(frame);return}
   const t=reduce?0:ts/1000, dt=Math.min(.05,(ts-lastTs)/1000||0); lastTs=ts;
   const wantStop=reduce||!!state.sel||(state.view==='map'&&state.layout==='ring'&&false);
   sf+=((wantStop?0:1)-sf)*Math.min(1,dt*2.5);
@@ -1760,14 +1768,14 @@ function frame(ts){
       const pf=(1-o.z)*.12; o.px=o.x+ccx*pf; o.py=o.y+ccy*pf;
       o.pl.forEach(c=>{c.clAng+=spd(c)*1.2*dt*sf}); if(o.star&&!o.star.pending){o.star.clRot=(o.star.clRot||0)-spd(o.star)*120*dt*sf}});
     CLG.forEach(({g,o})=>{g.setAttribute('transform',`translate(${o.px.toFixed(1)} ${o.py.toFixed(1)}) scale(${o.ds.toFixed(3)})`); g.setAttribute('opacity',o.op.toFixed(2))}); RL.forEach(o=>{if(o.dy) o.t.setAttribute('y',(o.t.__r||(o.t.__r=+o.t.getAttribute('y')))+o.fs*K*.9)});
-    RL.forEach(o=>o.t.style.fontSize=(o.fs*K).toFixed(2)+'px');
+    setFS(K);
   } else if(state.view==='map'){
     for(let k=1;k<=6;k++) phase[k]+=OMEGA(k)*dt*sf;
     placeRingMags();
     const ref=(state.sel&&state.sel.ring)||6; let dd=phase[ref]-labPhase; dd=Math.atan2(Math.sin(dd),Math.cos(dd)); labPhase+=dd*Math.min(1,dt*3);
-    RL.forEach(o=>o.t.style.fontSize=(o.fs*K).toFixed(2)+'px');
+    setFS(K);
   } else {
-    RL.forEach(o=>o.t.style.fontSize=(o.fs*K).toFixed(2)+'px');
+    setFS(K);
     const so=ITEMS.find(c=>c.origin&&c.ip.id===state.sysIp);
     if(so&&!so.pending) starRot-=dt*sf*40*spd(so);
     if(state.sel&&state.sel.origin){const tg=Math.round(starRot/360)*360; starRot+=(tg-starRot)*Math.min(1,dt*3)}
@@ -1795,7 +1803,7 @@ function frame(ts){
   if(state.sel&&state.zoomed) zoomFor(state.sel);
   const k=reduce?1:Math.min(1,dt*3.2);
   vb.x+=(vbT.x-vb.x)*k; vb.y+=(vbT.y-vb.y)*k; vb.w+=(vbT.w-vb.w)*k; vb.h+=(vbT.h-vb.h)*k;
-  svg.setAttribute('viewBox',`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`);
+  const vbs=`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`; if(vbs!==lastVB){lastVB=vbs; svg.setAttribute('viewBox',vbs)}
   ITEMS.forEach((c,i)=>{
     const ref=REFS[i];
     let tg=null;
@@ -1828,7 +1836,7 @@ function frame(ts){
   });
   stage.classList.toggle('sel',!!state.sel);
   carFrame(dt);
-  if(!reduce&&(fno++&1)===0) drawSky(t); else if(reduce&&fno++===0) drawSky(0);
+  if(!reduce&&(fno++&(LITE?3:1))===0) drawSky(t); else if(reduce&&fno++===0) drawSky(0);
   requestAnimationFrame(frame);
 }
 sizeSky(); fitVB(); setupSystem(); syncPressed(); carGo(state.sysIp); setView(); Object.assign(vb,vbT); summary(); requestAnimationFrame(frame);
