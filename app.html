@@ -697,6 +697,8 @@ function buildChip(parent,c,uid,big){
   return {body,accr,g,geo,cpp,base,miss,blobs,edge,ring,halo,lab,lab2,fade,stain,crack,debris,debG,aura,lg,hitG,glG,rim,shade,shG,sp:[],hasDeb:(c.marks||[]).some(m=>m.k==='debris')};
 }
 let LPX=1;
+const FPSQ=+((location.search.match(/[?&]fps=(\d+)/)||[])[1]||0);
+let LIV=FPSQ?1000/FPSQ-2:31, lAvg=33;
 function liteImg(ref,c,Rb,on){
   if(!on){if(ref.imOn){ref.imOn=false; ref.body.removeAttribute('display'); ref.img.setAttribute('display','none')} ref.imK=''; return}
   const px=Math.min(3,Math.max(1,LPX*(window.devicePixelRatio||1))), key=Rb+'|'+px.toFixed(1);
@@ -1780,7 +1782,8 @@ const spd=c=>{const d=Math.min(1,Math.abs(c.pos-50)/50); return (c.pos>=50?1:-1)
 let lastTs=0, sf=1, fno=0, fsRL=null, fsK=0, fsN=0, lastVB='';
 function setFS(K){if(RL===fsRL&&K===fsK&&RL.length===fsN) return; fsRL=RL; fsK=K; fsN=RL.length; RL.forEach(o=>o.t.style.fontSize=(o.fs*K).toFixed(2)+'px')}
 function frame(ts){
-  if(LITE&&ts-lastTs<31){requestAnimationFrame(frame);return}
+  if(LITE&&ts-lastTs<LIV){requestAnimationFrame(frame);return}
+  if(LITE&&lastTs&&!FPSQ&&ts>8000){lAvg=lAvg*.96+Math.min(200,ts-lastTs)*.04; if(lAvg>46&&LIV<40) LIV=48}
   const t=reduce?0:ts/1000, dt=Math.min(.05,(ts-lastTs)/1000||0); lastTs=ts;
   const wantStop=reduce||!!state.sel||(state.view==='map'&&state.layout==='ring'&&false);
   sf+=((wantStop?0:1)-sf)*Math.min(1,dt*2.5);

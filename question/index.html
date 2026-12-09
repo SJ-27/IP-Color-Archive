@@ -1459,5 +1459,6 @@ function frame(t){
 }
 size(); seed(); addEventListener('resize',size); requestAnimationFrame(frame);
 </script>
+<script>(()=>{if(!/github\.io$/.test(location.hostname))return;const B=new URL('../',location.href);if('serviceWorker' in navigator)navigator.serviceWorker.register(new URL('sw.js',B).href,{scope:B.pathname}).catch(()=>{});let v0=null;const chk=()=>fetch(new URL('version.json?t='+Date.now(),B).href,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const v=String(j['question'])+'|'+String(j.all);if(v0===null)v0=v;else if(v!==v0)location.reload()}).catch(()=>{});chk();setInterval(chk,60000)})();</script>
 </body>
 </html>
