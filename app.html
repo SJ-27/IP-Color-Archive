@@ -1756,15 +1756,14 @@ function dmgKeys(c){
   if((c.glints||[]).length){const gi=c.glints.reduce((b,g,i)=>g.sev>c.glints[b].sev?i:b,0); d.splice(1,0,'g'+gi)}
   return d;
 }
-const sky=$('sky'), sctx=sky.getContext('2d'); let stars=[];
+const sky=$('sky'), sctx=sky.getContext('2d'); let stars=[], skyK='';
 function sizeSky(){
-  const r=stage.getBoundingClientRect(), d=Math.min(2,devicePixelRatio||1);
+  const r=stage.getBoundingClientRect(), d=LITE?1:Math.min(2,devicePixelRatio||1); skyK='';
   sky.width=Math.round(r.width*d); sky.height=Math.round(r.height*d); sctx.setTransform(d,0,0,d,0,0);
   links.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
   const n=Math.round(r.width*r.height/2600);
   stars=Array.from({length:n},(_,i)=>({x:rnd(i+.13)*r.width,y:rnd(i+.71)*r.height,s:.35+Math.pow(rnd(i+.37),3)*1.6,p:rnd(i+.93)*6.28,w:.4+rnd(i+.55)*1.6,c:rnd(i+.21)<.15?'200,215,255':rnd(i+.21)>.92?'255,226,200':'236,237,244'}));
 }
-let skyK='';
 function drawSky(t){
   const r=stageRect(); const px=(vb.x+vb.w/2-500)*.03, py=(vb.y+vb.h/2-375)*.03;
   if(LITE){const k=`${Math.round(px)} ${Math.round(py)} ${r.width} ${r.height}`; if(k===skyK) return; skyK=k; t=0}
