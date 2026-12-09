@@ -142,7 +142,7 @@ svg :focus,svg :focus-visible{outline:none}
 @keyframes wflash{0%{box-shadow:0 0 0 1.5px rgba(255,231,168,0),0 10px 28px rgba(0,0,0,.4)}22%{box-shadow:0 0 0 1.5px rgba(255,231,168,.95),0 0 26px rgba(255,214,130,.45)}100%{box-shadow:0 0 0 1.5px rgba(255,231,168,0),0 10px 28px rgba(0,0,0,.4)}}
 button.thumb{padding:0;cursor:zoom-in;font:inherit}
 .fullimg{display:block;max-width:100%;max-height:72vh;margin:0 auto;border-radius:8px}
-.accr{fill:none;stroke:rgba(255,231,168,.55);transform-box:fill-box;transform-origin:center;animation:accr 36s linear infinite}
+.accr{fill:none;stroke:rgba(255,231,168,.55);transform-box:fill-box;transform-origin:center;animation:accr 36s linear infinite} .lite .accr{animation:none}
 @keyframes accr{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.accr{animation:none}}
 .collhud{position:absolute;right:1.15rem;top:1rem;z-index:7;font-size:var(--f4);color:#E8EAF2;pointer-events:none;white-space:nowrap;line-height:1.5}
@@ -449,7 +449,10 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
   <div class="card" role="dialog" aria-modal="true" aria-label="상세" id="card"></div>
 </div>
 
-<script>const NS='http://www.w3.org/2000/svg';
+<script>const LITE=/Web0S|webOS|SmartTV|NetCast/i.test(navigator.userAgent)||/[?&]lite\b/.test(location.search);
+const grayOf=c=>{const m=String(c).match(/[\d.]+/g)||[0,0,50], h=+m[0]/360, sa=+m[1]/100, l=+m[2]/100, q=l<.5?l*(1+sa):l+sa-l*sa, p=2*l-q, f=t=>{t=(t+1)%1; return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p}, y=Math.round(255*(.3*f(h+1/3)+.59*f(h)+.11*f(h-1/3))); return `rgb(${y},${y},${y})`};
+if(LITE) document.documentElement.classList.add('lite');
+const NS='http://www.w3.org/2000/svg';
 const TCOL={짜증:'#F19C96',불편:'#E5643C',분노:'#B3202F',호응:'#FCDDA0',열광:'#F59A12',흥미:'#FBF7B4',재미:'#FAF06A',통쾌:'#FFEE00',안정감:'#7DBE3C',기대:'#A6DCF2',참신함:'#0EA2C4',여운:'#9DB8EE',실망:'#3F6FC8',허탈:'#22397A',우려:'#C7B5EC',긴장:'#8A5BC8',공포:'#4A2382',설렘:'#EC5F86',무난함:'#CDCFD5',향수:'#C49A8E',지루함:'#5C5F68'};
 const HUES={hot:{c:'#F59A12',n:'열광',full:'호응/열광',sh:'c'},fun:{c:'#FAF06A',n:'재미',full:'흥미/재미/통쾌',sh:'c'},fresh:{c:'#0EA2C4',n:'참신함',full:'기대/참신함',sh:'c'},flutter:{c:'#EC5F86',n:'설렘',sh:'c'},
   calm:{c:'#7DBE3C',n:'안정감',sh:'s'},nost:{c:'#C49A8E',n:'향수',sh:'s'},blue:{c:'#9DB8EE',n:'여운',sh:'s'},
@@ -668,18 +671,18 @@ function buildChip(parent,c,uid,big){
   defs.appendChild(lg);
   const base=el('path',{fill:`url(#lg${uid})`,'fill-rule':'evenodd'}); body.appendChild(base);
   const blobs=[];
-  const fade=el('g'); for(let j=0;j<10;j++){const f=el('path',{fill:'#808080'}); f.style.mixBlendMode='saturation'; fade.appendChild(f)} body.appendChild(fade);
+  const fade=el('g'), fgray=LITE?grayOf(main):'#808080'; for(let j=0;j<10;j++){const f=el('path',{fill:fgray}); if(!LITE) f.style.mixBlendMode='saturation'; fade.appendChild(f)} body.appendChild(fade);
   const stain=el('path',{fill:'#000'}); body.appendChild(stain);
   const crack=el('path',{fill:'none',stroke:'#05060A','stroke-linecap':'round','stroke-linejoin':'round'}); body.appendChild(crack);
   const shG=el('radialGradient',{id:'sh'+uid,gradientUnits:'userSpaceOnUse'});
   [[0,0],[.5,0],[1,.72]].forEach(([o,a])=>shG.appendChild(el('stop',{offset:o,'stop-color':'#03040A','stop-opacity':a}))); defs.appendChild(shG);
-  const shade=el('circle',{fill:`url(#sh${uid})`}); shade.style.pointerEvents='none'; body.appendChild(shade); const glG=el('g',{fill:'#FFF8E2',stroke:'#FFF8E2'}); glG.style.pointerEvents='none'; body.appendChild(glG);
+  const shade=el('circle',{fill:`url(#sh${uid})`}); shade.style.pointerEvents='none'; const shWrap=LITE?el('g',{'clip-path':`url(#cp${uid})`}):null; (shWrap||body).appendChild(shade); const glG=el('g',{fill:'#FFF8E2',stroke:'#FFF8E2'}); glG.style.pointerEvents='none'; body.appendChild(glG);
   const miss=el('path',{fill:'#05060A','fill-opacity':'.88'}); miss.style.pointerEvents='none'; body.appendChild(miss);
   if(c.few) body.setAttribute('opacity','.55');
-  geo.appendChild(body);
+  geo.appendChild(body); if(shWrap){shWrap.style.pointerEvents='none'; geo.appendChild(shWrap)}
   const edge=el('path',{class:'edge',fill:'transparent','fill-rule':'evenodd',stroke:'rgba(255,255,255,.22)','stroke-width':big?1.2:.8}); geo.appendChild(edge);
   const debG=el('g'), debris=el('path',{fill:'#C9CCDA'}); debG.appendChild(debris); debG.style.pointerEvents='none'; geo.appendChild(debG);
-  const rim=el('path',{fill:'none',stroke:'#DDEBFF','stroke-width':big?1.6:.9,opacity:0}); rim.style.pointerEvents='none'; rim.style.filter='drop-shadow(0 0 4px rgba(200,225,255,.9))'; geo.insertBefore(rim,debG);
+  const rim=el('path',{fill:'none',stroke:'#DDEBFF','stroke-width':big?1.6:.9,opacity:0}); rim.style.pointerEvents='none'; if(!LITE) rim.style.filter='drop-shadow(0 0 4px rgba(200,225,255,.9))'; geo.insertBefore(rim,debG);
   const hitG=el('g',{class:'hitG'}); if(!big) hitG.setAttribute('display','none'); geo.appendChild(hitG);
   const fire=e=>{const h=e.target.closest('.hit'); if(!h) return; e.stopPropagation(); e.preventDefault(); if(window.showDamage) window.showDamage(c,h.dataset.k,big)};
   hitG.addEventListener('click',fire); hitG.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ') fire(e)});
@@ -691,7 +694,24 @@ function buildChip(parent,c,uid,big){
   const halo=el('circle',{class:'halo','stroke-width':1.2,display:'none'}); g.appendChild(halo);
   const lab=el('text',{class:'lab'}); g.appendChild(lab); const lab2=el('text',{class:'lab yr'}); g.appendChild(lab2);
   parent.appendChild(g);
-  return {accr,g,geo,cpp,base,miss,blobs,edge,ring,halo,lab,lab2,fade,stain,crack,debris,debG,aura,lg,hitG,glG,rim,shade,shG,sp:[],hasDeb:(c.marks||[]).some(m=>m.k==='debris')};
+  return {body,accr,g,geo,cpp,base,miss,blobs,edge,ring,halo,lab,lab2,fade,stain,crack,debris,debG,aura,lg,hitG,glG,rim,shade,shG,sp:[],hasDeb:(c.marks||[]).some(m=>m.k==='debris')};
+}
+let LPX=1;
+function liteImg(ref,c,Rb,on){
+  if(!on){if(ref.imOn){ref.imOn=false; ref.body.removeAttribute('display'); ref.img.setAttribute('display','none')} ref.imK=''; return}
+  const px=Math.min(3,Math.max(1,LPX*(window.devicePixelRatio||1))), key=Rb+'|'+px.toFixed(1);
+  if(ref.imK===key) return; ref.imK=key; const tok=ref.imT=(ref.imT||0)+1;
+  const S=Rb*1.5, W=Math.max(2,Math.ceil(2*S*px)), defs=ref.g.querySelector('defs');
+  const src=`<svg xmlns="${NS}" width="${W}" height="${W}" viewBox="${-S} ${-S} ${2*S} ${2*S}">${defs?defs.outerHTML:''}${ref.body.outerHTML.replace(/ display="none"/,'')}</svg>`;
+  const im=new Image();
+  im.onload=()=>{
+    if(tok!==ref.imT||ref.imK!==key) return;
+    let href;
+    try{const cv=document.createElement('canvas'); cv.width=cv.height=W; cv.getContext('2d').drawImage(im,0,0,W,W); href=cv.toDataURL()}catch(e){href=im.src}
+    if(!ref.img){ref.img=el('image',{preserveAspectRatio:'none'}); ref.img.style.pointerEvents='none'; ref.geo.insertBefore(ref.img,ref.body.nextSibling)}
+    ref.img.setAttribute('href',href); ref.img.setAttribute('x',-S); ref.img.setAttribute('y',-S); ref.img.setAttribute('width',2*S); ref.img.setAttribute('height',2*S);
+    ref.img.removeAttribute('display'); ref.body.setAttribute('display','none'); ref.imOn=true};
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);
 }
 function drawChip(ref,c,cx,cy,R,t,N,rot,breath){
   const Rb=Math.max(.5,Math.round(R*2)/2);
@@ -705,7 +725,7 @@ function drawChip(ref,c,cx,cy,R,t,N,rot,breath){
     const o=overlay(c,0,0,Rb);
     [...ref.fade.children].forEach((f,j)=>{f.setAttribute('d',o.fadeL[j]);f.setAttribute('opacity',(o.fadeOp*.17).toFixed(2))});
     ref.glG.innerHTML=''; ref.sp=glintSpots(c,Rb).map(q=>{const e=el('path',{d:spotPath(q),'stroke-width':q.t==='a'?Math.max(.3,q.s*.22):0,'stroke-linecap':'round'}); ref.glG.appendChild(e); return {e,ph:q.ph,dim:q.dim}});
-    ref.shine=!(c.glints||[]).length&&c.pos>=80&&!c.pending; ref.rim.setAttribute('d','');
+    ref.shine=!(c.glints||[]).length&&c.pos>=80&&!c.pending; ref.rim.setAttribute('d',''); if(LITE){ref.sp.forEach(q=>q.e.setAttribute('opacity',q.dim?.3:.6)); ref.lg.setAttribute('gradientTransform',`rotate(${((c.seed*40)%360).toFixed(1)})`); if(ref.shine) ref.rim.setAttribute('opacity','.35')}
     ref.shade.setAttribute('r',Rb*1.4); ref.shG.setAttribute('r',Rb*2.1);
     ref.stain.setAttribute('d',o.stain); ref.crack.setAttribute('d',o.crack); ref.crack.setAttribute('stroke-width',o.crackW);
     ref.debris.setAttribute('d',o.debris);
@@ -714,15 +734,18 @@ function drawChip(ref,c,cx,cy,R,t,N,rot,breath){
   }
   const sc=(breath||1)*R/Rb;
   ref.geo.setAttribute('transform',`translate(${cx.toFixed(1)} ${cy.toFixed(1)})${rot?` rotate(${rot.toFixed(2)})`:''}${Math.abs(sc-1)>.002?` scale(${sc.toFixed(3)})`:''}`);
+  if(!LITE){
   for(const b of ref.blobs){const a=t*.35*(b.j?-1:1)+c.seed+b.j*2.4; b.ci.setAttribute('cx',(Rb*.55*Math.cos(a)).toFixed(1)); b.ci.setAttribute('cy',(Rb*.55*Math.sin(a*1.1)).toFixed(1)); b.ci.setAttribute('r',(Rb*(.7+1.1*b.w)).toFixed(1))}
   ref.lg.setAttribute('gradientTransform',`rotate(${((t*6+c.seed*40)%360).toFixed(1)})`);
   if(ref.hasDeb){ref.debRot=(t*14)%360; const tr=`rotate(${ref.debRot.toFixed(1)})`; ref.debG.setAttribute('transform',tr); if(ref.debHit) ref.debHit.setAttribute('transform',tr)}
   for(const q of ref.sp) q.e.setAttribute('opacity',((q.dim?.55:1)*Math.pow(.5+.5*Math.sin(t*1.8+q.ph),3)).toFixed(2));
   if(ref.shine) ref.rim.setAttribute('opacity',(.25+.2*Math.sin(t*1.3+c.seed)).toFixed(2));
+  }
   const L=lightFor?lightFor(c):null;
   if(L){const dx=L.x-cx, dy=L.y-cy, dl=Math.hypot(dx,dy)||1, r0=(rot||0)*Math.PI/180, ux=(dx*Math.cos(-r0)-dy*Math.sin(-Math.PI*0+r0))/dl, uy=(dx*Math.sin(-r0)+dy*Math.cos(r0))/dl;
     ref.shade.setAttribute('display','inline'); ref.shG.setAttribute('cx',(ux*Rb*.9).toFixed(1)); ref.shG.setAttribute('cy',(uy*Rb*.9).toFixed(1)); ref.shG.setAttribute('fx',(ux*Rb*.9).toFixed(1)); ref.shG.setAttribute('fy',(uy*Rb*.9).toFixed(1))}
   else ref.shade.setAttribute('display','none');
+  if(LITE) liteImg(ref,c,Rb,N<420);
 }
 function missPath(f,r){const a0=-Math.PI/2+f*2*Math.PI, a1=Math.PI*1.5, big=(a1-a0)>Math.PI?1:0;
   return `M0 0L${(r*Math.cos(a0)).toFixed(2)} ${(r*Math.sin(a0)).toFixed(2)}A${r} ${r} 0 ${big} 1 0 ${-r}Z`}
@@ -1739,9 +1762,11 @@ function sizeSky(){
   const n=Math.round(r.width*r.height/2600);
   stars=Array.from({length:n},(_,i)=>({x:rnd(i+.13)*r.width,y:rnd(i+.71)*r.height,s:.35+Math.pow(rnd(i+.37),3)*1.6,p:rnd(i+.93)*6.28,w:.4+rnd(i+.55)*1.6,c:rnd(i+.21)<.15?'200,215,255':rnd(i+.21)>.92?'255,226,200':'236,237,244'}));
 }
+let skyK='';
 function drawSky(t){
-  const r=stageRect(); sctx.clearRect(0,0,r.width,r.height);
-  const px=(vb.x+vb.w/2-500)*.03, py=(vb.y+vb.h/2-375)*.03;
+  const r=stageRect(); const px=(vb.x+vb.w/2-500)*.03, py=(vb.y+vb.h/2-375)*.03;
+  if(LITE){const k=`${Math.round(px)} ${Math.round(py)} ${r.width} ${r.height}`; if(k===skyK) return; skyK=k; t=0}
+  sctx.clearRect(0,0,r.width,r.height);
   for(const s of stars){
     const a=.18+.6*(.5+.5*Math.sin(t*s.w+s.p));
     sctx.fillStyle=`rgba(${s.c},${a.toFixed(2)})`;
@@ -1753,7 +1778,6 @@ let resizeT=0;
 new ResizeObserver(()=>{STR=null; ROOT=parseFloat(getComputedStyle(document.documentElement).fontSize)||16; sizeSky(); clearTimeout(resizeT); resizeT=setTimeout(()=>{fitVB(); if(state.view==='sys') setupSystem(); drawBg()},120)}).observe(stage);
 const spd=c=>{const d=Math.min(1,Math.abs(c.pos-50)/50); return (c.pos>=50?1:-1)*(.012+.988*Math.pow(d,1.6))};
 let lastTs=0, sf=1, fno=0, fsRL=null, fsK=0, fsN=0, lastVB='';
-const LITE=/Web0S|webOS|SmartTV|NetCast/i.test(navigator.userAgent)||/[?&]lite\b/.test(location.search);
 function setFS(K){if(RL===fsRL&&K===fsK&&RL.length===fsN) return; fsRL=RL; fsK=K; fsN=RL.length; RL.forEach(o=>o.t.style.fontSize=(o.fs*K).toFixed(2)+'px')}
 function frame(ts){
   if(LITE&&ts-lastTs<31){requestAnimationFrame(frame);return}
@@ -1803,7 +1827,7 @@ function frame(ts){
   if(state.sel&&state.zoomed) zoomFor(state.sel);
   const k=reduce?1:Math.min(1,dt*3.2);
   vb.x+=(vbT.x-vb.x)*k; vb.y+=(vbT.y-vb.y)*k; vb.w+=(vbT.w-vb.w)*k; vb.h+=(vbT.h-vb.h)*k;
-  const vbs=`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`; if(vbs!==lastVB){lastVB=vbs; svg.setAttribute('viewBox',vbs)}
+  const vbs=`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`; if(vbs!==lastVB){lastVB=vbs; svg.setAttribute('viewBox',vbs); LPX=Math.round(innerWidth/vb.w*4)/4}
   ITEMS.forEach((c,i)=>{
     const ref=REFS[i];
     let tg=null;
@@ -1815,7 +1839,7 @@ function frame(ts){
     if(!c.cur){ref.g.style.display=''; c.cur={...tg,R:tg.R*.6}}
     const kk=reduce?1:Math.min(1,dt*5);
     c.cur.x+=(tg.x-c.cur.x)*kk; c.cur.y+=(tg.y-c.cur.y)*kk; c.cur.R+=(tg.R-c.cur.R)*kk; if(Math.abs(tg.R-c.cur.R)<.05) c.cur.R=tg.R; c.cur.rot=tg.rot;
-    const big=c.cur.R>100, br=reduce||big?1:1+.03*Math.sin(t*.9+c.seed);
+    const big=c.cur.R>100, br=reduce||big||LITE?1:1+.03*Math.sin(t*.9+c.seed);
     drawChip(ref,c,c.cur.x,c.cur.y,c.cur.R,t,big?720:(state.sel===c?420:240),c.cur.rot,br);
     const showHits=state.sel===c&&state.pi===0; if(ref.hitShown!==showHits){ref.hitG.setAttribute('display',showHits?'inline':'none');ref.hitShown=showHits}
     const R=c.cur.R*br;
