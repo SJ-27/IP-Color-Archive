@@ -144,10 +144,12 @@ body.demo #demoAsk{display:inline-flex}
 .crroll dl{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.6rem;margin:2.2rem 0 0}
 .crroll dt{text-align:right;color:#A3A8BC}
 .crroll dd{text-align:left;margin:0}
+.crnames span small{display:block;margin-top:.25rem;color:#A3A8BC;font-size:.85rem}
+.crig{margin:3.2rem 0 0;color:#ECEDF4;font-size:1.1rem;letter-spacing:.02em}
 .crnote{color:#7E8499;font-size:.92rem;margin:2.2rem 0 0}
 .crfont{font-size:1.5rem;margin:.5rem 0}
 .crfont.wj{font-family:Wooju,sans-serif}.crfont.pt{font-family:'Pretendard',sans-serif}.crfont.sg{font-family:'Space Grotesk',Num,sans-serif;letter-spacing:.01em}
-.crnames{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem 1.6rem;font-size:1.2rem}
+.crnames{display:grid;grid-template-columns:1fr;gap:1.2rem;font-size:1.2rem}
 .crbtn{margin:6rem 0 0;padding:.9rem 2rem;border-radius:999px;border:0;background:rgba(36,29,11,.86);color:#F2C960;box-shadow:0 0 0 1px rgba(242,201,96,.35),0 0 18px rgba(242,201,96,.14);font-family:var(--body);font-size:1.15rem;cursor:pointer}
 .crbtn.sm{margin:1.2rem 0 0;padding:.6rem 1.6rem;font-size:1rem}
 .crclose{position:absolute;right:24px;top:20px;padding:.5rem 1.1rem;border-radius:999px;background:rgba(236,237,244,.08);border:1px solid rgba(236,237,244,.22);color:#ECEDF4;font-family:var(--body);font-size:.95rem;cursor:pointer}
@@ -306,13 +308,13 @@ body.demo #demoAsk{display:inline-flex}
   <div class="crroll" id="crroll">
     <div class="crtitle"><svg class="tsvg" viewBox="43.97 86.76 785.2 93.9" fill="currentColor" role="img" aria-label="원작이 낫다던데?"><path d="M105.97,133.66h4.3v-46.8h23.5v68.3h-23.5v-7h-16.5v-8.4h-7.6l-2.2,9.4h-24.2l2.4-9.4h-18.2v-15.4h63.6L105.97,133.66ZM52.32,117.51q-7.45-4.45-7.45-12.35v-1.6q0-7.8,7.45-12.3t22.55-4.5q14.6,0,21.85,4.5,7.25,4.5,7.25,12.3v1.6q0,7.9-7.2,12.35-7.2,4.45-21.9,4.45Q59.77,121.96,52.32,117.51ZM62.07,180.16v-27.2h23.3v9.7h49.4v17.5H62.07ZM83.37,104.66q0-3.4-8.7-3.4-8.8,0-8.8,3.4,0,3.5,8.8,3.5Q83.37,108.16,83.37,104.66Z"/><path d="M141.57,88.36h58.8v17.9h-15.9l-3.3,4.9h18.7v25.6h-22.5v-18.1h-.8l-12.1,18.1h-25.5v-.3l21.9-29.9v-.3h-15.6L141.57,88.36ZM205.97,158.96h-44.9v-17.7h68.7v38.9h-23.8V158.96ZM229.77,86.86v15.9h8.9v19h-8.9v15.9h-23.5v-50.8H229.77Z"/><path d="M252.57,150.96q-7.2-7.3-7.2-23.5v-9.3q0-16.1,7.2-23.45t23.1-7.35q15.4,0,22.35,7.35,6.95,7.35,6.95,23.45v9.3q0,16.2-6.95,23.5-6.95,7.3-22.35,7.3Q259.77,158.26,252.57,150.96ZM280.52,136.41q1.55-3.05,1.55-10.85v-5.5q0-7.7-1.55-10.75-1.55-3.05-5.05-3.05-3.7,0-5.25,3.05-1.55,3.05-1.55,10.75v5.5q0,7.8,1.55,10.85,1.55,3.05,5.25,3.05Q278.97,139.46,280.52,136.41ZM333.27,86.86v79.3h-23.5v-79.3H333.27Z"/><path d="M375.27,88.36h23.4l-3.8,29.5h31v18.3h-58L375.27,88.36ZM427.47,157.06l-17.9,23.1-30.7.5v-.6l33.8-39.8h27.6v.5l-8.8,10.4h22.8v29h-25.9v-23.1H427.47ZM453.77,86.86v15.4h8.9v19h-8.9v15.9h-23v-50.3H453.77Z"/><path d="M523.57,88.36v21.2h-25.5l-3.6,25.4h30.2v21.2h-57.7l10.3-67.8H523.57ZM553.27,86.86v24.9h9.4v21h-9.4v33.4h-23.5v-79.3H553.27Z"/><path d="M657.77,86.86v63.3h-23.5v-32.4h-16.8v-11.6h-22.7l-2.2,15.3h32.4v17.2h-57.6l7.7-50.3h45.9v12.4h13.3v-13.9H657.77ZM586.07,180.16v-35.9h23.3v16.5h49.4v19.4H586.07Z"/><path d="M711.07,88.36v21.2h-16.7l-3.4,25.4h20.7v21.2h-45.7l10.3-67.8H711.07ZM717.77,112.46v-25.6h18v76.8h-18v-31.7h-11.5v-19.5H717.77ZM759.27,86.86v84.8h-19.5v-84.8H759.27Z"/><path d="M802.17,131.66l-.1,6.4h-22.9l-.4-21.6,16.6-.9q5.8-.3,7.9-1.25t2.1-3.35q0-2.6-2.1-3.5-2.1-.9-6.6-.9h-27.9l-4-19.7h29q18.6,0,27,5.8,8.4,5.8,8.4,16.7,0,9.7-6.3,15.5-6.3,5.8-19.2,6.7L802.17,131.66ZM802.17,143.06v20.5h-23v-20.5H802.17Z"/></svg></div>
     <p class="crsub">한국 콘텐츠의 OSMU 전개 양상<br>— 매체별 추이와 댓글을 중심으로</p>
-    <section><h4>사이트 제작</h4><p class="crname">ㅇㅇㅇ</p>
-      <dl><dt>기획</dt><dd>ㅇㅇㅇ</dd><dt>자료 조사</dt><dd>ㅇㅇㅇ</dd><dt>데이터 수집</dt><dd>ㅇㅇㅇ</dd><dt>데이터 분류·라벨링</dt><dd>ㅇㅇㅇ</dd><dt>시각 디자인</dt><dd>ㅇㅇㅇ</dd><dt>인터랙션 설계</dt><dd>ㅇㅇㅇ</dd><dt>모션 그래픽</dt><dd>ㅇㅇㅇ</dd><dt>질문 상자 영상</dt><dd>ㅇㅇㅇ</dd><dt>사이트 개발</dt><dd>ㅇㅇㅇ</dd></dl>
+    <section><h4>사이트 제작</h4><p class="crname">신지호</p>
+      <dl><dt>기획</dt><dd>신지호</dd><dt>자료 조사</dt><dd>신지호</dd><dt>데이터 수집</dt><dd>신지호</dd><dt>데이터 분류·라벨링</dt><dd>신지호</dd><dt>시각 디자인</dt><dd>신지호</dd><dt>인터랙션 설계</dt><dd>신지호</dd><dt>모션 그래픽</dt><dd>신지호</dd><dt>질문 상자 영상</dt><dd>신지호</dd><dt>사이트 개발</dt><dd>신지호</dd></dl>
       <p class="crnote">*이 사이트는 Claude의 도움을 받아 제작되었습니다.</p></section>
-    <section><h4>지도교수</h4><p class="crname">ㅇㅇㅇ</p><p class="crsm">미디어디자인프로젝트</p></section>
+    <section><h4>지도교수</h4><p class="crname">김수정 교수님</p><p class="crsm">미디어디자인프로젝트</p></section>
     <section><h4>글꼴</h4><p class="crfont sdc">SD 코스모</p><p class="crfont wj">학교안심 우주체</p><p class="crfont pt">Pretendard</p><p class="crfont sg">Space Grotesk</p></section>
-    <section><h4>도움 주신 분들</h4><div class="crnames"><span>ㅇㅇㅇ</span><span>ㅇㅇㅇ</span><span>ㅇㅇㅇ</span><span>ㅇㅇㅇ</span><span>ㅇㅇㅇ</span><span>ㅇㅇㅇ</span><span>ㅇㅇㅇ</span><span>ㅇㅇㅇ</span></div></section>
-    <section class="crend" id="crEnd"><h4>전시</h4><p class="crname">《무주소 無住所》</p><p class="crsm">서울대학교 68동 파워플랜트</p><p class="crsm num">ㅇㅇㅇ</p></section>
+    <section><h4>도움 주신 분들</h4><div class="crnames"><span>미디어디자인프로젝트 여러분<small>프로젝트 진행 전반</small></span><span>이호단<small>UI 확인 및 프로토타입 설계</small></span><span>부모님<small>응원과 격려</small></span></div></section>
+    <section class="crend" id="crEnd"><h4>전시</h4><p class="crname">SNU DESIGN WEEK 2026</p><p class="crsm">《무주소 無住所》</p><p class="crsm">서울대학교 68동 제1파워플랜트</p><p class="crig">Instagram @sj_oo7o</p></section>
   </div>
 </div>
 <div class="qrbox" id="qrBox" hidden><div class="qrcard"><div class="qrimg" id="qrImg"><span>QR 준비 중</span></div><p>의견함으로 연결됩니다</p><button class="crbtn sm" id="qrClose">닫기</button></div></div>
