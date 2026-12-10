@@ -187,9 +187,9 @@ button.thumb{padding:0;cursor:zoom-in;font:inherit}
 .win{position:absolute;z-index:6;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
 .win > header{display:flex;align-items:center;gap:.5rem;padding:.4rem .9rem;flex:none;border-bottom:1px solid rgba(255,255,255,.07)}
 .win .wb{overflow-y:auto;padding:.9rem 1.05rem 1rem;scrollbar-width:thin;flex:1;min-height:0}
-#wDesc{right:1rem;top:1rem;width:28.7rem;max-height:calc(100%/1.1 - 20rem);transform:scale(1.1);transform-origin:100% 0}
+#wDesc{right:1rem;top:1rem;width:28.7rem;max-height:calc(100%/1.2 - 20rem);transform:scale(1.2);transform-origin:100% 0}
 #wDesc.lowered{transform-origin:100% 100%}
-#wChart{right:1rem;bottom:calc(1rem - var(--cut,0px));width:28.7rem;transform:scale(1.1);transform-origin:100% 100%}
+#wChart{right:1rem;bottom:calc(1rem - var(--cut,0px));width:28.7rem;transform:scale(1.2);transform-origin:100% 100%}
 #wChart .wb{padding:.75rem .95rem .85rem}
 #wDesc .wb{flex:1 1 auto}
 #wChart .chartrow{width:100%}
@@ -847,10 +847,10 @@ function fitStage(){const H=$('main').clientHeight, W=stage.getBoundingClientRec
 function placeDesc(){
   const W=$('wDesc'), C=$('wChart'); if(!W||!C) return;
   const rem=parseFloat(getComputedStyle(document.documentElement).fontSize), cut=parseFloat(stage.style.getPropertyValue('--cut'))||0;
-  const K=1.1, Hs=stage.getBoundingClientRect().height, chartTop=Hs+cut-rem-C.offsetHeight*K;
+  const K=1.2, Hs=stage.getBoundingClientRect().height, chartTop=Hs+cut-rem-C.offsetHeight*K;
   const on=!C.hidden&&C.offsetHeight>0&&cut>0&&rem+W.offsetHeight*K+.6*rem>chartTop;
   W.classList.toggle('lowered',on);
-  if(on){W.style.top='auto'; W.style.bottom=(rem-cut+C.offsetHeight*1.1+.6*rem)+'px'} else {W.style.top=''; W.style.bottom=''}
+  if(on){W.style.top='auto'; W.style.bottom=(rem-cut+C.offsetHeight*K+.6*rem)+'px'} else {W.style.top=''; W.style.bottom=''}
 }
 fitStage(); addEventListener('resize',()=>{fitStage(); placeDesc()});
 const VB0={x:0,y:0,w:1000,h:750}; const vb={...VB0}, vbT={...VB0};

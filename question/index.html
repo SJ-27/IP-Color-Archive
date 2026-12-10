@@ -1381,7 +1381,7 @@ function load(i,j){
   curI=i; curJ=j; paused=false; $('screen').classList.remove('paused'); clearTimeout(endT);
   item=Q[i].items[j];
   $('capCat').textContent=Q[i].name; $('capQ').textContent=item[1]; $('capA').textContent=item[2];
-  stopViz(); $('vid').classList.remove('missing','still','vizon'); $('still').src=item[3]&&!item[3].startsWith('viz:')?item[3]:''; voice.src=`audio/${item[0]}.mp3`; video.muted=!voiceOn; $('bar').style.width='0'; clearTimeout(waitT);
+  stopViz(); $('vid').classList.remove('missing','still','vizon'); $('still').src=item[3]&&!item[3].startsWith('viz:')?item[3]:''; voice.src=`audio/${item[0]}.m4a`; video.muted=!voiceOn; $('bar').style.width='0'; clearTimeout(waitT);
   video.src=VIDEO(item[0]); navState();
 }
 function startMedia(delay){
