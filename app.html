@@ -1618,10 +1618,12 @@ function pushIn(dy){const now=performance.now(); if(inGap){if(now-inT>350) inGap
 let hold=false, holdT=0;
 stage.addEventListener('wheel',e=>{if(e.target.closest&&e.target.closest('.win,#sysCar,.modal')) return; const now=performance.now();
   if(hold){if(now-holdT>350) hold=false; else {holdT=now; e.preventDefault(); e.stopImmediatePropagation(); return}}
+  const zk=e.ctrlKey||e.metaKey; if(!zk&&!state.zoomed&&!state.sel) return;
   const dy=e.ctrlKey?e.deltaY*6:e.deltaY;
   if((dy>0&&pullBack(dy))||(dy<0&&pushIn(dy))){hold=true; holdT=now; e.preventDefault(); e.stopImmediatePropagation()}},{passive:false,capture:true});
 svg.addEventListener('wheel',e=>{
   if(state.zoomed) return; e.preventDefault();
+  if(!e.ctrlKey&&!e.metaKey){const m=e.deltaMode===1?16:e.deltaMode===2?400:1, r=stage.getBoundingClientRect(), sc=Math.min(r.width/vb.w,r.height/vb.h), L=LIM(); vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x+e.deltaX*m/sc)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y+e.deltaY*m/sc)); tip.hidden=true; touch(); return}
   const cm=clusterMode(); zoomAt(e.clientX,e.clientY,cm?Math.max(.9,Math.min(1.11,Math.exp(e.deltaY*.0012))):Math.max(.95,Math.min(1.05,Math.exp(e.deltaY*.0006)))); touch();
 },{passive:false});
 const PTS=new Map(); let pinch=null;
