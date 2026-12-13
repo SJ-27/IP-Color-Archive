@@ -1748,11 +1748,13 @@ function goMain(){tourAsk.hidden=true; clearTimeout(askT); state.view='map'; set
 $('askHome').addEventListener('click',goMain);
 $('askStay').addEventListener('click',()=>{tourAsk.hidden=true; clearTimeout(askT)});
 ['pointerdown','pointermove','keydown','wheel','touchmove'].forEach(ev=>addEventListener(ev,touch,{passive:true,capture:true}));
+function tourReset(){['cats','hues','reacts','mags','dists','forms','marksF'].forEach(k=>state[k].clear()); search.value=''; search.parentNode.classList.remove('has'); searchMsg.hidden=true; state.ip=null; pop.hidden=true; filterBtn.setAttribute('aria-expanded','false'); syncPressed(); refresh()}
 setInterval(()=>{
   const now=performance.now();
   if(state.tour&&now-lastInput>45000&&modal.hidden){tourAsk.hidden=true;
     if(now-lastTour>19000){
       lastTour=now;
+      if(tourBar.hidden) tourReset();
       if(state.view!=='sys'){state.view='sys';setView()}
       let pool=ITEMS.filter(c=>visible(c)&&inView(c)&&!c.pending);
       const i=state.sel&&!state.sel.kind?pool.indexOf(state.sel):-1;
