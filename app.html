@@ -770,6 +770,9 @@ Promise.all([fetch('data.json').then(r=>{if(!r.ok) throw new Error(r.status);ret
   document.getElementById('wDescB').innerHTML='<p class="none">관측 자료(data.json)를 불러오지 못했다. 같은 폴더에 data.json이 있는지 확인해 주세요.</p>';
 });
 function start(DATA){
+const QP=new URLSearchParams(location.search), UNL=QP.has('eat'), HID=DATA.ips.filter(ip=>ip.hidden);
+if(!UNL) DATA.ips=DATA.ips.filter(ip=>!ip.hidden);
+const goEat=on=>{const P=new URLSearchParams(location.search); if(on) P.set('eat','1'); else P.delete('eat'); const q=P.toString(); location.replace(location.pathname+(q?'?'+q:'')+location.hash)};
 const SHOW_GAL=false, GALS=DATA.galaxies||[], GAL=SHOW_GAL&&GALS.find(g=>decodeURIComponent(location.hash)==='#g='+g.key)||null;
 const IPS=GAL?GAL.ips:DATA.ips, SITES=DATA.sites||['리뷰'];
 (()=>{const btn=document.getElementById('galBtn'), pop=document.getElementById('galPop'), tag=document.getElementById('galTag');
@@ -1499,12 +1502,15 @@ const search=$('search'),searchMsg=$('searchMsg');
 search.addEventListener('input',()=>{
   search.parentNode.classList.toggle('has',!!search.value);
   const q=search.value.trim().replace(/\s/g,'');
+  if(!UNL&&q&&HID.some(ip=>ip.title.replace(/\s/g,'')===q)){goEat(true);return}
+  if(UNL&&!q){goEat(false);return}
   const hit=q?IPS.find(ip=>ip.title.replace(/\s/g,'').includes(q)):null;
   if(!q){state.ip=null;searchMsg.hidden=true}
   else if(hit){state.ip=hit.id;searchMsg.hidden=true;if(state.view==='sys')setSysIp(hit.id)}
   else{state.ip=null;searchMsg.textContent=`‘${search.value.trim()}’은(는) 아직 등록되지 않은 작품입니다.`;searchMsg.hidden=false}
   touch();refresh();
 });
+if(UNL&&HID.length) setTimeout(()=>{search.value=HID[0].title; search.dispatchEvent(new Event('input'))},0);
 function syncPressed(){
   const set=(id,f)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',f(b.dataset.v)));
   set('fCat',v=>state.cats.has(v)); set('fHue',v=>state.hues.has(v)); set('fReact',v=>state.reacts.has(v)); set('fMag',v=>state.mags.has(v));
@@ -1748,7 +1754,7 @@ function goMain(){tourAsk.hidden=true; clearTimeout(askT); state.view='map'; set
 $('askHome').addEventListener('click',goMain);
 $('askStay').addEventListener('click',()=>{tourAsk.hidden=true; clearTimeout(askT)});
 ['pointerdown','pointermove','keydown','wheel','touchmove'].forEach(ev=>addEventListener(ev,touch,{passive:true,capture:true}));
-function tourReset(){['cats','hues','reacts','mags','dists','forms','marksF'].forEach(k=>state[k].clear()); search.value=''; search.parentNode.classList.remove('has'); searchMsg.hidden=true; state.ip=null; pop.hidden=true; filterBtn.setAttribute('aria-expanded','false'); syncPressed(); refresh()}
+function tourReset(){if(UNL){goEat(false);return} ['cats','hues','reacts','mags','dists','forms','marksF'].forEach(k=>state[k].clear()); search.value=''; search.parentNode.classList.remove('has'); searchMsg.hidden=true; state.ip=null; pop.hidden=true; filterBtn.setAttribute('aria-expanded','false'); syncPressed(); refresh()}
 setInterval(()=>{
   const now=performance.now();
   if(state.tour&&now-lastInput>45000&&modal.hidden){tourAsk.hidden=true;
