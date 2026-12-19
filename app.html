@@ -12,6 +12,48 @@
 @font-face{font-family:'Pretendard';src:url(fonts/Pretendard-Medium.woff2) format('woff2');font-weight:500 700}
 #pressHint{position:fixed;left:0;top:0;pointer-events:none;z-index:99;background:rgba(6,8,15,.9);color:var(--gold,#F2C960);font-size:var(--t-sm);font-weight:700;padding:.3rem .65rem;border-radius:999px;box-shadow:0 0 0 1px rgba(242,201,96,.5),0 6px 16px rgba(0,0,0,.4);white-space:nowrap;transform:translate(16px,20px);opacity:0;transition:opacity .15s}
 #pressHint.on{opacity:1}
+html.port{font-size:clamp(11px,3.2vw,15px)}
+html.port body{overflow:hidden}
+html.port .app{gap:.7rem;padding:.8rem .7rem .7rem;grid-template-rows:auto minmax(0,1fr)}
+html.port header{padding-right:0;gap:.5rem .8rem}
+html.port header .ctrls.right{position:absolute;right:0;top:.1rem}
+html.port header h1{padding-right:7.5rem}
+html.port header > .ctrls:not(.right){margin-right:7.5rem}
+html.port header .ctrls{gap:.4rem .7rem;flex-wrap:wrap}
+html.port #descBtn,html.port #noteBtn,html.port #tourBtn{font-size:.85rem}
+html.port #guideBtn{font-size:.85rem;padding:.3rem .6rem}
+html.port #fsBtn{display:none}
+html.port main{flex-direction:column;gap:.6rem}
+html.port .stage{flex:none;align-self:stretch;height:auto}
+html.port .tools{left:.6rem;top:.6rem;max-width:calc(100% - 1.2rem)}
+html.port .navArr{display:none!important}
+html.port #deck{display:flex}
+html.port #pad{display:flex}
+#deck{display:none;position:relative;flex:1 1 auto;min-height:0;gap:.6rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+#deck::-webkit-scrollbar{display:none}
+#deck .win{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:none!important;height:auto!important;max-height:100%!important;flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;border:1px solid var(--line)}
+#deck .win[hidden]{display:none}
+#deck #wStat.win{background:rgba(6,8,15,.76);border-radius:12px;overflow:hidden}
+#deck #wStat .wb{margin:0;padding:.9rem;overflow-y:auto}
+#deck .win .wb{overflow-y:auto}
+#dots{display:none;justify-content:center;gap:.4rem;height:.5rem;flex:none}
+html.port #dots{display:flex}
+#dots i{width:.42rem;height:.42rem;border-radius:50%;background:#2A3044;transition:background .2s,width .2s}
+#dots i.on{background:var(--gold);width:1rem;border-radius:.3rem}
+#pad{display:none;flex:none;align-items:center;justify-content:center;gap:.5rem;padding:.45rem .6rem;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),rgba(11,14,24,.9);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.45);align-self:center}
+#pad button{width:3rem;height:3rem;border-radius:50%;border:0;background:rgba(21,26,40,.9);color:var(--fg);font:700 1.25rem/1 var(--body);box-shadow:0 0 0 1px rgba(242,201,96,.35),inset 0 1px 0 rgba(255,255,255,.08);touch-action:manipulation;cursor:pointer;display:grid;place-items:center}
+#pad button:active{background:rgba(242,201,96,.22)}
+#pad .gap{width:.6rem}
+#pad button.home{width:3.4rem;height:3.4rem;color:var(--gold);box-shadow:0 0 0 1.5px rgba(242,201,96,.7),0 0 16px rgba(242,201,96,.25)}
+#pcNote{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(4,6,12,.86);padding:1.5rem}
+#pcNote[hidden]{display:none}
+#pcNote .box{max-width:22rem;text-align:center;padding:1.6rem 1.4rem 1.3rem;border-radius:14px;background:rgba(17,21,34,.95);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#pcNote h3{margin:0 0 .6rem;font-family:var(--display);font-size:1.25rem;font-weight:700}
+#pcNote p{margin:0 0 1.1rem;color:var(--muted);line-height:1.6;font-size:.95rem}
+#pcNote button{border:0;border-radius:999px;padding:.6rem 1.4rem;background:rgba(36,29,11,.9);color:var(--gold);box-shadow:0 0 0 1px rgba(242,201,96,.5);font:700 .95rem var(--body);cursor:pointer}
+#rot{display:none;position:fixed;inset:0;z-index:200;place-items:center;background:#06070C;color:#ECEDF4;text-align:center;font-size:16px;line-height:1.6}
+#rot b{display:block;font-size:19px;margin-bottom:.4rem}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){#rot{display:grid}}
 </style>
 <style>
 :root{
@@ -445,13 +487,18 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
       <div class="tip" id="tip" hidden></div>
       <div class="collhud" id="collHud" hidden></div>
     </div>
+    <div id="deck"></div>
+    <div id="dots" aria-hidden="true"></div>
+    <div id="pad" role="group" aria-label="조작"><button id="pL" aria-label="왼쪽·이전">◀</button><button id="pOut" aria-label="축소">−</button><button class="home" id="pHome" aria-label="처음으로">⌂</button><button id="pIn" aria-label="확대">+</button><button id="pR" aria-label="오른쪽·다음">▶</button></div>
   </main>
 </div>
+<div id="pcNote" hidden><div class="box"><h3>넓은 화면에서 보기를 추천해요</h3><p>‘원작이 낫다던데?’는 보여 주는 것이 많아 PC나 넓은 화면에서 가장 잘 보입니다.</p><button id="pcGo">그래도 둘러보기</button></div></div>
 
 <div class="modal" id="modal" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-label="상세" id="card"></div>
 </div>
 
+<div id="rot"><div><b>휴대폰을 세로로 돌려 주세요</b>세로 화면에 맞춰 보여 드려요</div></div>
 <script>const LITE=/[?&]lite\b/.test(location.search);
 const grayOf=c=>{const m=String(c).match(/[\d.]+/g)||[0,0,50], h=+m[0]/360, sa=+m[1]/100, l=+m[2]/100, q=l<.5?l*(1+sa):l+sa-l*sa, p=2*l-q, f=t=>{t=(t+1)%1; return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p}, y=Math.round(255*(.3*f(h+1/3)+.59*f(h)+.11*f(h-1/3))); return `rgb(${y},${y},${y})`};
 if(LITE) document.documentElement.classList.add('lite');
@@ -846,9 +893,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const svg=$('svg'),gChips=$('chips'),gBg=$('bg'),gUnder=$('under'),gOver=$('over'),links=$('links');
 const stage=$('stage'),tip=$('tip'),card=$('card'),modal=$('modal');
-function fitStage(){const H=$('main').clientHeight, W=stage.getBoundingClientRect().width; stage.style.setProperty('--cut',Math.max(0,Math.round(H-W/2.39))+'px')}
+const PORT=()=>innerWidth<760||innerWidth/innerHeight<.9;
+function setPort(){const on=PORT(), deck=$('deck'); document.documentElement.classList.toggle('port',on);
+  ['wDesc','wStat','wChart','wRev'].forEach(id=>{const w=$(id); if(on&&w.parentNode!==deck) deck.appendChild(w); if(!on&&w.parentNode!==stage) stage.insertBefore(w,$('tourBar'))})}
+function fitStage(){setPort(); if(document.documentElement.classList.contains('port')){const H=$('main').clientHeight, W=stage.getBoundingClientRect().width, rem=parseFloat(getComputedStyle(document.documentElement).fontSize); const h=Math.round(Math.min(W*1.33,Math.max(W*.95,H-rem*17))); stage.style.height=h+'px'; stage.style.setProperty('--cut','0px'); return}
+  stage.style.height=''; const H=$('main').clientHeight, W=stage.getBoundingClientRect().width; stage.style.setProperty('--cut',Math.max(0,Math.round(H-W/2.39))+'px')}
 function placeDesc(){
-  const W=$('wDesc'), C=$('wChart'); if(!W||!C) return;
+  const W=$('wDesc'), C=$('wChart'); if(!W||!C) return; if(document.documentElement.classList.contains('port')){W.classList.remove('lowered');W.style.top='';W.style.bottom='';return}
   const rem=parseFloat(getComputedStyle(document.documentElement).fontSize), cut=parseFloat(stage.style.getPropertyValue('--cut'))||0;
   const K=1.2, Hs=stage.getBoundingClientRect().height, chartTop=Hs+cut-rem-C.offsetHeight*K;
   const on=!C.hidden&&C.offsetHeight>0&&cut>0&&rem+W.offsetHeight*K+.6*rem>chartTop;
@@ -1556,6 +1607,26 @@ function stepIn(){
     ITEMS.filter(c=>c.ip.id===state.sysIp&&c.cur&&!c.kind).forEach(c=>{const d=Math.hypot(c.cur.x-cx,c.cur.y-cy); if(d<bd){bd=d;best=c}}); if(best){select(best); return true}}
   return false}
 $('backBtn').addEventListener('click',()=>{stepBack();touch()});
+(()=>{const deck=$('deck'), dots=$('dots'); let pause=0, last=-1;
+  const vis=()=>[...deck.children].filter(w=>!w.hidden&&w.offsetWidth);
+  const cur=()=>{const v=vis(); if(!v.length) return 0; const x=deck.scrollLeft; let b=0,d=1e9; v.forEach((w,i)=>{const k=Math.abs(w.offsetLeft-v[0].offsetLeft-x); if(k<d){d=k;b=i}}); return b};
+  const paint=()=>{const v=vis(), c=cur(); if(dots.childElementCount!==v.length) dots.innerHTML=v.map(()=>'<i></i>').join(''); [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===c))};
+  deck.addEventListener('scroll',paint,{passive:true});
+  ['pointerdown','wheel','touchstart'].forEach(t=>deck.addEventListener(t,()=>{pause=performance.now()+9000},{passive:true}));
+  new MutationObserver(()=>{paint()}).observe(deck,{subtree:true,attributes:true,attributeFilter:['hidden']});
+  setInterval(()=>{if(!document.documentElement.classList.contains('port')) return; paint(); if(performance.now()<pause) return; const v=vis(); if(v.length<2) return; const n=v[(cur()+1)%v.length]; deck.scrollTo({left:n.offsetLeft-v[0].offsetLeft,behavior:'smooth'})},4500);
+  const ctr=()=>{const r=stage.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]};
+  const pan=k=>{const L=LIM(); vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x+k*vb.w*.28))};
+  $('pL').addEventListener('click',()=>{if(state.view==='sys'&&state.sel&&!$('navPrev').hidden) navGo(-1); else pan(-1); touch()});
+  $('pR').addEventListener('click',()=>{if(state.view==='sys'&&state.sel&&!$('navNext').hidden) navGo(1); else pan(1); touch()});
+  $('pIn').addEventListener('click',()=>{const [x,y]=ctr(); zoomAt(x,y,.78); touch()});
+  $('pOut').addEventListener('click',()=>{if(state.zoomed||state.sel){stepBack(); touch(); return} const w0=vbT.w, [x,y]=ctr(); zoomAt(x,y,1.28); if(Math.abs(vbT.w-w0)<.5) stepBack(); touch()});
+  $('pHome').addEventListener('click',()=>{if(state.view==='sys'){$('vMap').click()} else {state.sel=null; goHome()} touch()});
+  const pc=$('pcNote'); let seen=false; try{seen=sessionStorage.getItem('pcNote')==='1'}catch(e){}
+  if(!seen&&matchMedia('(pointer:coarse)').matches&&Math.max(screen.width,screen.height)<1100){pc.hidden=false}
+  $('pcGo').addEventListener('click',()=>{pc.hidden=true; try{sessionStorage.setItem('pcNote','1')}catch(e){}});
+})();
+
 const noteBtn=$('noteBtn'), tourBtn=$('tourBtn'), descBtn=$('descBtn');
 descBtn.addEventListener('click',()=>{state.desc=!state.desc;descBtn.setAttribute('aria-checked',state.desc);showWins(...winKs);touch()});
 noteBtn.addEventListener('click',()=>{state.notes=!state.notes;noteBtn.setAttribute('aria-checked',state.notes);touch();if(!state.notes)clearNotes()});
@@ -1601,11 +1672,10 @@ const LIM=()=>{if(clusterMode()){const f=(k,W)=>{const lo=OVER[k],hi=OVER[k]+OVE
 const rubber=(v,a,b)=>v<a?a-(a-v)*.3:v>b?b+(v-b)*.3:v;
 svg.addEventListener('pointerdown',e=>{if(state.zoomed||e.button!==0) return; drag={x:e.clientX,y:e.clientY,ly:e.clientY,vx:vbT.x,vy:vbT.y,moved:false}});
 addEventListener('pointermove',e=>{if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
-  if(!drag.moved&&Math.hypot(dx,dy)<5) return; drag.moved=true; stage.classList.add('dragging'); tip.hidden=true;
-  if(PTS.size>1) return; const d=e.clientY-drag.ly; drag.ly=e.clientY; if(!d) return;
-  const w0=vbT.w; zoomAt(drag.x,drag.y,Math.exp(d*(clusterMode()?.006:.004)));
-  if(d>0&&Math.abs(vbT.w-w0)<.5) pullBack(d*3); touch()});
-addEventListener('pointerup',()=>{if(drag&&drag.moved){justDragged=true;setTimeout(()=>justDragged=false,0)} drag=null; stage.classList.remove('dragging')});
+  if(!drag.moved&&Math.hypot(dx,dy)<(e.pointerType==='mouse'?4:8)) return; drag.moved=true; stage.classList.add('dragging'); tip.hidden=true;
+  if(PTS.size>1) return; const r=stage.getBoundingClientRect(), sc=Math.min(r.width/vb.w,r.height/vb.h), L=LIM();
+  vbT.x=rubber(drag.vx-dx/sc,L.x0,L.x1); vbT.y=rubber(drag.vy-dy/sc,L.y0,L.y1); touch()});
+addEventListener('pointerup',()=>{if(drag&&drag.moved){justDragged=true;setTimeout(()=>justDragged=false,0); const L=LIM(); vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y))} drag=null; stage.classList.remove('dragging')});
 svg.addEventListener('click',e=>{if(justDragged){e.stopPropagation();e.preventDefault();justDragged=false}},true);
 svg.addEventListener('dblclick',()=>{if(!state.zoomed) goHome()});
 function zoomAt(cx,cy,f){
@@ -1628,12 +1698,11 @@ function pushIn(dy){const now=performance.now(); if(inGap){if(now-inT>350) inGap
 let hold=false, holdT=0;
 stage.addEventListener('wheel',e=>{if(e.target.closest&&e.target.closest('.win,#sysCar,.modal')) return; const now=performance.now();
   if(hold){if(now-holdT>350) hold=false; else {holdT=now; e.preventDefault(); e.stopImmediatePropagation(); return}}
-  const zk=e.ctrlKey||e.metaKey; if(!zk&&!state.zoomed&&!state.sel) return;
+  
   const dy=e.ctrlKey?e.deltaY*6:e.deltaY;
   if((dy>0&&pullBack(dy))||(dy<0&&pushIn(dy))){hold=true; holdT=now; e.preventDefault(); e.stopImmediatePropagation()}},{passive:false,capture:true});
 svg.addEventListener('wheel',e=>{
   if(state.zoomed) return; e.preventDefault();
-  if(!e.ctrlKey&&!e.metaKey){const m=e.deltaMode===1?16:e.deltaMode===2?400:1, r=stage.getBoundingClientRect(), sc=Math.min(r.width/vb.w,r.height/vb.h), L=LIM(); vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x+e.deltaX*m/sc)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y+e.deltaY*m/sc)); tip.hidden=true; touch(); return}
   const cm=clusterMode(); zoomAt(e.clientX,e.clientY,cm?Math.max(.9,Math.min(1.11,Math.exp(e.deltaY*.0012))):Math.max(.95,Math.min(1.05,Math.exp(e.deltaY*.0006)))); touch();
 },{passive:false});
 
