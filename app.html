@@ -32,6 +32,12 @@ html.port .tools{left:.6rem;top:.6rem;max-width:calc(100% - 1.2rem)}
 html.port .navArr{display:none!important}
 html.port #deck{display:flex}
 html.port #pad{display:flex}
+html.port #deck{order:-2}
+html.port #dots{order:-1}
+html.port header > .ctrls:not(.right){margin-right:0!important;flex-wrap:nowrap}
+html.port .swg{margin-left:0;gap:.55rem}
+html.port .scale button{padding:.3rem .6rem}
+html.port .swg .switch svg{width:1.5rem}
 #deck{display:none;position:relative;flex:1 1 auto;min-height:0;gap:.6rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
 #deck::-webkit-scrollbar{display:none}
 #deck .win{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:none!important;height:auto!important;max-height:100%!important;flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;border:1px solid var(--line)}
@@ -59,7 +65,7 @@ html.port #filterBtn[aria-expanded="true"] .lbl,html.port #filterBtn .cnt:not([h
 html.port .search{width:1.1rem;transition:width .25s}
 html.port .search:focus-within,html.port .search.has{width:7.5rem}
 #reti{display:none;position:absolute;left:50%;top:50%;z-index:6;pointer-events:none}
-html.port #reti{display:block}
+html.port #reti{display:none}
 #reti i{position:absolute;left:-1.1rem;top:-1.1rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid rgba(242,201,96,.75);box-shadow:0 0 10px rgba(242,201,96,.3)}
 #reti i::before,#reti i::after{content:"";position:absolute;background:rgba(242,201,96,.75)}
 #reti i::before{left:50%;top:-.45rem;width:1.5px;height:3.1rem;margin-left:-.75px}
@@ -451,7 +457,7 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
       </div>
       <div class="swg">
         <button class="switch" id="descBtn" role="switch" aria-checked="true"><svg class="pl" viewBox="-16 -11 32 22" aria-hidden="true"><g class="tilt"><path class="rb" d="M-14.5 0A14.5 4.3 0 0 1 14.5 0"/><circle r="6.6"/><path class="rf" d="M-14.5 0A14.5 4.3 0 0 0 14.5 0"/></g></svg>설명</button>
-        <button class="switch" id="noteBtn" role="switch" aria-checked="true"><svg class="pl" viewBox="-16 -11 32 22" aria-hidden="true"><g class="tilt"><path class="rb" d="M-14.5 0A14.5 4.3 0 0 1 14.5 0"/><circle r="6.6"/><path class="rf" d="M-14.5 0A14.5 4.3 0 0 0 14.5 0"/></g></svg>반응 띄우기</button>
+        <button class="switch" id="noteBtn" role="switch" aria-checked="true"><svg class="pl" viewBox="-16 -11 32 22" aria-hidden="true"><g class="tilt"><path class="rb" d="M-14.5 0A14.5 4.3 0 0 1 14.5 0"/><circle r="6.6"/><path class="rf" d="M-14.5 0A14.5 4.3 0 0 0 14.5 0"/></g></svg>반응</button>
         <button class="switch" id="tourBtn" role="switch" aria-checked="true"><svg class="pl" viewBox="-16 -11 32 22" aria-hidden="true"><g class="tilt"><path class="rb" d="M-14.5 0A14.5 4.3 0 0 1 14.5 0"/><circle r="6.6"/><path class="rf" d="M-14.5 0A14.5 4.3 0 0 0 14.5 0"/></g></svg>자동 관측</button>
       </div>
     </div>
@@ -511,7 +517,7 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
       <div class="tip" id="tip" hidden></div>
       <div class="collhud" id="collHud" hidden></div>
     </div>
-    <div id="pad" role="group" aria-label="조작"><div id="joy" aria-label="이동"><svg class="ar" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#A3A8BC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 13 50 7l6 6"/><path d="M44 87l6 6 6-6"/><path d="M13 44 7 50l6 6"/><path d="M87 44l6 6-6 6"/></g></svg><i id="knob"></i></div><div class="pbtn"><button id="pBack" aria-label="나가기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ECEDF4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5 4 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg></button><button id="pOk" aria-label="결정"><svg viewBox="0 0 24 24" width="27" height="27"><path d="M12 2.8l2.6 5.5 5.9.8-4.3 4.1 1.1 5.9L12 16.3l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z" fill="#F2C960" stroke="#F2C960" stroke-width="2.4" stroke-linejoin="round"/></svg></button></div></div>
+    <div id="pad" role="group" aria-label="조작"><div id="joy" aria-label="이동"><svg class="ar" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#A3A8BC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 13 50 7l6 6"/><path d="M44 87l6 6 6-6"/><path d="M13 44 7 50l6 6"/><path d="M87 44l6 6-6 6"/></g></svg><i id="knob"></i></div><div class="pbtn"><button id="pBack" aria-label="나가기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ECEDF4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5 4 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg></button></div></div>
     <div id="deck"></div>
     <div id="dots" aria-hidden="true"></div>
   </main>
@@ -918,6 +924,7 @@ const $=id=>document.getElementById(id);
 const svg=$('svg'),gChips=$('chips'),gBg=$('bg'),gUnder=$('under'),gOver=$('over'),links=$('links');
 const stage=$('stage'),tip=$('tip'),card=$('card'),modal=$('modal');
 const PORT=()=>innerWidth<760||innerWidth/innerHeight<.9;
+const isPort=()=>document.documentElement.classList.contains('port');
 function setPort(){const on=PORT(), deck=$('deck'); document.documentElement.classList.toggle('port',on);
   ['wDesc','wStat','wChart','wRev'].forEach(id=>{const w=$(id); if(on&&w.parentNode!==deck) deck.appendChild(w); if(!on&&w.parentNode!==stage) stage.insertBefore(w,$('tourBar'))})}
 function fitStage(){setPort(); if(document.documentElement.classList.contains('port')){const H=$('main').clientHeight, W=stage.getBoundingClientRect().width, rem=parseFloat(getComputedStyle(document.documentElement).fontSize); const h=Math.round(Math.min(W*1.33,Math.max(W*.95,H-rem*17))); stage.style.height=h+'px'; stage.style.setProperty('--cut','0px'); return}
@@ -1006,7 +1013,8 @@ function layoutClusters(){
   const ar=B.w/B.h, w=Math.max(x1-x0,(y1-y0)*ar,B.w*1.25), h=w/ar;
   Object.assign(OVER,{w,h,x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2});
 }
-const homeVB=()=>clusterMode()?OVER:VB0;
+const SYSV={x:0,y:0,w:1000,h:750};
+const homeVB=()=>clusterMode()?OVER:(state.view==='sys'&&isPort())?SYSV:VB0;
 function goHome(){Object.assign(vbT,homeVB()); state.mapOver=clusterMode(); backLabel()}
 function clampMap(){if(!clusterMode()) return; ['x','y'].forEach(k=>{const W=k==='x'?'w':'h', lo=OVER[k], hi=OVER[k]+OVER[W]-vbT[W]; vbT[k]=hi<lo?(lo+hi)/2:Math.max(lo,Math.min(hi,vbT[k]))})}
 const MAP_OUT=1.25;
@@ -1077,6 +1085,7 @@ function fitVB(){
   VB0.h=750; VB0.w=Math.max(1000,750*ar); if(ar<4/3){VB0.w=1000;VB0.h=1000/ar}
   VB0.x=500-VB0.w/2; VB0.y=375-VB0.h/2;
   SYS.cx=VB0.x+VB0.w/4; CO.cx=SYS.cx+640;
+  {const w=SYS.r0+3*SYS.gap+120, h=w/ar; Object.assign(SYSV,{w,h,x:SYS.cx-8,y:SYS.cy-h/2})}
   layoutClusters();
   if(!state.zoomed){if(state.mapOver||!clusterMode()) goHome(); else clampMap()}
 }
@@ -1126,8 +1135,9 @@ function drawBg(){
       t.textContent=state.psort==='dist'?DIST[c.dist][0]:state.psort==='pos'?(c.col?'수집 중':`호평 ${c.pos}%`):String(c.year); gBg.appendChild(t); RL.push({t,fs:.76});
     });
     if(COMETS.some(c=>c.ip===ip)){let d='';for(let i=0;i<=80;i++){const p=cometPos(i/80*6.283);d+=(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)} gBg.appendChild(el('path',{d:d+'Z',fill:'none',stroke:'#2A3149','stroke-dasharray':'2 7'}))}
-    const t1=el('text',{class:'systitle',x:VB0.x+30,y:690,'font-weight':700,fill:'#ECEDF4','font-family':'Wooju, sans-serif'}); t1.textContent=ip.title; gBg.appendChild(t1); RL.push({t:t1,fs:1.5});
-    const t2=el('text',{class:'systitle',x:VB0.x+30,y:720,fill:'#A3A8BC','font-family':'Wooju, sans-serif'}); t2.textContent=`${ip.origin} 원작 ${ip.oyear}, ${ip.subgenre||ip.genre||''}, 행성 ${planets.filter(c=>!c.col).length}개${planets.some(c=>c.col)?`, 수집 중 ${planets.filter(c=>c.col).length}개`:''}`; gBg.appendChild(t2); RL.push({t:t2,fs:.9});
+    const TP=isPort(), tx0=TP?SYSV.x+24:VB0.x+30, ty0=TP?SYSV.y+SYSV.h-70:690;
+    const t1=el('text',{class:'systitle',x:tx0,y:ty0,'font-weight':700,fill:'#ECEDF4','font-family':'Wooju, sans-serif'}); t1.textContent=ip.title; gBg.appendChild(t1); RL.push({t:t1,fs:1.5});
+    const t2=el('text',{class:'systitle',x:tx0,y:ty0+30,fill:'#A3A8BC','font-family':'Wooju, sans-serif'}); t2.textContent=`${ip.origin} 원작 ${ip.oyear}, ${ip.subgenre||ip.genre||''}, 행성 ${planets.filter(c=>!c.col).length}개${planets.some(c=>c.col)?`, 수집 중 ${planets.filter(c=>c.col).length}개`:''}`; gBg.appendChild(t2); RL.push({t:t2,fs:.9});
   }
   const K=remUnits(); setFS(K);
 }
@@ -1136,8 +1146,9 @@ const REFS=ITEMS.map((c,i)=>{
   ref.g.setAttribute('tabindex','0'); ref.g.setAttribute('role','button');
   ref.g.setAttribute('aria-label',`${c.ip.title} ${nm(c)} ${c.yearTxt}: ${HUES[c.hue].n}, 호평 ${c.pos}%`);
   ref.g.addEventListener('mousedown',e=>e.preventDefault());
-  ref.g.addEventListener('click',e=>{e.stopPropagation();if(clusterMode()){if(state.mapOver)nearAt(c.cl.x,c.cl.y);else enterSystem(c.ip,c);touch();return}select(c);touch()});
-  ref.g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(c);touch()}});
+  const act=()=>{if(clusterMode()){if(state.mapOver)nearAt(c.cl.x,c.cl.y);else if(isPort())enterSystem(c.ip);else enterSystem(c.ip,c);touch();return}select(c);touch()};
+  ref.g.addEventListener('click',e=>{e.stopPropagation();act()});
+  ref.g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
   ref.g.addEventListener('pointerenter',()=>{hoverItem=c; tip.hidden=false;tip.textContent=`${c.ip.title} ${nm(c)} (${c.year})`;tip.dataset.i=i});
   ref.g.addEventListener('pointerleave',()=>{tip.hidden=true; if(hoverItem===c) hoverItem=null});
   return ref;
@@ -1649,7 +1660,6 @@ $('backBtn').addEventListener('click',()=>{stepBack();touch()});
   joy.addEventListener('pointermove',e=>{if(jv) jset(e)});
   const jend=()=>{jv=null; joy.classList.remove('on'); knob.style.transform=''};
   joy.addEventListener('pointerup',jend); joy.addEventListener('pointercancel',jend);
-  $('pOk').addEventListener('click',()=>{if(clusterMode()&&state.mapOver&&!state.sel){nearAt(vbT.x+vbT.w/2,vbT.y+vbT.h/2); touch(); return} const t=TG(); if(!t) return; t.focus({preventScroll:true}); t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); touch()});
   $('pBack').addEventListener('click',()=>{if(state.view==='sys'&&!state.sel&&!state.zoomed) $('vMap').click(); else stepBack(); touch()});
   [document.querySelector('.app'),$('main'),stage,document.scrollingElement].forEach(el=>el&&(el===document.scrollingElement?window:el).addEventListener('scroll',()=>{if(el.scrollLeft) el.scrollLeft=0; if(el.scrollTop) el.scrollTop=0},{passive:true}));
   ['layoutSeg','pSort'].forEach(id=>{const g=$(id); g.classList.add('fold'); let tm=0; const close=d=>{clearTimeout(tm); tm=setTimeout(()=>g.classList.remove('open'),d)};
@@ -1701,7 +1711,7 @@ function carFrame(dt){
   const cur=IPS.findIndex(x=>x.id===state.sysIp); if(cur!==carCur){carCur=cur; carEls.forEach((e,j)=>e.classList.toggle('on',j%NI===cur))}
 }
 let drag=null, justDragged=false;
-const LIM=()=>{if(clusterMode()){const f=(k,W)=>{const lo=OVER[k],hi=OVER[k]+OVER[W]-vbT[W];return hi<lo?[(lo+hi)/2,(lo+hi)/2]:[lo,hi]},[x0,x1]=f('x','w'),[y0,y1]=f('y','h');return {x0,x1,y0,y1}} return {x0:VB0.x-320,x1:VB0.x+320,y0:VB0.y-220,y1:VB0.y+220}};
+const LIM=()=>{if(clusterMode()){const f=(k,W)=>{const lo=OVER[k],hi=OVER[k]+OVER[W]-vbT[W];return hi<lo?[(lo+hi)/2,(lo+hi)/2]:[lo,hi]},[x0,x1]=f('x','w'),[y0,y1]=f('y','h');return {x0,x1,y0,y1}} const H=homeVB(); return {x0:H.x-320,x1:H.x+320,y0:H.y-220,y1:H.y+220}};
 const rubber=(v,a,b)=>v<a?a-(a-v)*.3:v>b?b+(v-b)*.3:v;
 svg.addEventListener('pointerdown',e=>{if(state.zoomed||e.button!==0) return; drag={x:e.clientX,y:e.clientY,ly:e.clientY,vx:vbT.x,vy:vbT.y,moved:false}});
 addEventListener('pointermove',e=>{if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
@@ -1935,7 +1945,7 @@ function frame(ts){
     if(state.sel&&state.sel.origin){const tg=Math.round(starRot/360)*360; starRot+=(tg-starRot)*Math.min(1,dt*3)}
     planets.forEach(c=>{
       const rr=SYS.r0+c.orbitIdx*SYS.gap, x=rr*Math.cos(c.ang), y=rr*Math.sin(c.ang);
-      const vis=x>-20&&Math.abs(y)<VB0.h/2+c.R*2.5, v=spd(c);
+      const vis=x>-20&&Math.abs(y)<homeVB().h/2+c.R*2.5, v=spd(c);
       c.ang+=(vis?v*.26*(SYS.r0/rr):(v>=0?1:-1)*2.2)*dt*sf;
       if(c.ang>Math.PI) c.ang-=2*Math.PI; if(c.ang<-Math.PI) c.ang+=2*Math.PI;
     });
