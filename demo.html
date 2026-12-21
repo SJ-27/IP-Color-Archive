@@ -895,7 +895,7 @@ const goEat=on=>{const P=new URLSearchParams(location.search); if(on) P.set('eat
 const SHOW_GAL=false, GALS=DATA.galaxies||[], GAL=SHOW_GAL&&GALS.find(g=>decodeURIComponent(location.hash)==='#g='+g.key)||null;
 const IPS=GAL?GAL.ips:DATA.ips, SITES=DATA.sites||['리뷰'];
 (()=>{const btn=document.getElementById('galBtn'), pop=document.getElementById('galPop'), tag=document.getElementById('galTag');
-  if(DATA.demo){tag.classList.add('demoTag');tag.innerHTML='체험용 성단<small>모든 작품과 반응은 가상으로 만든 예시입니다</small>';tag.hidden=false}
+  if(DATA.demo){tag.classList.add('demoTag');tag.innerHTML='체험용 성단<small>모든 반응은 가상으로 만든 예시입니다</small>';tag.hidden=false}
   if(!GALS.length){btn.parentNode.hidden=true;return}
   const opts=[{key:'',name:'한국',n:DATA.ips.length}].concat(GALS.map(g=>({key:g.key,name:g.name,n:g.ips.length})));
   const curKey=GAL?GAL.key:'';
