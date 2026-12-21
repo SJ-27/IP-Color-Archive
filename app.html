@@ -13,7 +13,9 @@
 #pressHint{position:fixed;left:0;top:0;pointer-events:none;z-index:99;background:rgba(6,8,15,.9);color:var(--gold,#F2C960);font-size:var(--t-sm);font-weight:700;padding:.3rem .65rem;border-radius:999px;box-shadow:0 0 0 1px rgba(242,201,96,.5),0 6px 16px rgba(0,0,0,.4);white-space:nowrap;transform:translate(16px,20px);opacity:0;transition:opacity .15s}
 #pressHint.on{opacity:1}
 html.port{font-size:clamp(11px,3.2vw,15px)}
-html.port body{overflow:hidden}
+html.port,html.port body{overflow:hidden;overscroll-behavior:none}
+html.port .app{max-width:100vw;overflow:hidden;grid-template-columns:minmax(0,1fr)}
+html.port main,html.port #deck,html.port .stage,html.port header{min-width:0;max-width:100%}
 html.port .app{gap:.7rem;padding:.8rem .7rem .7rem;grid-template-rows:auto minmax(0,1fr)}
 html.port header{padding-right:0;gap:.5rem .8rem}
 html.port header .ctrls.right{position:absolute;right:0;top:.1rem}
@@ -40,11 +42,24 @@ html.port #pad{display:flex}
 html.port #dots{display:flex}
 #dots i{width:.42rem;height:.42rem;border-radius:50%;background:#2A3044;transition:background .2s,width .2s}
 #dots i.on{background:var(--gold);width:1rem;border-radius:.3rem}
-#pad{display:none;flex:none;align-items:center;justify-content:center;gap:.5rem;padding:.45rem .6rem;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),rgba(11,14,24,.9);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.45);align-self:center}
-#pad button{width:3rem;height:3rem;border-radius:50%;border:0;background:rgba(21,26,40,.9);color:var(--fg);font:700 1.25rem/1 var(--body);box-shadow:0 0 0 1px rgba(242,201,96,.35),inset 0 1px 0 rgba(255,255,255,.08);touch-action:manipulation;cursor:pointer;display:grid;place-items:center}
-#pad button:active{background:rgba(242,201,96,.22)}
-#pad .gap{width:.6rem}
-#pad button.home{width:3.4rem;height:3.4rem;color:var(--gold);box-shadow:0 0 0 1.5px rgba(242,201,96,.7),0 0 16px rgba(242,201,96,.25)}
+#pad{display:none;flex:none;align-items:center;justify-content:space-between;padding:.1rem .4rem}
+#joy{position:relative;width:6.4rem;height:6.4rem;border-radius:50%;background:radial-gradient(circle,rgba(21,26,40,.6) 0 55%,rgba(11,14,24,.95) 56%);box-shadow:0 0 0 1px rgba(242,201,96,.35),inset 0 2px 10px rgba(0,0,0,.6),0 8px 20px rgba(0,0,0,.45);touch-action:none;cursor:grab}
+#joy::before{content:"";position:absolute;inset:.55rem;border-radius:50%;border:1px dashed rgba(255,255,255,.12)}
+#knob{position:absolute;left:50%;top:50%;width:2.8rem;height:2.8rem;margin:-1.4rem 0 0 -1.4rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3A4258,#1A1F2E 70%);box-shadow:0 0 0 1.5px rgba(242,201,96,.75),0 4px 12px rgba(0,0,0,.55),0 0 14px rgba(242,201,96,.2);transition:transform .18s ease-out;pointer-events:none}
+#joy.on #knob{transition:none}
+.pbtn{display:flex;gap:.8rem;align-items:center}
+.pbtn button{width:4.2rem;height:4.2rem;border-radius:50%;border:0;font:700 .92rem/1 var(--body);touch-action:manipulation;cursor:pointer}
+#pBack{background:rgba(21,26,40,.95);color:var(--fg);box-shadow:0 0 0 1px var(--line),0 6px 16px rgba(0,0,0,.45)}
+#pOk{background:rgba(36,29,11,.95);color:var(--gold);box-shadow:0 0 0 1.5px rgba(242,201,96,.75),0 0 18px rgba(242,201,96,.25),0 6px 16px rgba(0,0,0,.45)}
+.pbtn button:active{filter:brightness(1.5)}
+#reti{display:none;position:absolute;left:50%;top:50%;z-index:6;pointer-events:none}
+html.port #reti{display:block}
+#reti i{position:absolute;left:-1.1rem;top:-1.1rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid rgba(242,201,96,.75);box-shadow:0 0 10px rgba(242,201,96,.3)}
+#reti i::before,#reti i::after{content:"";position:absolute;background:rgba(242,201,96,.75)}
+#reti i::before{left:50%;top:-.45rem;width:1.5px;height:3.1rem;margin-left:-.75px}
+#reti i::after{top:50%;left:-.45rem;height:1.5px;width:3.1rem;margin-top:-.75px}
+#retiL{position:absolute;left:1.6rem;top:-.75rem;white-space:nowrap;font-size:.85rem;color:var(--gold);background:rgba(6,8,15,.75);padding:.15rem .45rem;border-radius:4px}
+#retiL:empty{display:none}
 #pcNote{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(4,6,12,.86);padding:1.5rem}
 #pcNote[hidden]{display:none}
 #pcNote .box{max-width:22rem;text-align:center;padding:1.6rem 1.4rem 1.3rem;border-radius:14px;background:rgba(17,21,34,.95);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5)}
@@ -482,14 +497,15 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
       <section class="win" id="wChart" hidden><div class="wb" id="wChartB"></div></section>
       <section class="win" id="wRev" hidden><div class="wb" id="wRevB"></div></section>
 
+      <div id="reti" aria-hidden="true"><i></i><span id="retiL"></span></div>
       <div class="tourBar" id="tourBar" hidden><span class="live">자동 관측</span><span id="tourTxt"></span></div>
       <div class="tourBar tourAsk" id="tourAsk" hidden><span>처음 화면으로 돌아갈까요?</span><button id="askHome">돌아가기</button><button id="askStay">여기서 둘러보기</button></div>
       <div class="tip" id="tip" hidden></div>
       <div class="collhud" id="collHud" hidden></div>
     </div>
+    <div id="pad" role="group" aria-label="조작"><div id="joy" aria-label="이동"><i id="knob"></i></div><div class="pbtn"><button id="pBack">나가기</button><button id="pOk">결정</button></div></div>
     <div id="deck"></div>
     <div id="dots" aria-hidden="true"></div>
-    <div id="pad" role="group" aria-label="조작"><button id="pL" aria-label="왼쪽·이전">◀</button><button id="pOut" aria-label="축소">−</button><button class="home" id="pHome" aria-label="처음으로">⌂</button><button id="pIn" aria-label="확대">+</button><button id="pR" aria-label="오른쪽·다음">▶</button></div>
   </main>
 </div>
 <div id="pcNote" hidden><div class="box"><h3>넓은 화면에서 보기를 추천해요</h3><p>‘원작이 낫다던데?’는 보여 주는 것이 많아 PC나 넓은 화면에서 가장 잘 보입니다.</p><button id="pcGo">그래도 둘러보기</button></div></div>
@@ -1613,15 +1629,21 @@ $('backBtn').addEventListener('click',()=>{stepBack();touch()});
   const paint=()=>{const v=vis(), c=cur(); if(dots.childElementCount!==v.length) dots.innerHTML=v.map(()=>'<i></i>').join(''); [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===c))};
   deck.addEventListener('scroll',paint,{passive:true});
   ['pointerdown','wheel','touchstart'].forEach(t=>deck.addEventListener(t,()=>{pause=performance.now()+9000},{passive:true}));
-  new MutationObserver(()=>{paint()}).observe(deck,{subtree:true,attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(()=>{paint(); setTimeout(()=>{const v=vis(); if(v.length) deck.scrollTo({left:v[Math.min(cur(),v.length-1)].offsetLeft-v[0].offsetLeft})},60)}).observe(deck,{subtree:true,attributes:true,attributeFilter:['hidden']});
   setInterval(()=>{if(!document.documentElement.classList.contains('port')) return; paint(); if(performance.now()<pause) return; const v=vis(); if(v.length<2) return; const n=v[(cur()+1)%v.length]; deck.scrollTo({left:n.offsetLeft-v[0].offsetLeft,behavior:'smooth'})},4500);
-  const ctr=()=>{const r=stage.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]};
-  const pan=k=>{const L=LIM(); vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x+k*vb.w*.28))};
-  $('pL').addEventListener('click',()=>{if(state.view==='sys'&&state.sel&&!$('navPrev').hidden) navGo(-1); else pan(-1); touch()});
-  $('pR').addEventListener('click',()=>{if(state.view==='sys'&&state.sel&&!$('navNext').hidden) navGo(1); else pan(1); touch()});
-  $('pIn').addEventListener('click',()=>{const [x,y]=ctr(); zoomAt(x,y,.78); touch()});
-  $('pOut').addEventListener('click',()=>{if(state.zoomed||state.sel){stepBack(); touch(); return} const w0=vbT.w, [x,y]=ctr(); zoomAt(x,y,1.28); if(Math.abs(vbT.w-w0)<.5) stepBack(); touch()});
-  $('pHome').addEventListener('click',()=>{if(state.view==='sys'){$('vMap').click()} else {state.sel=null; goHome()} touch()});
+  const TG=()=>{const r=stage.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2; let best=null,bd=r.width*.22;
+    document.querySelectorAll('#svg [aria-label][tabindex]').forEach(e=>{const b=e.getBoundingClientRect(); if(!b.width) return; const d=Math.hypot(b.left+b.width/2-cx,b.top+b.height/2-cy)-Math.min(b.width,b.height)/2; if(d<bd){bd=d;best=e}}); return best};
+  setInterval(()=>{if(!document.documentElement.classList.contains('port')) return; const t=TG(); $('retiL').textContent=t?t.getAttribute('aria-label').split(/[:,(]/)[0].trim():''},250);
+  const joy=$('joy'), knob=$('knob'); let jv=null, jl=0;
+  const jset=e=>{const r=joy.getBoundingClientRect(), R=r.width/2, x=e.clientX-r.left-R, y=e.clientY-r.top-R, m=Math.hypot(x,y), k=m>R*.62?R*.62/m:1; knob.style.transform=`translate(${x*k}px,${y*k}px)`; jv=[x*k/(R*.62),y*k/(R*.62)]};
+  const jloop=t=>{if(!jv) return; const dt=Math.min(.05,(t-(jl||t))/1000); jl=t; const L=LIM(), sp=vb.w*.9; vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x+jv[0]*sp*dt)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y+jv[1]*sp*dt)); touch(); requestAnimationFrame(jloop)};
+  joy.addEventListener('pointerdown',e=>{joy.setPointerCapture(e.pointerId); joy.classList.add('on'); jset(e); jl=0; requestAnimationFrame(jloop); e.preventDefault()});
+  joy.addEventListener('pointermove',e=>{if(jv) jset(e)});
+  const jend=()=>{jv=null; joy.classList.remove('on'); knob.style.transform=''};
+  joy.addEventListener('pointerup',jend); joy.addEventListener('pointercancel',jend);
+  $('pOk').addEventListener('click',()=>{const t=TG(); if(!t) return; t.focus({preventScroll:true}); t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); touch()});
+  $('pBack').addEventListener('click',()=>{if(state.view==='sys'&&!state.sel&&!state.zoomed) $('vMap').click(); else stepBack(); touch()});
+  [document.querySelector('.app'),$('main'),stage,document.scrollingElement].forEach(el=>el&&(el===document.scrollingElement?window:el).addEventListener('scroll',()=>{if(el.scrollLeft) el.scrollLeft=0; if(el.scrollTop) el.scrollTop=0},{passive:true}));
   const pc=$('pcNote'); let seen=false; try{seen=sessionStorage.getItem('pcNote')==='1'}catch(e){}
   if(!seen&&matchMedia('(pointer:coarse)').matches&&Math.max(screen.width,screen.height)<1100){pc.hidden=false}
   $('pcGo').addEventListener('click',()=>{pc.hidden=true; try{sessionStorage.setItem('pcNote','1')}catch(e){}});
