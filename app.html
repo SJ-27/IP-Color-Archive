@@ -43,15 +43,14 @@ html.port #dots{display:flex}
 #dots i{width:.42rem;height:.42rem;border-radius:50%;background:#2A3044;transition:background .2s,width .2s}
 #dots i.on{background:var(--gold);width:1rem;border-radius:.3rem}
 #pad{display:none;flex:none;align-items:center;justify-content:space-between;padding:.1rem .4rem}
-#joy{position:relative;width:6.4rem;height:6.4rem;border-radius:50%;background:radial-gradient(circle,rgba(21,26,40,.6) 0 55%,rgba(11,14,24,.95) 56%);box-shadow:0 0 0 1px rgba(242,201,96,.35),inset 0 2px 10px rgba(0,0,0,.6),0 8px 20px rgba(0,0,0,.45);touch-action:none;cursor:grab}
-#joy::before{content:"";position:absolute;inset:.55rem;border-radius:50%;border:1px dashed rgba(255,255,255,.12)}
-#knob{position:absolute;left:50%;top:50%;width:2.8rem;height:2.8rem;margin:-1.4rem 0 0 -1.4rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3A4258,#1A1F2E 70%);box-shadow:0 0 0 1.5px rgba(242,201,96,.75),0 4px 12px rgba(0,0,0,.55),0 0 14px rgba(242,201,96,.2);transition:transform .18s ease-out;pointer-events:none}
+#joy{position:relative;width:6.4rem;height:6.4rem;border-radius:50%;background:rgba(255,255,255,.14);touch-action:none;cursor:grab}
+#knob{position:absolute;left:50%;top:50%;width:2.9rem;height:2.9rem;margin:-1.45rem 0 0 -1.45rem;border-radius:50%;background:#F4F5FA;box-shadow:0 4px 12px rgba(0,0,0,.45);transition:transform .18s ease-out;pointer-events:none}
 #joy.on #knob{transition:none}
-.pbtn{display:flex;gap:.8rem;align-items:center}
-.pbtn button{width:4.2rem;height:4.2rem;border-radius:50%;border:0;font:700 .92rem/1 var(--body);touch-action:manipulation;cursor:pointer}
-#pBack{background:rgba(21,26,40,.95);color:var(--fg);box-shadow:0 0 0 1px var(--line),0 6px 16px rgba(0,0,0,.45)}
-#pOk{background:rgba(36,29,11,.95);color:var(--gold);box-shadow:0 0 0 1.5px rgba(242,201,96,.75),0 0 18px rgba(242,201,96,.25),0 6px 16px rgba(0,0,0,.45)}
-.pbtn button:active{filter:brightness(1.5)}
+.pbtn{display:flex;gap:.9rem;align-items:center}
+.pbtn button{width:4.2rem;height:4.2rem;border-radius:50%;border:0;display:grid;place-items:center;padding:0;touch-action:manipulation;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+#pBack{background:#F4F5FA}
+#pOk{background:#F2C960}
+.pbtn button:active{filter:brightness(.85)}
 #reti{display:none;position:absolute;left:50%;top:50%;z-index:6;pointer-events:none}
 html.port #reti{display:block}
 #reti i{position:absolute;left:-1.1rem;top:-1.1rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid rgba(242,201,96,.75);box-shadow:0 0 10px rgba(242,201,96,.3)}
@@ -503,7 +502,7 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
       <div class="tip" id="tip" hidden></div>
       <div class="collhud" id="collHud" hidden></div>
     </div>
-    <div id="pad" role="group" aria-label="조작"><div id="joy" aria-label="이동"><i id="knob"></i></div><div class="pbtn"><button id="pBack">나가기</button><button id="pOk">결정</button></div></div>
+    <div id="pad" role="group" aria-label="조작"><div id="joy" aria-label="이동"><i id="knob"></i></div><div class="pbtn"><button id="pBack" aria-label="나가기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#141820" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.5"/><path d="M11 5.5 4.5 12l6.5 6.5"/></svg></button><button id="pOk" aria-label="결정"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2.8l2.6 5.5 5.9.8-4.3 4.1 1.1 5.9L12 16.3l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z" fill="#241D0B" stroke="#241D0B" stroke-width="2.4" stroke-linejoin="round"/></svg></button></div></div>
     <div id="deck"></div>
     <div id="dots" aria-hidden="true"></div>
   </main>
