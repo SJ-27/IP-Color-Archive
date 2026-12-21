@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>원작이 낫다던데?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>(()=>{if(!/github\.io$/.test(location.hostname)||window.parent!==window)return;let ok=false;try{ok=localStorage.getItem('ica_ok')==='431b37'}catch(e){}if(ok)return;const H='431b3735f40d8d50ed927bf0ff19d56550a74b0b5c35f2894b1f67a2496314c1';const st=document.createElement('style');st.textContent='html.locked body>*:not(#gate){visibility:hidden!important}#gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#05070F;color:#ECEDF4;font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;padding:24px}#gate form{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(320px,100%)}#gate h1{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}#gate p{margin:0;color:#A3A8BC;font-size:14px;text-align:center;line-height:1.6}#gate input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:999px;border:1px solid #2B3247;background:#0F1320;color:#ECEDF4;font-size:16px;text-align:center;outline:none}#gate input:focus{border-color:#F2C960}#gate button{padding:11px 28px;border-radius:999px;border:0;background:rgba(36,29,11,.95);color:#F2C960;box-shadow:0 0 0 1px rgba(242,201,96,.55);font-size:15px;font-weight:700;cursor:pointer}#gate .err{color:#F19C96;font-size:13px;min-height:1em}';document.documentElement.appendChild(st);document.documentElement.classList.add('locked');const mk=()=>{const g=document.createElement('div');g.id='gate';g.innerHTML='<form><h1>원작이 낫다던데?</h1><p>지금은 비공개 상태입니다.<br>비밀번호를 입력해 주세요.</p><input type="password" autocomplete="current-password" aria-label="비밀번호" required><button type="submit">들어가기</button><div class="err" aria-live="polite"></div></form>';document.body.appendChild(g);const f=g.querySelector('form'),i=g.querySelector('input'),er=g.querySelector('.err');setTimeout(()=>i.focus(),50);f.addEventListener('submit',async e=>{e.preventDefault();let h='';try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value.trim()));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(x){}if(h===H){try{localStorage.setItem('ica_ok','431b37')}catch(x){}g.remove();document.documentElement.classList.remove('locked')}else{er.textContent='비밀번호가 맞지 않아요.';i.select()}})};if(document.body)mk();else addEventListener('DOMContentLoaded',mk)})();</script>
 <style>
 @font-face{font-family:'Num';src:url(fonts/SpaceGrotesk.woff2) format('woff2');font-weight:300 700;unicode-range:U+0030-0039,U+0025,U+002E,U+007E,U+2013}
 @font-face{font-family:'Wooju';src:url(fonts/woojuR.otf) format('opentype');size-adjust:110%}
@@ -43,14 +44,20 @@ html.port #dots{display:flex}
 #dots i{width:.42rem;height:.42rem;border-radius:50%;background:#2A3044;transition:background .2s,width .2s}
 #dots i.on{background:var(--gold);width:1rem;border-radius:.3rem}
 #pad{display:none;flex:none;align-items:center;justify-content:space-between;padding:.1rem .4rem}
-#joy{position:relative;width:6.4rem;height:6.4rem;border-radius:50%;background:rgba(255,255,255,.14);touch-action:none;cursor:grab}
-#knob{position:absolute;left:50%;top:50%;width:2.9rem;height:2.9rem;margin:-1.45rem 0 0 -1.45rem;border-radius:50%;background:#F4F5FA;box-shadow:0 4px 12px rgba(0,0,0,.45);transition:transform .18s ease-out;pointer-events:none}
+#joy{position:relative;width:6.6rem;height:6.6rem;border-radius:50%;background:rgba(21,26,40,.85);border:1px solid var(--line-2);touch-action:none;cursor:grab}
+#joy .ar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#knob{position:absolute;left:50%;top:50%;width:2.8rem;height:2.8rem;margin:-1.4rem 0 0 -1.4rem;border-radius:50%;background:#F4F5FA;box-shadow:0 3px 10px rgba(0,0,0,.45);transition:transform .18s ease-out;pointer-events:none}
 #joy.on #knob{transition:none}
 .pbtn{display:flex;gap:.9rem;align-items:center}
-.pbtn button{width:4.2rem;height:4.2rem;border-radius:50%;border:0;display:grid;place-items:center;padding:0;touch-action:manipulation;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45)}
-#pBack{background:#F4F5FA}
-#pOk{background:#F2C960}
-.pbtn button:active{filter:brightness(.85)}
+.pbtn button{width:4.2rem;height:4.2rem;border-radius:50%;border:1px solid var(--line-2);background:rgba(21,26,40,.85);display:grid;place-items:center;padding:0;touch-action:manipulation;cursor:pointer}
+.pbtn button:active{background:rgba(242,201,96,.18)}
+html.port.far .cltitle{opacity:0;transition:opacity .3s}
+html.port.far #tip{display:none!important}
+html.port .cltitle{transition:opacity .3s}
+html.port #filterBtn .lbl{display:none}
+html.port #filterBtn[aria-expanded="true"] .lbl,html.port #filterBtn .cnt:not([hidden]){display:inline}
+html.port .search{width:1.1rem;transition:width .25s}
+html.port .search:focus-within,html.port .search.has{width:7.5rem}
 #reti{display:none;position:absolute;left:50%;top:50%;z-index:6;pointer-events:none}
 html.port #reti{display:block}
 #reti i{position:absolute;left:-1.1rem;top:-1.1rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid rgba(242,201,96,.75);box-shadow:0 0 10px rgba(242,201,96,.3)}
@@ -169,6 +176,8 @@ svg :focus,svg :focus-visible{outline:none}
 .glassSeg{background:rgba(21,26,40,.6);border:1px solid var(--line-2);border-radius:999px;padding:3px;gap:0}
 .glassSeg button{border:0;background:transparent;padding:.28rem .8rem;color:var(--muted)}
 .glassSeg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.glassSeg.fold button{white-space:nowrap;overflow:hidden;max-width:12rem;transition:max-width .32s ease,padding .32s ease,opacity .25s}
+.glassSeg.fold:not(.open) button:not([aria-pressed="true"]){max-width:0;padding-left:0;padding-right:0;opacity:0}
 #filterBtn .cnt{font-family:var(--num);font-size:var(--t-xs);background:var(--fg);color:var(--bg);border-radius:999px;padding:0 .4rem}
 #filterBtn[aria-expanded="true"]{border-color:var(--fg)}
 .search{display:flex;align-items:center;gap:.4rem;background:rgba(21,26,40,.85);border:1px solid var(--line-2);border-radius:999px;padding:.3rem .8rem;width:6.2rem;transition:width .2s}
@@ -467,7 +476,7 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
         <div class="tools-row">
           <button id="filterBtn" aria-expanded="false" aria-controls="pop">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"></path></svg>
-            필터 <span class="cnt" id="fCount" hidden></span>
+            <span class="lbl">필터</span> <span class="cnt" id="fCount" hidden></span>
           </button>
           <label class="search">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A3A8BC" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
@@ -502,7 +511,7 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
       <div class="tip" id="tip" hidden></div>
       <div class="collhud" id="collHud" hidden></div>
     </div>
-    <div id="pad" role="group" aria-label="조작"><div id="joy" aria-label="이동"><i id="knob"></i></div><div class="pbtn"><button id="pBack" aria-label="나가기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#141820" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.5"/><path d="M11 5.5 4.5 12l6.5 6.5"/></svg></button><button id="pOk" aria-label="결정"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2.8l2.6 5.5 5.9.8-4.3 4.1 1.1 5.9L12 16.3l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z" fill="#241D0B" stroke="#241D0B" stroke-width="2.4" stroke-linejoin="round"/></svg></button></div></div>
+    <div id="pad" role="group" aria-label="조작"><div id="joy" aria-label="이동"><svg class="ar" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#A3A8BC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 13 50 7l6 6"/><path d="M44 87l6 6 6-6"/><path d="M13 44 7 50l6 6"/><path d="M87 44l6 6-6 6"/></g></svg><i id="knob"></i></div><div class="pbtn"><button id="pBack" aria-label="나가기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ECEDF4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5 4 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg></button><button id="pOk" aria-label="결정"><svg viewBox="0 0 24 24" width="27" height="27"><path d="M12 2.8l2.6 5.5 5.9.8-4.3 4.1 1.1 5.9L12 16.3l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z" fill="#F2C960" stroke="#F2C960" stroke-width="2.4" stroke-linejoin="round"/></svg></button></div></div>
     <div id="deck"></div>
     <div id="dots" aria-hidden="true"></div>
   </main>
@@ -964,7 +973,7 @@ IPS.forEach(ip=>{
   ms.forEach(c=>c.cl=o); CL.push(o);
 });
 {const lg=CL.map(o=>Math.log(o.n)), a=Math.min(...lg), b=Math.max(...lg); CL.forEach((o,i)=>o.zd=b>a?(lg[i]-a)/(b-a):1)}
-const WS=1.8; const OVER={x:0,y:0,w:1000,h:750};
+const WS=2.0; const OVER={x:0,y:0,w:1000,h:750};
 let DECO=[];
 function layoutClusters(){
   const B=VB0, L=B.x+110, Rr=B.x+B.w*.9, T=130, Bt=640, lay=state.layout;
@@ -1001,7 +1010,7 @@ const homeVB=()=>clusterMode()?OVER:VB0;
 function goHome(){Object.assign(vbT,homeVB()); state.mapOver=clusterMode(); backLabel()}
 function clampMap(){if(!clusterMode()) return; ['x','y'].forEach(k=>{const W=k==='x'?'w':'h', lo=OVER[k], hi=OVER[k]+OVER[W]-vbT[W]; vbT[k]=hi<lo?(lo+hi)/2:Math.max(lo,Math.min(hi,vbT[k]))})}
 const MAP_OUT=1.25;
-function nearAt(x,y){vbT.w=VB0.w; vbT.h=VB0.h; vbT.x=x-VB0.w/2; vbT.y=y-VB0.h/2; clampMap(); state.mapOver=false; backLabel()}
+function nearAt(x,y){vbT.w=VB0.w*.8; vbT.h=VB0.h*.8; vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); state.mapOver=false; backLabel()}
 const clusterMode=()=>state.view==='map'&&state.layout!=='ring';
 const SYS={cx:0,cy:375,starR:215,r0:400,gap:130};
 const CO={cx:610,cy:375,a:300,b:205,tilt:.45};
@@ -1632,7 +1641,7 @@ $('backBtn').addEventListener('click',()=>{stepBack();touch()});
   setInterval(()=>{if(!document.documentElement.classList.contains('port')) return; paint(); if(performance.now()<pause) return; const v=vis(); if(v.length<2) return; const n=v[(cur()+1)%v.length]; deck.scrollTo({left:n.offsetLeft-v[0].offsetLeft,behavior:'smooth'})},4500);
   const TG=()=>{const r=stage.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2; let best=null,bd=r.width*.22;
     document.querySelectorAll('#svg [aria-label][tabindex]').forEach(e=>{const b=e.getBoundingClientRect(); if(!b.width) return; const d=Math.hypot(b.left+b.width/2-cx,b.top+b.height/2-cy)-Math.min(b.width,b.height)/2; if(d<bd){bd=d;best=e}}); return best};
-  setInterval(()=>{if(!document.documentElement.classList.contains('port')) return; const t=TG(); $('retiL').textContent=t?t.getAttribute('aria-label').split(/[:,(]/)[0].trim():''},250);
+  setInterval(()=>{const R=document.documentElement; if(!R.classList.contains('port')){R.classList.remove('far'); return} const far=clusterMode()&&state.mapOver&&!state.sel; R.classList.toggle('far',far); const t=far?null:TG(); $('retiL').textContent=t?t.getAttribute('aria-label').split(/[:,(]/)[0].trim():''},200);
   const joy=$('joy'), knob=$('knob'); let jv=null, jl=0;
   const jset=e=>{const r=joy.getBoundingClientRect(), R=r.width/2, x=e.clientX-r.left-R, y=e.clientY-r.top-R, m=Math.hypot(x,y), k=m>R*.62?R*.62/m:1; knob.style.transform=`translate(${x*k}px,${y*k}px)`; jv=[x*k/(R*.62),y*k/(R*.62)]};
   const jloop=t=>{if(!jv) return; const dt=Math.min(.05,(t-(jl||t))/1000); jl=t; const L=LIM(), sp=vb.w*.9; vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x+jv[0]*sp*dt)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y+jv[1]*sp*dt)); touch(); requestAnimationFrame(jloop)};
@@ -1640,9 +1649,12 @@ $('backBtn').addEventListener('click',()=>{stepBack();touch()});
   joy.addEventListener('pointermove',e=>{if(jv) jset(e)});
   const jend=()=>{jv=null; joy.classList.remove('on'); knob.style.transform=''};
   joy.addEventListener('pointerup',jend); joy.addEventListener('pointercancel',jend);
-  $('pOk').addEventListener('click',()=>{const t=TG(); if(!t) return; t.focus({preventScroll:true}); t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); touch()});
+  $('pOk').addEventListener('click',()=>{if(clusterMode()&&state.mapOver&&!state.sel){nearAt(vbT.x+vbT.w/2,vbT.y+vbT.h/2); touch(); return} const t=TG(); if(!t) return; t.focus({preventScroll:true}); t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); touch()});
   $('pBack').addEventListener('click',()=>{if(state.view==='sys'&&!state.sel&&!state.zoomed) $('vMap').click(); else stepBack(); touch()});
   [document.querySelector('.app'),$('main'),stage,document.scrollingElement].forEach(el=>el&&(el===document.scrollingElement?window:el).addEventListener('scroll',()=>{if(el.scrollLeft) el.scrollLeft=0; if(el.scrollTop) el.scrollTop=0},{passive:true}));
+  ['layoutSeg','pSort'].forEach(id=>{const g=$(id); g.classList.add('fold'); let tm=0; const close=d=>{clearTimeout(tm); tm=setTimeout(()=>g.classList.remove('open'),d)};
+    g.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; if(!g.classList.contains('open')){e.stopPropagation(); e.preventDefault(); g.classList.add('open'); close(4500); return} close(1100)},true);
+    document.addEventListener('pointerdown',e=>{if(!g.contains(e.target)&&g.classList.contains('open')) close(0)},true)});
   const pc=$('pcNote'); let seen=false; try{seen=sessionStorage.getItem('pcNote')==='1'}catch(e){}
   if(!seen&&matchMedia('(pointer:coarse)').matches&&Math.max(screen.width,screen.height)<1100){pc.hidden=false}
   $('pcGo').addEventListener('click',()=>{pc.hidden=true; try{sessionStorage.setItem('pcNote','1')}catch(e){}});
@@ -1652,7 +1664,7 @@ const noteBtn=$('noteBtn'), tourBtn=$('tourBtn'), descBtn=$('descBtn');
 descBtn.addEventListener('click',()=>{state.desc=!state.desc;descBtn.setAttribute('aria-checked',state.desc);showWins(...winKs);touch()});
 noteBtn.addEventListener('click',()=>{state.notes=!state.notes;noteBtn.setAttribute('aria-checked',state.notes);touch();if(!state.notes)clearNotes()});
 tourBtn.addEventListener('click',()=>{state.tour=!state.tour;tourBtn.setAttribute('aria-checked',state.tour);touch()});
-$('guideBtn').addEventListener('click',()=>{openGuide();touch()});
+$('guideBtn').addEventListener('click',()=>{if(/github\.io$/.test(location.hostname)){const u=new URL('question/',new URL('./',location.href)).href; try{(window.top||window).location.href=u}catch(e){location.href=u} return} openGuide();touch()});
 const fsBtn=$('fsBtn');
 const FRAMED=window.parent!==window;
 fsBtn.addEventListener('click',async()=>{if(FRAMED){parent.postMessage({t:'fs'},'*');return} try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}});
@@ -1694,7 +1706,7 @@ const rubber=(v,a,b)=>v<a?a-(a-v)*.3:v>b?b+(v-b)*.3:v;
 svg.addEventListener('pointerdown',e=>{if(state.zoomed||e.button!==0) return; drag={x:e.clientX,y:e.clientY,ly:e.clientY,vx:vbT.x,vy:vbT.y,moved:false}});
 addEventListener('pointermove',e=>{if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
   if(!drag.moved&&Math.hypot(dx,dy)<(e.pointerType==='mouse'?4:8)) return; drag.moved=true; stage.classList.add('dragging'); tip.hidden=true;
-  if(PTS.size>1) return; const r=stage.getBoundingClientRect(), sc=Math.min(r.width/vb.w,r.height/vb.h), L=LIM();
+  if(PTS.size>1) return; if(e.pointerType!=='mouse'&&document.documentElement.classList.contains('port')) return; const r=stage.getBoundingClientRect(), sc=Math.min(r.width/vb.w,r.height/vb.h), L=LIM();
   vbT.x=rubber(drag.vx-dx/sc,L.x0,L.x1); vbT.y=rubber(drag.vy-dy/sc,L.y0,L.y1); touch()});
 addEventListener('pointerup',()=>{if(drag&&drag.moved){justDragged=true;setTimeout(()=>justDragged=false,0); const L=LIM(); vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y))} drag=null; stage.classList.remove('dragging')});
 svg.addEventListener('click',e=>{if(justDragged){e.stopPropagation();e.preventDefault();justDragged=false}},true);
