@@ -34,8 +34,8 @@ html.port #deck{display:flex}
 html.port #pad{display:flex}
 html.port #deck{order:1}
 html.port #dots{order:2}
-html.port #pad{order:3}
-html.port #vCtrls{order:4;flex:none;margin:0!important;flex-wrap:nowrap;justify-content:center;gap:.4rem .7rem;padding-bottom:.2rem}
+html.port header > #vCtrls{margin:0!important;flex:1 0 100%;flex-wrap:nowrap;justify-content:space-between;gap:.4rem .7rem}
+html.port #backBtn{display:none!important}
 html.port .tsub{display:none}
 html.port header h1{padding-right:7rem}
 html.port .swg{margin-left:0;gap:.55rem}
@@ -52,23 +52,51 @@ html.port .swg .switch svg{width:1.5rem}
 html.port #dots{display:flex}
 #dots i{width:.42rem;height:.42rem;border-radius:50%;background:#2A3044;transition:background .2s,width .2s}
 #dots i.on{background:var(--gold);width:1rem;border-radius:.3rem}
-#pad{display:none;flex:none;align-items:center;justify-content:space-between;padding:.1rem .4rem}
-#joy{position:relative;width:6.6rem;height:6.6rem;border-radius:50%;background:rgba(21,26,40,.85);border:1px solid var(--line-2);touch-action:none;cursor:grab}
+#pad{display:none;position:absolute;inset:0;z-index:6;pointer-events:none}
+#joy,#pBack,#zbar{pointer-events:auto;opacity:.42;transition:opacity .25s}
+#joy.on,#pBack:active,#zbar.on,#zbar:focus-visible,#pBack:focus-visible{opacity:1}
+#pBack[hidden]{display:none!important}
+#zbar{position:absolute;right:.5rem;bottom:5.6rem;width:3.2rem;height:12rem;touch-action:none;cursor:pointer;outline:none}
+#zbar::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2rem;margin-left:-1rem;box-sizing:border-box;border-radius:1rem;background:rgba(21,26,40,.85);border:1px solid var(--line-2)}
+#zbar svg{position:absolute;left:50%;width:.9rem;height:.9rem;margin-left:-.45rem;pointer-events:none}
+#zbar svg.zi{top:.55rem}#zbar svg.zo{bottom:.55rem}
+#ztr{position:absolute;left:50%;top:2.5rem;bottom:2.5rem;width:2px;margin-left:-1px;border-radius:1px;background:#4A5168;pointer-events:none}
+#zkn{position:absolute;left:50%;top:0;width:1.4rem;height:1.4rem;margin:-.7rem 0 0 -.7rem;border-radius:50%;background:#F4F5FA;box-shadow:0 2px 7px rgba(0,0,0,.45)}
+#chipRow,#fstack{display:none}
+html.port.chips #chipRow{display:flex;position:absolute;left:0;right:0;bottom:0;z-index:7;gap:.45rem;padding:.5rem .7rem .6rem;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;box-sizing:border-box}
+#chipRow::-webkit-scrollbar{display:none}
+#chipRow .mchip{flex:none;white-space:nowrap;font-size:.92rem;background:rgba(6,8,15,.82);padding:.2rem .6rem .2rem .4rem;border-radius:8px;border:1px solid var(--line-2)}
+#chipRow .mchip:active{border-color:var(--gold)}
+html.port.chips #joy{bottom:3.5rem}
+html.port.chips .pbtn{bottom:3.5rem}
+html.port.chips #zbar{bottom:8.4rem}
+html.port.fs #fstack{display:flex;flex-direction:column;gap:.4rem;position:absolute;left:.7rem;right:4.9rem;bottom:3.5rem;z-index:8}
+html.port.fs #joy{opacity:0;pointer-events:none}
+.fnote{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:.15rem;padding:.45rem .7rem .5rem;border-radius:10px;border:1px solid var(--glass-line);background:rgba(18,22,35,.9);cursor:pointer;opacity:0;animation:fin .3s ease-out forwards}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fnote .ft{display:flex;align-items:center;gap:.3rem;font-size:.85rem;font-weight:700}
+.fnote .fx{font-family:var(--cmt);font-size:.95rem;line-height:1.45;color:var(--fg);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html.port .car{transition:width .3s}
+html.port .systitle{transition:opacity .2s}
+html.port:has(.car.open) .systitle{opacity:0}
+html.port:not(.far) .demoTag{display:none}
+html.port .car:not(.open){width:var(--cw,8rem);max-width:60%;-webkit-mask-image:none;mask-image:none;cursor:pointer}
+html.port .car:not(.open) .ci:not(.on){visibility:hidden}
+#joy{position:absolute;left:.7rem;bottom:.7rem;width:6.6rem;height:6.6rem;border-radius:50%;background:rgba(21,26,40,.85);border:1px solid var(--line-2);touch-action:none;cursor:grab}
 #joy .ar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #knob{position:absolute;left:50%;top:50%;width:2.8rem;height:2.8rem;margin:-1.4rem 0 0 -1.4rem;border-radius:50%;background:#F4F5FA;box-shadow:0 3px 10px rgba(0,0,0,.45);transition:transform .18s ease-out;pointer-events:none}
 #joy.on #knob{transition:none}
-.pbtn{display:flex;gap:.9rem;align-items:center}
-.pbtn button{width:4.2rem;height:4.2rem;border-radius:50%;border:1px solid var(--line-2);background:rgba(21,26,40,.85);display:grid;place-items:center;padding:0;touch-action:manipulation;cursor:pointer}
+.pbtn{position:absolute;right:.7rem;bottom:.7rem}
+.pbtn button{width:4rem;height:4rem;border-radius:50%;border:1px solid var(--line-2);background:rgba(21,26,40,.85);display:grid;place-items:center;padding:0;touch-action:manipulation;cursor:pointer}
 .pbtn button:active{background:rgba(242,201,96,.18)}
-html.port.far .cltitle{opacity:0;transition:opacity .3s}
 html.port.far #tip{display:none!important}
-html.port .cltitle{transition:opacity .3s}
 html.port #filterBtn .lbl{display:none}
 html.port #filterBtn[aria-expanded="true"] .lbl,html.port #filterBtn .cnt:not([hidden]){display:inline}
 html.port .search{width:1.1rem;transition:width .25s}
 html.port .search:focus-within,html.port .search.has{width:7.5rem}
 #reti{display:none;position:absolute;left:50%;top:50%;z-index:6;pointer-events:none}
 html.port #reti{display:none}
+@media (pointer:coarse){html.port #tip{display:none!important}}
 #reti i{position:absolute;left:-1.1rem;top:-1.1rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid rgba(242,201,96,.75);box-shadow:0 0 10px rgba(242,201,96,.3)}
 #reti i::before,#reti i::after{content:"";position:absolute;background:rgba(242,201,96,.75)}
 #reti i::before{left:50%;top:-.45rem;width:1.5px;height:3.1rem;margin-left:-.75px}
@@ -526,10 +554,12 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
       <div id="reti" aria-hidden="true"><i></i><span id="retiL"></span></div>
       <div class="tourBar" id="tourBar" hidden><span class="live">자동 관측</span><span id="tourTxt"></span></div>
       <div class="tourBar tourAsk" id="tourAsk" hidden><span>처음 화면으로 돌아갈까요?</span><button id="askHome">돌아가기</button><button id="askStay">여기서 둘러보기</button></div>
+      <div id="pad" role="group" aria-label="조작"><div id="joy" aria-label="이동"><svg class="ar" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#A3A8BC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 13 50 7l6 6"/><path d="M44 87l6 6 6-6"/><path d="M13 44 7 50l6 6"/><path d="M87 44l6 6-6 6"/></g></svg><i id="knob"></i></div><div class="pbtn"><button id="pBack" aria-label="나가기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ECEDF4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5 4 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg></button></div><div id="zbar" role="slider" tabindex="0" aria-label="확대·축소" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg class="zi" viewBox="0 0 12 12" stroke="#C9CDDC" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h8M6 2v8"/></svg><div id="ztr"><i id="zkn"></i></div><svg class="zo" viewBox="0 0 12 12" stroke="#C9CDDC" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h8"/></svg></div></div>
+      <div id="fstack"></div>
+      <div id="chipRow"></div>
       <div class="tip" id="tip" hidden></div>
       <div class="collhud" id="collHud" hidden></div>
     </div>
-    <div id="pad" role="group" aria-label="조작"><div id="joy" aria-label="이동"><svg class="ar" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#A3A8BC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 13 50 7l6 6"/><path d="M44 87l6 6 6-6"/><path d="M13 44 7 50l6 6"/><path d="M87 44l6 6-6 6"/></g></svg><i id="knob"></i></div><div class="pbtn"><button id="pBack" aria-label="나가기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ECEDF4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5 4 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg></button></div></div>
     <div id="deck"></div>
     <div id="dots" aria-hidden="true"></div>
   </main>
@@ -865,7 +895,7 @@ const goEat=on=>{const P=new URLSearchParams(location.search); if(on) P.set('eat
 const SHOW_GAL=false, GALS=DATA.galaxies||[], GAL=SHOW_GAL&&GALS.find(g=>decodeURIComponent(location.hash)==='#g='+g.key)||null;
 const IPS=GAL?GAL.ips:DATA.ips, SITES=DATA.sites||['리뷰'];
 (()=>{const btn=document.getElementById('galBtn'), pop=document.getElementById('galPop'), tag=document.getElementById('galTag');
-  if(DATA.demo){tag.innerHTML='체험용 성단<small>모든 작품과 반응은 가상으로 만든 예시입니다</small>';tag.hidden=false}
+  if(DATA.demo){tag.classList.add('demoTag');tag.innerHTML='체험용 성단<small>모든 작품과 반응은 가상으로 만든 예시입니다</small>';tag.hidden=false}
   if(!GALS.length){btn.parentNode.hidden=true;return}
   const opts=[{key:'',name:'한국',n:DATA.ips.length}].concat(GALS.map(g=>({key:g.key,name:g.name,n:g.ips.length})));
   const curKey=GAL?GAL.key:'';
@@ -917,7 +947,7 @@ IPS.forEach((ip,ii)=>{
   ip.media.forEach(m=>{
     m.ip=ip; m.idx=ITEMS.length; m.seed=ITEMS.length*3.7+1; m.R=6.5+2.4*Math.sqrt((m.pending?150:m.n)/100); m.cur=null;
     const seq=m.seq||[]; delete m.seq;
-    m.parts=[m,...seq.map(x=>x.empty?{...m,hue:null,subs:[],emo:null,spikes:[],marks:[],glints:[],gripeN:{},hist:null,avgStar:null,starN:0,reviews:[],lines:null,partial:0,...x,parts:null}:({...m,...x,parts:null}))];
+    m.parts=[m,...seq.map(x=>x.empty?{...m,hue:null,subs:[],emo:null,spikes:[],marks:[],glints:[],gripeN:{},hist:null,avgStar:null,starN:0,reviews:[],lines:null,partial:0,...x,parts:null}:({...m,good:null,...x,parts:null}))];
     m.parts.forEach((p,pi)=>{
       p.marks=p.marks||[]; p.subs=p.subs||[]; p.spikes=p.spikes||[]; p.glints=p.glints||[]; p.few=p.n<50; p.seed=m.seed+pi*.37; p.ring=p.mag?7-p.mag:ringOf(p.s); p.form=p.empty?null:formOf(p);
       p.reviews=proc(p.reviews,p,`r${m.idx}_${pi}`,m,pi);
@@ -938,10 +968,9 @@ const svg=$('svg'),gChips=$('chips'),gBg=$('bg'),gUnder=$('under'),gOver=$('over
 const stage=$('stage'),tip=$('tip'),card=$('card'),modal=$('modal');
 const PORT=()=>innerWidth<760||innerWidth/innerHeight<.9;
 const isPort=()=>document.documentElement.classList.contains('port');
-function setPort(){const on=PORT(), deck=$('deck'), vc=$('vCtrls'), hd=document.querySelector('header'); document.documentElement.classList.toggle('port',on);
-  if(on&&vc.parentNode!==$('main')) $('main').appendChild(vc); if(!on&&vc.parentNode!==hd) hd.insertBefore(vc,hd.querySelector('.ctrls.right'));
+function setPort(){const on=PORT(), deck=$('deck'); document.documentElement.classList.toggle('port',on);
   ['wDesc','wStat','wChart','wRev'].forEach(id=>{const w=$(id); if(on&&w.parentNode!==deck) deck.appendChild(w); if(!on&&w.parentNode!==stage) stage.insertBefore(w,$('tourBar'))})}
-function fitStage(){setPort(); if(document.documentElement.classList.contains('port')){const H=$('main').clientHeight, W=stage.getBoundingClientRect().width, rem=parseFloat(getComputedStyle(document.documentElement).fontSize); const h=Math.round(Math.min(W*1.12,Math.max(W*.85,H-rem*20))); stage.style.height=h+'px'; stage.style.setProperty('--cut','0px'); return}
+function fitStage(){setPort(); if(document.documentElement.classList.contains('port')){const H=$('main').clientHeight, W=stage.getBoundingClientRect().width, rem=parseFloat(getComputedStyle(document.documentElement).fontSize); const h=Math.round(Math.min(W*1.35,Math.max(W*.85,H-rem*17.5))); stage.style.height=h+'px'; stage.style.setProperty('--cut','0px'); return}
   stage.style.height=''; const H=$('main').clientHeight, W=stage.getBoundingClientRect().width; stage.style.setProperty('--cut',Math.max(0,Math.round(H-W/2.39))+'px')}
 function placeDesc(){
   const W=$('wDesc'), C=$('wChart'); if(!W||!C) return; if(document.documentElement.classList.contains('port')){W.classList.remove('lowered');W.style.top='';W.style.bottom='';return}
@@ -1022,7 +1051,12 @@ function layoutClusters(){
     CL.forEach(o=>{const rd=o.rad/WS; if(colX) o.tx+=(colX(o)-o.tx)*.08; o.tx=Math.max(B.x+rd+20,Math.min(Rr+60-rd,o.tx)); o.ty=Math.max(rd+60,Math.min(690-rd,o.ty))});
   }
   const cx0=B.x+B.w/2, cy0=B.y+B.h/2;
-  CL.forEach(o=>{o.tx=cx0+(o.tx-cx0)*WS; o.ty=cy0+(o.ty-cy0)*WS});
+  CL.forEach(o=>{o.tx=cx0+(o.tx-cx0)*WS; o.ty=cy0+(o.ty-cy0)*WS*(isPort()?1.65:1)});
+  if(isPort()){const u=Math.max(1900,Math.max(...CL.map(o=>o.tx+o.rad))-Math.min(...CL.map(o=>o.tx-o.rad))+280)/Math.max(1,stage.getBoundingClientRect().width), fs=parseFloat(getComputedStyle(document.documentElement).fontSize)*.62*u;
+    for(let it=0;it<260;it++){let mv=false;
+      for(let i=0;i<CL.length;i++) for(let j=i+1;j<CL.length;j++){const A=CL[i],Z=CL[j], ha=A.ip.title.length*fs*.48, hz=Z.ip.title.length*fs*.48; if(Math.abs(A.tx-Z.tx)>=ha+hz) continue;
+        const d=(Z.ty+Z.rad)-(A.ty+A.rad), k=fs*1.35-Math.abs(d); if(k>0){const g=(d<0?-1:1)*(k/2+.5); A.ty-=g; Z.ty+=g; mv=true}}
+      if(!mv) break}}
   const x0=Math.min(...CL.map(o=>o.tx-o.rad))-140, x1=Math.max(...CL.map(o=>o.tx+o.rad))+140, y0=Math.min(...CL.map(o=>o.ty-o.rad))-110, y1=Math.max(...CL.map(o=>o.ty+o.rad))+150;
   const ar=B.w/B.h, w=Math.max(x1-x0,(y1-y0)*ar,B.w*1.25), h=w/ar;
   Object.assign(OVER,{w,h,x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2});
@@ -1035,16 +1069,19 @@ const MAP_OUT=1.25;
 function nearAt(x,y){const f=isPort()?.62:.8; vbT.w=VB0.w*f; vbT.h=VB0.h*f; vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); state.mapOver=false; backLabel()}
 const clusterMode=()=>state.view==='map'&&state.layout!=='ring';
 const SYS={cx:0,cy:375,starR:215,r0:400,gap:130};
+const SLOW=-.95;
 const CO={cx:610,cy:375,a:300,b:205,tilt:.45};
 let planets=[], starRot=0, beltRot=0, SPEC={belt:null,comets:[],moons:[]}, ORB=[];
 function setupSystem(){
   const ip=IPS.find(i=>i.id===state.sysIp);
-  planets=ip.media.filter(m=>!m.origin);
+  planets=ip.media.filter(m=>!m.origin); SYS.gap=isPort()?Math.max(66,Math.min(130,400/Math.max(1,planets.length-1))):130;
   const key={dist:c=>DIST[c.dist][2]*1e4+c.year,year:c=>c.year,pos:c=>(c.pending?1e3:-c.pos)*1e4+c.year}[state.psort];
   planets.sort((a,b)=>key(a)-key(b));
-  planets.forEach((c,i)=>{c.orbitIdx=i; if(c.ang==null) c.ang=-.35+i*.28});
+  planets.forEach((c,i)=>{c.orbitIdx=i; if(c.ang==null) c.ang=isPort()?SLOW+((i*2)%3-1)*.24:-.35+i*.28});
   buildSpecials(ip);
 }
+function portVis(c,a){const rr=SYS.r0+c.orbitIdx*SYS.gap, x=SYS.cx+rr*Math.cos(a), y=SYS.cy-rr*Math.sin(a), m=c.R*2.4;
+  return x>Math.min(SYSV.x,vb.x)-m&&x<Math.max(SYSV.x+SYSV.w,vb.x+vb.w)+m&&y>Math.min(SYSV.y,vb.y)-m&&y<Math.max(SYSV.y+SYSV.h,vb.y+vb.h)+m}
 function sysTarget(c){
   if(c.origin) return {x:SYS.cx,y:SYS.cy,R:SYS.starR,rot:starRot};
   const rr=SYS.r0+c.orbitIdx*SYS.gap; return {x:SYS.cx+rr*Math.cos(c.ang),y:SYS.cy-rr*Math.sin(c.ang),R:c.R*1.65,rot:0};
@@ -1099,7 +1136,7 @@ function fitVB(){
   VB0.h=750; VB0.w=Math.max(1000,750*ar); if(ar<4/3){VB0.w=1000;VB0.h=1000/ar}
   VB0.x=500-VB0.w/2; VB0.y=375-VB0.h/2;
   SYS.cx=VB0.x+VB0.w/4; CO.cx=SYS.cx+640;
-  {const w=SYS.r0+SYS.gap+110, h=w/ar; Object.assign(SYSV,{w,h,x:SYS.cx-8,y:SYS.cy-h/2})}
+  {const w=SYS.r0+240, h=w/ar; Object.assign(SYSV,{w,h,x:SYS.cx-SYS.starR*.6,y:SYS.cy-SYS.starR*.6}); if(isPort()){CO.cx=SYS.cx+500; CO.cy=SYS.cy+60} else CO.cy=375}
   layoutClusters();
   if(!state.zoomed){if(state.mapOver||!clusterMode()) goHome(); else clampMap()}
 }
@@ -1145,13 +1182,13 @@ function drawBg(){
     const glow=el('circle',{cx:SYS.cx,cy:SYS.cy,r:SYS.starR*2.6,fill:`url(#${gid})`}); glow.style.pointerEvents='none'; gBg.appendChild(glow);
     planets.forEach((c,i)=>{
       const rr=SYS.r0+i*SYS.gap, o=el('circle',{cx:SYS.cx,cy:SYS.cy,r:rr,fill:'none',stroke:'#2A3149','stroke-width':1}); gBg.appendChild(o); ORB.push({o,c});
-      const t=el('text',{x:SYS.cx+rr*Math.cos(-.5)+6,y:SYS.cy-rr*Math.sin(-.5)+14,fill:'#7C829A','font-family':'Wooju, sans-serif'});
+      const t=el('text',{x:SYS.cx+rr*Math.cos(isPort()?SLOW:-.5)+6,y:SYS.cy-rr*Math.sin(isPort()?SLOW:-.5)+14,fill:'#7C829A','font-family':'Wooju, sans-serif'});
       t.textContent=state.psort==='dist'?DIST[c.dist][0]:state.psort==='pos'?(c.col?'수집 중':`호평 ${c.pos}%`):String(c.year); gBg.appendChild(t); RL.push({t,fs:.76});
     });
     if(COMETS.some(c=>c.ip===ip)){let d='';for(let i=0;i<=80;i++){const p=cometPos(i/80*6.283);d+=(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)} gBg.appendChild(el('path',{d:d+'Z',fill:'none',stroke:'#2A3149','stroke-dasharray':'2 7'}))}
-    const TP=isPort(), tx0=TP?SYSV.x+24:VB0.x+30, ty0=TP?SYSV.y+SYSV.h-70:690;
-    const t1=el('text',{class:'systitle',x:tx0,y:ty0,'font-weight':700,fill:'#ECEDF4','font-family':'Wooju, sans-serif'}); t1.textContent=ip.title; gBg.appendChild(t1); RL.push({t:t1,fs:1.5});
-    const t2=el('text',{class:'systitle',x:tx0,y:ty0+30,fill:'#A3A8BC','font-family':'Wooju, sans-serif'}); t2.textContent=`${ip.origin} 원작 ${ip.oyear}, ${ip.subgenre||ip.genre||''}, 행성 ${planets.filter(c=>!c.col).length}개${planets.some(c=>c.col)?`, 수집 중 ${planets.filter(c=>c.col).length}개`:''}`; gBg.appendChild(t2); RL.push({t:t2,fs:.9});
+    const TP=isPort(), sr=stageRect(), tk=SYSV.w/Math.max(1,sr.width), tx0=TP?SYSV.x+SYSV.w-14*tk:VB0.x+30, ty0=TP?SYSV.y+ROOT*2.2*tk:690, ta=TP?'end':'start';
+    const t1=el('text',{class:'systitle','text-anchor':ta,x:tx0,y:ty0,'font-weight':700,fill:'#ECEDF4','font-family':'Wooju, sans-serif'}); t1.textContent=TP?`${ip.origin} 원작 ${ip.oyear}`:ip.title; gBg.appendChild(t1); RL.push({t:t1,fs:TP?1:1.5});
+    const t2=el('text',{class:'systitle','text-anchor':ta,x:tx0,y:ty0+(TP?ROOT*1.5*tk:30),fill:'#A3A8BC','font-family':'Wooju, sans-serif'}); t2.textContent=`${TP?'':`${ip.origin} 원작 ${ip.oyear}, `}${ip.subgenre||ip.genre||''}, 행성 ${planets.filter(c=>!c.col).length}개${planets.some(c=>c.col)?`, 수집 중 ${planets.filter(c=>c.col).length}개`:''}`; gBg.appendChild(t2); RL.push({t:t2,fs:.9});
   }
   const K=remUnits(); setFS(K);
 }
@@ -1175,6 +1212,7 @@ svg.addEventListener('click',e=>{if(justDragged||e.target.closest('.chip,.spec,.
   [...planets.filter(c=>!c.origin),...COMETS.filter(c=>c.ip===ip)].forEach(c=>{if(!c.cur) return; const d=Math.hypot(P.p.x-c.cur.x,P.p.y-c.cur.y)-(c.cur.R||6); if(d<34/P.k&&d<bd){bd=d;best=c}});
   if(best){if(best!==state.sel) select(best); touch(); return}
   if(state.sel){deselect();touch();return}
+  if(isPort()) return;
   const out=Math.max(SYS.starR,...ORB.map(o=>+o.o.getAttribute('r')));
   if(Math.hypot(P.p.x-SYS.cx,P.p.y-SYS.cy)>out+SYS.gap*.5){stepBack();touch()}
 });
@@ -1184,15 +1222,29 @@ function toScreen(x,y){
   return {x:(r.width-vb.w*sc)/2+(x-vb.x)*sc,y:(r.height-vb.h*sc)/2+(y-vb.y)*sc,sc,w:r.width,h:r.height};
 }
 const isStar=c=>state.view==='sys'&&c.origin;
+const ZP={c:null,x:0,y:0,f:1};
+const zpMove=()=>{if(live.length) clearNotes(); nextNoteAt=performance.now()+900};
+const zpBy=(dx,dy)=>{zpMove(); ZP.x=Math.max(-1,Math.min(1,ZP.x+dx)); ZP.y=Math.max(-1,Math.min(1,ZP.y+dy))};
+const zRange=()=>state.zoomed?[.45,2.4]:clusterMode()?[VB0.w*.45,OVER.w]:state.view==='sys'?[SYSV.w*.5,SYSV.w*1.8]:[VB0.w*.45,VB0.w*1.25];
+const zGet=()=>{const [a,b]=zRange(), v=state.zoomed?ZP.f:vbT.w; return Math.max(0,Math.min(1,Math.log(b/v)/Math.log(b/a)))};
+function zSet(v,mx,my){const [a,b]=zRange(); v=Math.max(a,Math.min(b,v));
+  if(state.zoomed){zpMove(); ZP.f=v; return}
+  if(mx==null){mx=vbT.x+vbT.w/2; my=vbT.y+vbT.h/2}
+  const k=v/vbT.w; vbT.x=mx-(mx-vbT.x)*k; vbT.y=my-(my-vbT.y)*k; vbT.w=v; vbT.h*=k;
+  if(clusterMode()){clampMap(); const o=v>OVER.w*.8; if(o!==state.mapOver){state.mapOver=o; backLabel()}}
+  else{const L=LIM(); vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y))}}
+let zShown=-1;
+function zSync(){const t=zGet(); if(Math.abs(t-zShown)<.002) return; zShown=t; $('zkn').style.top=((1-t)*100).toFixed(1)+'%'; $('zbar').setAttribute('aria-valuenow',Math.round(t*100))}
 function zoomFor(c){
   if(!c.cur) return;
   let RT=118; if(isStar(c)) RT=165; else if(c.kind==='belt') RT=300; else if(c.kind==='comet') RT=26;
   const R=c.kind==='belt'?SYS.starR+75:c.cur.R, z=Math.max(.3,RT/R), w=VB0.w/z, h=VB0.h/z;
   const cx=c.kind==='belt'?SYS.cx:c.cur.x, cy=c.kind==='belt'?SYS.cy:c.cur.y;
-  vbT.x=cx-w*(isStar(c)?.46:.42); vbT.y=cy-h*.46; vbT.w=w; vbT.h=h;
+  if(ZP.c!==c){ZP.c=c;ZP.x=ZP.y=0;ZP.f=1} const f=ZP.f;
+  vbT.x=cx-w*f*(isStar(c)?.46:.42)+ZP.x*w; vbT.y=cy-h*f*(document.documentElement.classList.contains('fs')?.33:.46)+ZP.y*h; vbT.w=w*f; vbT.h=h*f;
 }
 function zoomOut(){state.zoomed=false;goHome()}
-function backLabel(){const b=$('backBtn'), toMap=!state.sel&&state.view==='sys', toOver=!state.sel&&clusterMode()&&!state.mapOver; b.hidden=!state.sel&&!toMap&&!toOver; b.lastChild.textContent=toMap?' 성단 지도로':toOver?' 전체 지도로':' 다시 멀리 보기'; navSync()}
+function backLabel(){const b=$('backBtn'), toMap=!state.sel&&state.view==='sys', toOver=!state.sel&&clusterMode()&&!state.mapOver; b.hidden=!state.sel&&!toMap&&!toOver; b.lastChild.textContent=toMap?' 성단 지도로':toOver?' 전체 지도로':' 다시 멀리 보기'; $('pBack').hidden=b.hidden; navSync()}
 const sysList=ip=>ITEMS.filter(m=>m.ip===ip).sort((a,b)=>(b.origin?1:0)-(a.origin?1:0)||a.year-b.year||a.idx-b.idx);
 function navSync(){const c=state.sel, on=!!(c&&!c.kind&&state.view==='sys'&&sysList(c.ip).length>1); $('navPrev').hidden=$('navNext').hidden=!on; document.body.classList.toggle('picked',!!(c&&state.view==='sys'))}
 function navGo(d){const c=state.sel; if(!c||c.kind||state.view!=='sys') return;
@@ -1254,6 +1306,7 @@ function emoFilter(ks){
   hookRevs($('wRevB'));
   $('wRevB').querySelector('.rclr').addEventListener('click',e=>{e.stopPropagation(); if(c&&!c.kind) $('wRevB').innerHTML=revRows(c.parts[state.pi].reviews,c.parts[state.pi].n-c.parts[state.pi].reviews.filter(r=>!r.glint).length), hookRevs($('wRevB')); else summary(); touch()});
   if(W.rev.hidden&&state.desc) showWins(...winKs,'rev');
+  if(isPort()) $('deck').scrollTo({left:$('wRev').offsetLeft,behavior:'smooth'});
   $('wRevB').scrollTop=0;
   requestAnimationFrame(()=>{W.rev.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); W.rev.classList.remove('flash'); void W.rev.offsetWidth; W.rev.classList.add('flash')});
 }
@@ -1379,6 +1432,7 @@ function goodFilter(t){
   hookRevs($('wRevB'));
   $('wRevB').querySelector('.rclr').addEventListener('click',e=>{e.stopPropagation(); $('wRevB').innerHTML=revRows(v.reviews,v.n-v.reviews.filter(r=>!r.glint).length); hookRevs($('wRevB')); touch()});
   if(W.rev.hidden&&state.desc) showWins(...winKs,'rev');
+  if(isPort()) $('deck').scrollTo({left:$('wRev').offsetLeft,behavior:'smooth'});
   $('wRevB').scrollTop=0; requestAnimationFrame(()=>{W.rev.classList.remove('flash'); void W.rev.offsetWidth; W.rev.classList.add('flash')});
 }
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#wChart [data-gt]'); if(!t) return; e.stopPropagation(); goodFilter(t.dataset.gt); touch()});
@@ -1387,6 +1441,7 @@ function tlHTML(v){
   return `<div class="tlb"><h4>시기별 반응</h4>${v.tl.map(p=>{const t=Object.values(p.emo).reduce((a,x)=>a+x,0)||1; const comp=Object.entries(p.emo).sort((a,b)=>HUE_ORDER.indexOf(a[0])-HUE_ORDER.indexOf(b[0]));
     return `<span>${p.name}</span><span class="sb">${comp.map(([k,x])=>`<i style="width:${x/t*100}%;background:${sw(k)}" data-tip="${fullName(k)} ${Math.round(x/t*100)}%"></i>`).join('')}</span><span class="v num">${p.n}건${p.pos!=null?`(호평 ${p.pos}%)`:''}</span>`}).join('')}</div>`}
 function select(c,pi=0){
+  clearChips();
   if(c.kind) return selectSpecial(c);
   if(c.pending) return selectPending(c);
   state.sel=c; state.pi=pi; state.zoomed=true; backLabel();
@@ -1401,7 +1456,7 @@ function select(c,pi=0){
   hookMore();
   const nt=v.source&&v.source.ntext, coll=v.source&&v.source.collected?`${v.source.collected} 수집 (총 ${v.n.toLocaleString()}건${nt&&nt<v.n?` 중 ${nt.toLocaleString()}건`:''}${(()=>{const ex=[v.source.plain&&`무난 ${v.source.plain.toLocaleString()}`,v.source.pre&&`기대평 ${v.source.pre.toLocaleString()}`].filter(Boolean);return ex.length?`, ${ex.join('·')}건 제외`:''})()})`:'';
   const chips=markChips(v,c);
-  $('wStatB').innerHTML=`<div class="markchips">${chips}</div>`;
+  const inRow=isPort(); $('wStatB').innerHTML=inRow?'':`<div class="markchips">${chips}</div>`; $('chipRow').innerHTML=inRow?chips:''; $('chipRow').scrollLeft=0; document.documentElement.classList.toggle('chips',inRow&&!!chips);
   $('wChartB').innerHTML=`
     <div class="sthead">${v.form?`<p class="form">#${v.form}</p>`:'<span></span>'}${coll?`<span class="coll num">${coll}</span>`:''}</div>
     <div class="vline"><span><b class="num">${v.pos}%</b> 호평</span><span title="무난한 반응 ${v.plain!=null?v.plain+'%':''}">${magIcon(v.ring,18)}${MAG_TXT[6-v.ring]}</span>${v.avgStar?`<span class="num">★ ${v.avgStar.toFixed(1)}/5</span>`:''}</div>
@@ -1409,9 +1464,9 @@ function select(c,pi=0){
       <div>${emoChart(comp,ct)}${originBar(c,comp,ct)}</div>
       ${hasH?`<div class="hist">${v.hist.map((x,i)=>`<div>${x}%<i style="height:${Math.max(2,x/hmax*70)}%;background:${i>=3?colOf(v.hue,v.s,v.pos):'#3A4157'}"></i>★${i+1}</div>`).join('')}</div>`:''}</div>${goodHTML(v)}${pi===0?oxHTML(v)+tlHTML(v):''}`;
   $('wRevB').innerHTML=revRows(v.reviews,v.n-v.reviews.filter(r=>!r.glint).length);
-  hookRevs($('wRevB')); hookChips($('wStatB'),v);
+  hookRevs($('wRevB')); hookChips($(inRow?'chipRow':'wStatB'),v);
   if(n>1){$('seqPrev').addEventListener('click',e=>{e.stopPropagation();select(c,pi-1);touch()});$('seqNext').addEventListener('click',e=>{e.stopPropagation();select(c,pi+1);touch()})}
-  setHud(pi===0?v:{rate:v.rate}); showWins('desc',...(chips?['stat']:[]),'chart','rev'); $('wDescB').scrollTop=0;
+  setHud(pi===0?v:{rate:v.rate}); showWins('desc',...(chips&&!inRow?['stat']:[]),'chart','rev'); $('wDescB').scrollTop=0;
   const h=REFS[c.idx]&&REFS[c.idx].hitG; if(h){h.classList.add('hint');setTimeout(()=>h.classList.remove('hint'),2400)}
 }
 function seqNavHTML(c,pi){const n=c.parts.length,v=c.parts[pi];return `<span class="seqnav"><button id="seqPrev" aria-label="이전 기수" ${pi===0?'disabled':''}>‹</button><span><b>${pi===0?'종합':v.label}</b> ${pi+1}/${n}</span><button id="seqNext" aria-label="다음 기수" ${pi===n-1?'disabled':''}>›</button></span>`}
@@ -1450,7 +1505,7 @@ $('wDesc').classList.remove('open'); hookThumb($('wDescB')); $('wRevB').innerHTM
 function fitTitles(root){root.querySelectorAll('.rank span[data-t]').forEach(sp=>{const t=sp.dataset.t, m=sp.dataset.m; sp.textContent=t+' '+m; if(sp.scrollWidth<=sp.clientWidth+1) return;
   for(let k=t.length-1;k>=2;k--){const h=Math.ceil(k/2), tl=k-h; sp.textContent=t.slice(0,h)+'…'+(tl?t.slice(t.length-tl):'')+' '+m; if(sp.scrollWidth<=sp.clientWidth+1) return}
   sp.textContent=t.slice(0,2)+'… '+m})}
-function deselect(){state.sel=null;clearNotes();zoomOut();summary()}
+function deselect(){state.sel=null;clearChips();clearNotes();zoomOut();summary()}
 const GK=['crack','dent','fade','pixel','spike','hole','slice','debris','stain'], GN=k=>KIND[k]||MARK[k];
 function summary(){
   setHud(null);
@@ -1669,12 +1724,19 @@ $('backBtn').addEventListener('click',()=>{stepBack();touch()});
   setInterval(()=>{const R=document.documentElement; if(!R.classList.contains('port')){R.classList.remove('far'); return} const far=clusterMode()&&state.mapOver&&!state.sel; R.classList.toggle('far',far); const t=far?null:TG(); $('retiL').textContent=t?t.getAttribute('aria-label').split(/[:,(]/)[0].trim():''},200);
   const joy=$('joy'), knob=$('knob'); let jv=null, jl=0;
   const jset=e=>{const r=joy.getBoundingClientRect(), R=r.width/2, x=e.clientX-r.left-R, y=e.clientY-r.top-R, m=Math.hypot(x,y), k=m>R*.62?R*.62/m:1; knob.style.transform=`translate(${x*k}px,${y*k}px)`; jv=[x*k/(R*.62),y*k/(R*.62)]};
-  const jloop=t=>{if(!jv) return; const dt=Math.min(.05,(t-(jl||t))/1000); jl=t; const L=LIM(), sp=vb.w*.9; vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x+jv[0]*sp*dt)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y+jv[1]*sp*dt)); touch(); requestAnimationFrame(jloop)};
+  const jloop=t=>{if(!jv) return; const dt=Math.min(.05,(t-(jl||t))/1000); jl=t; if(state.zoomed){zpBy(jv[0]*dt*.9,jv[1]*dt*.9); touch(); requestAnimationFrame(jloop); return} const L=LIM(), sp=vb.w*.9; vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x+jv[0]*sp*dt)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y+jv[1]*sp*dt)); touch(); requestAnimationFrame(jloop)};
   joy.addEventListener('pointerdown',e=>{joy.setPointerCapture(e.pointerId); joy.classList.add('on'); jset(e); jl=0; requestAnimationFrame(jloop); e.preventDefault()});
   joy.addEventListener('pointermove',e=>{if(jv) jset(e)});
   const jend=()=>{jv=null; joy.classList.remove('on'); knob.style.transform=''};
   joy.addEventListener('pointerup',jend); joy.addEventListener('pointercancel',jend);
-  $('pBack').addEventListener('click',()=>{if(state.view==='sys'&&!state.sel&&!state.zoomed) $('vMap').click(); else stepBack(); touch()});
+  $('pBack').addEventListener('click',()=>{stepBack(); touch()});
+  const zb=$('zbar'); let zd=false;
+  const zAt=t=>{const [a,b]=zRange(); zSet(b*Math.pow(a/b,Math.max(0,Math.min(1,t)))); zSync(); touch()};
+  const zEv=e=>{const r=$('ztr').getBoundingClientRect(); zAt(1-(e.clientY-r.top)/r.height)};
+  zb.addEventListener('pointerdown',e=>{zd=true; zb.setPointerCapture(e.pointerId); zb.classList.add('on'); zEv(e); e.preventDefault()});
+  zb.addEventListener('pointermove',e=>{if(zd) zEv(e)});
+  const zEnd=()=>{zd=false; zb.classList.remove('on')}; zb.addEventListener('pointerup',zEnd); zb.addEventListener('pointercancel',zEnd);
+  zb.addEventListener('keydown',e=>{const d={ArrowUp:.08,ArrowRight:.08,ArrowDown:-.08,ArrowLeft:-.08}[e.key]; if(!d) return; e.preventDefault(); e.stopPropagation(); zAt(zGet()+d)});
   [document.querySelector('.app'),$('main'),stage,document.scrollingElement].forEach(el=>el&&(el===document.scrollingElement?window:el).addEventListener('scroll',()=>{if(el.scrollLeft) el.scrollLeft=0; if(el.scrollTop) el.scrollTop=0},{passive:true}));
   ['layoutSeg','pSort'].forEach(id=>{const g=$(id); g.classList.add('fold'); let tm=0; const close=d=>{clearTimeout(tm); tm=setTimeout(()=>g.classList.remove('open'),d)};
     g.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; if(!g.classList.contains('open')){e.stopPropagation(); e.preventDefault(); g.classList.add('open'); close(4500); return} close(1100)},true);
@@ -1706,6 +1768,11 @@ const carSet=()=>carC(NI)-carC(0);
 addEventListener('resize',()=>{carCache=null}); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{carCache=null});
 function carNear(i){let best=NI+i,d=1e9; for(const k of [0,1,2]){const j=k*NI+i, e=Math.abs(carC(j)-carX); if(e<d){d=e;best=j}} return best}
 function carGo(id){const i=IPS.findIndex(x=>x.id===id); if(i<0) return; carTgtI=i; carVel=0}
+let carOpT=0, carEat=false;
+const carFold=d=>{clearTimeout(carOpT); carOpT=setTimeout(()=>$('sysCar').classList.remove('open'),d)};
+$('sysCar').parentNode.addEventListener('pointerdown',e=>{const S=$('sysCar'); if(!isPort()||!S.contains(e.target)) return; carEat=!S.classList.contains('open'); if(carEat) S.classList.add('open'); carFold(5000)},true);
+$('sysCar').addEventListener('click',e=>{if(!isPort()) return; if(carEat){carEat=false; e.stopPropagation(); return} if(!carMoved) carFold(1200)},true);
+document.addEventListener('pointerdown',e=>{if(!$('sysCar').contains(e.target)) carFold(0)},true);
 $('sysCar').addEventListener('pointerdown',e=>{carDrag={x:e.clientX,p:carX,t:performance.now(),lx:e.clientX}; carMoved=false; carTgtI=null; e.stopPropagation()});
 addEventListener('pointermove',e=>{if(!carDrag) return; const dx=e.clientX-carDrag.x; if(Math.abs(dx)>4) carMoved=true; const now=performance.now(); carVel=-(e.clientX-carDrag.lx)/Math.max(.008,(now-carDrag.t)/1000); carDrag.t=now; carDrag.lx=e.clientX; carX=carDrag.p-dx});
 addEventListener('pointerup',()=>{if(carDrag){carDrag=null; if(!carMoved){carVel=0; carTgtI=IPS.findIndex(x=>x.id===state.sysIp)}}});
@@ -1724,22 +1791,24 @@ function carFrame(dt){
   const lo=carC(NI)-W/2, hi=lo+W;
   if(carX<lo){carX+=W; if(carDrag) carDrag.p+=W} else if(carX>=hi){carX-=W; if(carDrag) carDrag.p-=W}
   const tx=`translateX(${(-carX).toFixed(1)}px)`; if(tx!==carTx){carTx=tx; carTrack.style.transform=tx}
-  const cur=IPS.findIndex(x=>x.id===state.sysIp); if(cur!==carCur){carCur=cur; carEls.forEach((e,j)=>e.classList.toggle('on',j%NI===cur))}
+  const cur=IPS.findIndex(x=>x.id===state.sysIp); if(cur!==carCur){carCur=cur; carEls.forEach((e,j)=>e.classList.toggle('on',j%NI===cur)); if(cur>=0) $('sysCar').style.setProperty('--cw',(carEls[cur].offsetWidth+2)+'px')}
 }
 let drag=null, justDragged=false;
 const LIM=()=>{if(clusterMode()){const f=(k,W)=>{const lo=OVER[k],hi=OVER[k]+OVER[W]-vbT[W];return hi<lo?[(lo+hi)/2,(lo+hi)/2]:[lo,hi]},[x0,x1]=f('x','w'),[y0,y1]=f('y','h');return {x0,x1,y0,y1}} const H=homeVB(); return {x0:H.x-320,x1:H.x+320,y0:H.y-220,y1:H.y+220}};
 const rubber=(v,a,b)=>v<a?a-(a-v)*.3:v>b?b+(v-b)*.3:v;
-svg.addEventListener('pointerdown',e=>{if(state.zoomed||e.button!==0) return; drag={x:e.clientX,y:e.clientY,ly:e.clientY,vx:vbT.x,vy:vbT.y,moved:false}});
+svg.addEventListener('pointerdown',e=>{if((state.zoomed&&!isPort())||e.button!==0) return; drag={x:e.clientX,y:e.clientY,ly:e.clientY,vx:vbT.x,vy:vbT.y,zx:ZP.x,zy:ZP.y,moved:false}});
 addEventListener('pointermove',e=>{if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
   if(!drag.moved&&Math.hypot(dx,dy)<(e.pointerType==='mouse'?4:8)) return; drag.moved=true; stage.classList.add('dragging'); tip.hidden=true;
-  if(PTS.size>1) return; if(e.pointerType!=='mouse'&&document.documentElement.classList.contains('port')) return; const r=stage.getBoundingClientRect(), sc=Math.min(r.width/vb.w,r.height/vb.h), L=LIM();
+  if(PTS.size>1) return; const r=stage.getBoundingClientRect(), sc=Math.min(r.width/vb.w,r.height/vb.h), L=LIM();
+  if(state.zoomed){const w0=vbT.w/ZP.f, h0=vbT.h/ZP.f; ZP.x=drag.zx; ZP.y=drag.zy; zpBy(-dx/sc/w0,-dy/sc/h0); touch(); return}
   vbT.x=rubber(drag.vx-dx/sc,L.x0,L.x1); vbT.y=rubber(drag.vy-dy/sc,L.y0,L.y1); touch()});
-addEventListener('pointerup',()=>{if(drag&&drag.moved){justDragged=true;setTimeout(()=>justDragged=false,0); const L=LIM(); vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y))} drag=null; stage.classList.remove('dragging')});
+addEventListener('pointerup',()=>{if(drag&&drag.moved){justDragged=true;setTimeout(()=>justDragged=false,0); if(state.zoomed){drag=null; stage.classList.remove('dragging'); return} const L=LIM(); vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y))} drag=null; stage.classList.remove('dragging')});
 svg.addEventListener('click',e=>{if(justDragged){e.stopPropagation();e.preventDefault();justDragged=false}},true);
 svg.addEventListener('dblclick',()=>{if(!state.zoomed) goHome()});
 function zoomAt(cx,cy,f){
   const r=stage.getBoundingClientRect(), sc=Math.min(r.width/vb.w,r.height/vb.h), ox=(r.width-vb.w*sc)/2, oy=(r.height-vb.h*sc)/2;
   const mx=vb.x+(cx-r.left-ox)/sc, my=vb.y+(cy-r.top-oy)/sc;
+  if(isPort()){zSet((state.zoomed?ZP.f:vbT.w)*f,mx,my); return}
   if(clusterMode()){
     if(state.mapOver){if(f<1){nearAt(mx,my); inGap=true; inAcc=0} return}
     const nw=Math.max(VB0.w*.5,Math.min(VB0.w*MAP_OUT,vbT.w*f)), k=nw/vbT.w;
@@ -1775,14 +1844,20 @@ document.documentElement.addEventListener('mouseleave',()=>phSet(false));
 const PTS=new Map(); let pinch=null;
 svg.addEventListener('pointerdown',e=>{PTS.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(PTS.size===2){drag=null; const [a,b]=[...PTS.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1}}});
 addEventListener('pointermove',e=>{if(!PTS.has(e.pointerId)) return; PTS.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(!pinch||PTS.size!==2||state.zoomed) return; const [a,b]=[...PTS.values()], d=Math.hypot(a.x-b.x,a.y-b.y)||1;
+  if(!pinch||PTS.size!==2||(state.zoomed&&!isPort())) return; const [a,b]=[...PTS.values()], d=Math.hypot(a.x-b.x,a.y-b.y)||1;
   zoomAt((a.x+b.x)/2,(a.y+b.y)/2,Math.max(.75,Math.min(1.33,Math.pow(pinch.d/d,clusterMode()?1.25:1)))); pinch.d=d; pinch.used=true; touch()});
 const ptEnd=e=>{PTS.delete(e.pointerId); if(PTS.size<2&&pinch){if(pinch.used){justDragged=true;setTimeout(()=>justDragged=false,0)} pinch=null}};
-addEventListener('pointerup',ptEnd); addEventListener('pointercancel',ptEnd);
+addEventListener('pointerup',ptEnd); addEventListener('pointercancel',e=>{ptEnd(e); drag=null; stage.classList.remove('dragging')});
 const live=[]; let nextNoteAt=0, cursor=0, focusUntil=0;
 const SLOTS=[-.9,-.3,.35,.95,2.2,2.8,3.5,4.1];
-function clearNotes(){live.splice(0).forEach(n=>{n.el.remove();n.ln&&n.ln.remove()});cursor=0;document.querySelectorAll('.dcap').forEach(e=>e.remove())}
-const winRects=()=>{const s=stage.getBoundingClientRect(); return Object.values(W).filter(w=>!w.hidden).map(w=>{const r=w.getBoundingClientRect(); return {l:r.left-s.left-8,t:r.top-s.top-8,r:r.right-s.left+8,b:r.bottom-s.top+8}}).concat([{l:0,t:0,r:s.width,b:118}])};
+function clearChips(){$('chipRow').innerHTML=''; document.documentElement.classList.remove('chips'); stackOff()}
+let stackT=0;
+function stackOff(){clearTimeout(stackT); $('fstack').innerHTML=''; document.documentElement.classList.remove('fs')}
+function stackOn(rs){const F=$('fstack'); F.innerHTML=rs.map((r,i)=>`<button class="fnote" data-i="${i}" style="animation-delay:${i*.14}s"><span class="ft" style="color:${emoCol(r)}">${emoShape(r,13)}${emoName(r)}</span><span class="fx">${revText(r,true)}</span></button>`).join('');
+  F.querySelectorAll('.fnote').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation(); openReview(rs[+b.dataset.i]); touch()}));
+  document.documentElement.classList.add('fs'); clearTimeout(stackT); stackT=setTimeout(stackOff,7600)}
+function clearNotes(){stackOff(); live.splice(0).forEach(n=>{n.el.remove();n.ln&&n.ln.remove()});cursor=0;document.querySelectorAll('.dcap').forEach(e=>e.remove())}
+const winRects=()=>{const s=stage.getBoundingClientRect(); return Object.values(W).filter(w=>!w.hidden).map(w=>{const r=w.getBoundingClientRect(); return {l:r.left-s.left-8,t:r.top-s.top-8,r:r.right-s.left+8,b:r.bottom-s.top+8}}).concat([{l:0,t:0,r:s.width,b:118}],isPort()?['joy','zbar','pBack'].map(id=>{const r=$(id).getBoundingClientRect(); return {l:r.left-s.left,t:r.top-s.top,r:r.right-s.left,b:r.bottom-s.top}}):[])};
 const ovl=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
 function placeNote(r,p,gap,order,avoid,anchor){
   const n=document.createElement('div'); n.className='note'+(r.pro?' pro':'');
@@ -1793,7 +1868,7 @@ function placeNote(r,p,gap,order,avoid,anchor){
   const bw=n.offsetWidth,bh=n.offsetHeight, WR=winRects(); let spot=null;
   const hitsCircle=(bx,o)=>{if(!o) return false; const cx=Math.max(bx.l,Math.min(o.x,bx.r)), cy=Math.max(bx.t,Math.min(o.y,bx.b)); return Math.hypot(cx-o.x,cy-o.y)<o.r};
   for(const slot of order){
-    for(const extra of [14,46,86,130]){
+    for(const extra of [14,46,86,130,180,240,310]){
       const ang=SLOTS[slot],d=gap+extra;
       let x=p.x+Math.cos(ang)*d-(Math.cos(ang)<0?bw:0), y=p.y+Math.sin(ang)*d-bh/2;
       x=Math.max(10,Math.min(p.w-bw-10,x)); y=Math.max(10,Math.min(p.h-bh-10,y));
@@ -1802,6 +1877,8 @@ function placeNote(r,p,gap,order,avoid,anchor){
     }
     if(spot) break;
   }
+  if(!spot&&anchor){let bd=1e9; for(let y=10;y<=p.h-bh-10;y+=16) for(let x=10;x<=p.w-bw-10;x+=22){const box={l:x-8,t:y-8,r:x+bw+8,b:y+bh+8};
+    if(hitsCircle(box,avoid)||WR.some(w=>ovl(box,w))||live.some(l=>ovl(box,l.box))) continue; const d=Math.hypot(x+bw/2-p.x,y+bh/2-p.y); if(d<bd){bd=d;spot={x,y,slot:-1,box}}}}
   if(!spot){n.remove();return false}
   n.style.left=spot.x+'px'; n.style.top=spot.y+'px'; n.style.visibility='';
   const a=anchor||p, bx=Math.max(spot.x,Math.min(a.x,spot.x+bw)), by=Math.max(spot.y,Math.min(a.y,spot.y+bh));
@@ -1844,7 +1921,8 @@ function showDamage(owner,key,quiet){
   stage.appendChild(cap); setTimeout(()=>cap.remove(),5200);
   const out=Math.atan2(pt.y-p.y,pt.x-p.x), dist=a=>Math.abs(Math.atan2(Math.sin(a-out),Math.cos(a-out)));
   const order=SLOTS.map((_,i)=>i).sort((a,b)=>dist(SLOTS[a])-dist(SLOTS[b]));
-  rs.slice(0,3).forEach((r,i)=>setTimeout(()=>placeNote(r,p,body,order.filter(sl=>!live.some(l=>l.slot===sl)),{x:p.x,y:p.y,r:body},pt),i*280));
+  if(isPort()){const u=new Set(), pick=rs.filter(r=>!u.has(r.text)&&u.add(r.text)).slice(0,3); stackOn(pick); focusUntil=performance.now()+7600; nextNoteAt=focusUntil; return}
+  rs.slice().sort((a,b)=>(a.text.length>110)-(b.text.length>110)).slice(0,3).forEach((r,i)=>setTimeout(()=>placeNote(r,p,body,order.filter(sl=>!live.some(l=>l.slot===sl)),{x:p.x,y:p.y,r:body},pt),i*280));
   focusUntil=performance.now()+7000; nextNoteAt=focusUntil;
 }
 window.showDamage=(c,k)=>showDamage(c,k);
@@ -1933,7 +2011,16 @@ let resizeT=0;
 new ResizeObserver(()=>{STR=null; ROOT=parseFloat(getComputedStyle(document.documentElement).fontSize)||16; sizeSky(); clearTimeout(resizeT); resizeT=setTimeout(()=>{fitVB(); if(state.view==='sys') setupSystem(); drawBg()},120)}).observe(stage);
 const spd=c=>{const d=Math.min(1,Math.abs(c.pos-50)/50); return (c.pos>=50?1:-1)*(.012+.988*Math.pow(d,1.6))};
 let lastTs=0, sf=1, fno=0, fsRL=null, fsK=0, fsN=0, lastVB='';
-function setFS(K){if(RL===fsRL&&K===fsK&&RL.length===fsN) return; fsRL=RL; fsK=K; fsN=RL.length; RL.forEach(o=>o.t.style.fontSize=(o.fs*K).toFixed(2)+'px')}
+let fsT=1, farS=1, farK='';
+function titleScale(){
+  if(!isPort()||!clusterMode()) return 1;
+  const W=stageRect().width, key=W+state.layout+CL.length+ROOT;
+  if(key!==farK){farK=key; const q=W/OVER.w; farS=1;
+    const hit=f=>{const B=CL.map(o=>{const fs=1.06*ROOT*f, w=o.ip.title.length*fs*.92, x=o.tx*q, y=(o.ty+o.rad)*q; return [x-w/2,x+w/2,y,y+fs*1.15]});
+      return B.some((a,i)=>B.some((b,j)=>j>i&&a[0]<b[1]&&b[0]<a[1]&&a[2]<b[3]&&b[2]<a[3]))};
+    while(farS>.56&&hit(farS)) farS-=.04}
+  const t=Math.max(0,Math.min(1,Math.log(vb.w/(VB0.w*.8))/Math.log(OVER.w/(VB0.w*.8)))); return 1+(farS-1)*t}
+function setFS(K){const T=titleScale(); if(RL===fsRL&&K===fsK&&RL.length===fsN&&T===fsT) return; fsRL=RL; fsK=K; fsN=RL.length; fsT=T; RL.forEach(o=>o.t.style.fontSize=(o.fs*K*(o.dy?T:1)).toFixed(2)+'px')}
 function frame(ts){
   if(LITE&&ts-lastTs<LIV){requestAnimationFrame(frame);return}
   if(LITE&&lastTs&&!FPSQ&&ts>8000){lAvg=lAvg*.96+Math.min(200,ts-lastTs)*.04; if(lAvg>46&&LIV<40) LIV=48}
@@ -1947,7 +2034,7 @@ function frame(ts){
       o.z+=((state.layout==='time'?o.zd:1)-o.z)*Math.min(1,dt*3); o.ds=.84+.22*o.z; o.op=.6+.4*o.z;
       const pf=(1-o.z)*.12; o.px=o.x+ccx*pf; o.py=o.y+ccy*pf;
       o.pl.forEach(c=>{c.clAng+=spd(c)*1.2*dt*sf}); if(o.star&&!o.star.pending){o.star.clRot=(o.star.clRot||0)-spd(o.star)*120*dt*sf}});
-    CLG.forEach(({g,o})=>{g.setAttribute('transform',`translate(${o.px.toFixed(1)} ${o.py.toFixed(1)}) scale(${o.ds.toFixed(3)})`); g.setAttribute('opacity',o.op.toFixed(2))}); RL.forEach(o=>{if(o.dy) o.t.setAttribute('y',(o.t.__r||(o.t.__r=+o.t.getAttribute('y')))+o.fs*K*.9)});
+    CLG.forEach(({g,o})=>{g.setAttribute('transform',`translate(${o.px.toFixed(1)} ${o.py.toFixed(1)}) scale(${o.ds.toFixed(3)})`); g.setAttribute('opacity',o.op.toFixed(2))}); RL.forEach(o=>{if(o.dy) o.t.setAttribute('y',(o.t.__r||(o.t.__r=+o.t.getAttribute('y')))+o.fs*K*fsT*.9)});
     setFS(K);
   } else if(state.view==='map'){
     for(let k=1;k<=6;k++) phase[k]+=OMEGA(k)*dt*sf;
@@ -1961,7 +2048,8 @@ function frame(ts){
     if(state.sel&&state.sel.origin){const tg=Math.round(starRot/360)*360; starRot+=(tg-starRot)*Math.min(1,dt*3)}
     planets.forEach(c=>{
       const rr=SYS.r0+c.orbitIdx*SYS.gap, x=rr*Math.cos(c.ang), y=rr*Math.sin(c.ang);
-      const vis=x>-20&&Math.abs(y)<homeVB().h/2+c.R*2.5, v=spd(c);
+      const pv=isPort(), vis=pv?portVis(c,c.ang):x>-20&&Math.abs(y)<homeVB().h/2+c.R*2.5, v=spd(c);
+      if(pv&&!vis&&sf>.2&&state.sel!==c){const d=v>=0?1:-1; let a=c.ang, k=0; while(k<210&&!portVis(c,a)){a+=d*.03;k++} if(k<210){c.ang=a-d*.02; if(k>12&&c.cur) c.cur={...sysTarget(c)}}}
       c.ang+=(vis?v*.26*(SYS.r0/rr):(v>=0?1:-1)*2.2)*dt*sf;
       if(c.ang>Math.PI) c.ang-=2*Math.PI; if(c.ang<-Math.PI) c.ang+=2*Math.PI;
     });
@@ -1983,7 +2071,7 @@ function frame(ts){
   if(state.sel&&state.zoomed) zoomFor(state.sel);
   const k=reduce?1:Math.min(1,dt*3.2);
   vb.x+=(vbT.x-vb.x)*k; vb.y+=(vbT.y-vb.y)*k; vb.w+=(vbT.w-vb.w)*k; vb.h+=(vbT.h-vb.h)*k;
-  const vbs=`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`; if(vbs!==lastVB){lastVB=vbs; svg.setAttribute('viewBox',vbs); LPX=Math.round(innerWidth/vb.w*4)/4}
+  const vbs=`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`; if(vbs!==lastVB){lastVB=vbs; svg.setAttribute('viewBox',vbs); if(isPort()) zSync(); LPX=Math.round(innerWidth/vb.w*4)/4}
   ITEMS.forEach((c,i)=>{
     const ref=REFS[i];
     let tg=null;
