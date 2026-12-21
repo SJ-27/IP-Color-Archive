@@ -1066,7 +1066,7 @@ const homeVB=()=>clusterMode()?OVER:(state.view==='sys'&&isPort())?SYSV:VB0;
 function goHome(){Object.assign(vbT,homeVB()); state.mapOver=clusterMode(); backLabel()}
 function clampMap(){if(!clusterMode()) return; ['x','y'].forEach(k=>{const W=k==='x'?'w':'h', lo=OVER[k], hi=OVER[k]+OVER[W]-vbT[W]; vbT[k]=hi<lo?(lo+hi)/2:Math.max(lo,Math.min(hi,vbT[k]))})}
 const MAP_OUT=1.25;
-function nearAt(x,y){const f=isPort()?.62:.8; vbT.w=VB0.w*f; vbT.h=VB0.h*f; vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); state.mapOver=false; backLabel()}
+function nearAt(x,y){const f=isPort()?Math.sqrt(.45*OVER.w/VB0.w):.8; vbT.w=VB0.w*f; vbT.h=VB0.h*f; vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); state.mapOver=false; backLabel()}
 const clusterMode=()=>state.view==='map'&&state.layout!=='ring';
 const SYS={cx:0,cy:375,starR:215,r0:400,gap:130};
 const SLOW=-.95;
