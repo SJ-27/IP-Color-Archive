@@ -62,7 +62,7 @@ html.port #dots{display:flex}
 #zbar svg.zi{top:.55rem}#zbar svg.zo{bottom:.55rem}
 #ztr{position:absolute;left:50%;top:2.5rem;bottom:2.5rem;width:2px;margin-left:-1px;border-radius:1px;background:#4A5168;pointer-events:none}
 #zkn{position:absolute;left:50%;top:0;width:1.4rem;height:1.4rem;margin:-.7rem 0 0 -.7rem;border-radius:50%;background:#F4F5FA;box-shadow:0 2px 7px rgba(0,0,0,.45)}
-#chipRow,#fstack{display:none}
+#chipRow{display:none}
 html.port.chips #chipRow{display:flex;position:absolute;left:0;right:0;bottom:0;z-index:7;gap:.45rem;padding:.5rem .7rem .6rem;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;box-sizing:border-box}
 #chipRow::-webkit-scrollbar{display:none}
 #chipRow .mchip{flex:none;white-space:nowrap;font-size:.92rem;background:rgba(6,8,15,.82);padding:.2rem .6rem .2rem .4rem;border-radius:8px;border:1px solid var(--line-2)}
@@ -70,12 +70,13 @@ html.port.chips #chipRow{display:flex;position:absolute;left:0;right:0;bottom:0;
 html.port.chips #joy{bottom:3.5rem}
 html.port.chips .pbtn{bottom:3.5rem}
 html.port.chips #zbar{bottom:8.4rem}
-html.port.fs #fstack{display:flex;flex-direction:column;gap:.4rem;position:absolute;left:.7rem;right:4.9rem;bottom:3.5rem;z-index:8}
-html.port.fs #joy{opacity:0;pointer-events:none}
-.fnote{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:.15rem;padding:.45rem .7rem .5rem;border-radius:10px;border:1px solid var(--glass-line);background:rgba(18,22,35,.9);cursor:pointer;opacity:0;animation:fin .3s ease-out forwards}
-@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.fnote .ft{display:flex;align-items:center;gap:.3rem;font-size:.85rem;font-weight:700}
-.fnote .fx{font-family:var(--cmt);font-size:.95rem;line-height:1.45;color:var(--fg);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html.port.fs #joy,html.port.fs #zbar{opacity:0;pointer-events:none}
+html.port.fs .note{max-width:9.6rem}
+html.port.fs .note .ntab{font-size:.78rem;padding:.2rem .55rem .15rem .45rem;gap:.25rem}
+html.port.fs .note .ntab svg{width:.85rem;height:.85rem}
+html.port.fs .note .nbody{font-size:.78rem;line-height:1.42;padding:.32rem .5rem .36rem;word-break:break-word}
+html.port.fs .note .nbody .ctx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+html.port.fs .dcap{top:3.2rem}
 html.port .car{transition:width .3s}
 html.port .systitle{transition:opacity .2s}
 html.port:has(.car.open) .systitle{opacity:0}
@@ -555,7 +556,6 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
       <div class="tourBar" id="tourBar" hidden><span class="live">자동 관측</span><span id="tourTxt"></span></div>
       <div class="tourBar tourAsk" id="tourAsk" hidden><span>처음 화면으로 돌아갈까요?</span><button id="askHome">돌아가기</button><button id="askStay">여기서 둘러보기</button></div>
       <div id="pad" role="group" aria-label="조작"><div id="joy" aria-label="이동"><svg class="ar" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#A3A8BC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 13 50 7l6 6"/><path d="M44 87l6 6 6-6"/><path d="M13 44 7 50l6 6"/><path d="M87 44l6 6-6 6"/></g></svg><i id="knob"></i></div><div class="pbtn"><button id="pBack" aria-label="나가기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ECEDF4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5 4 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg></button></div><div id="zbar" role="slider" tabindex="0" aria-label="확대·축소" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg class="zi" viewBox="0 0 12 12" stroke="#C9CDDC" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h8M6 2v8"/></svg><div id="ztr"><i id="zkn"></i></div><svg class="zo" viewBox="0 0 12 12" stroke="#C9CDDC" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h8"/></svg></div></div>
-      <div id="fstack"></div>
       <div id="chipRow"></div>
       <div class="tip" id="tip" hidden></div>
       <div class="collhud" id="collHud" hidden></div>
@@ -1136,7 +1136,7 @@ function fitVB(){
   VB0.h=750; VB0.w=Math.max(1000,750*ar); if(ar<4/3){VB0.w=1000;VB0.h=1000/ar}
   VB0.x=500-VB0.w/2; VB0.y=375-VB0.h/2;
   SYS.cx=VB0.x+VB0.w/4; CO.cx=SYS.cx+640;
-  {const w=SYS.r0+240, h=w/ar; Object.assign(SYSV,{w,h,x:SYS.cx-SYS.starR*.6,y:SYS.cy-SYS.starR*.6}); if(isPort()){CO.cx=SYS.cx+500; CO.cy=SYS.cy+60} else CO.cy=375}
+  {const w=SYS.r0+240, h=w/ar; Object.assign(SYSV,{w,h,x:SYS.cx-SYS.starR/3,y:SYS.cy-SYS.starR/2}); if(isPort()){CO.cx=SYS.cx+500; CO.cy=SYS.cy+60} else CO.cy=375}
   layoutClusters();
   if(!state.zoomed){if(state.mapOver||!clusterMode()) goHome(); else clampMap()}
 }
@@ -1241,7 +1241,8 @@ function zoomFor(c){
   const R=c.kind==='belt'?SYS.starR+75:c.cur.R, z=Math.max(.3,RT/R), w=VB0.w/z, h=VB0.h/z;
   const cx=c.kind==='belt'?SYS.cx:c.cur.x, cy=c.kind==='belt'?SYS.cy:c.cur.y;
   if(ZP.c!==c){ZP.c=c;ZP.x=ZP.y=0;ZP.f=1} const f=ZP.f;
-  vbT.x=cx-w*f*(isStar(c)?.46:.42)+ZP.x*w; vbT.y=cy-h*f*(document.documentElement.classList.contains('fs')?.33:.46)+ZP.y*h; vbT.w=w*f; vbT.h=h*f;
+  const F=document.documentElement.classList.contains('fs'), q=F?f*1.5:f;
+  vbT.x=cx-w*q*(F?.47:isStar(c)?.46:.42)+ZP.x*w; vbT.y=cy-h*q*(F?.5:.46)+ZP.y*h; vbT.w=w*q; vbT.h=h*q;
 }
 function zoomOut(){state.zoomed=false;goHome()}
 function backLabel(){const b=$('backBtn'), toMap=!state.sel&&state.view==='sys', toOver=!state.sel&&clusterMode()&&!state.mapOver; b.hidden=!state.sel&&!toMap&&!toOver; b.lastChild.textContent=toMap?' 성단 지도로':toOver?' 전체 지도로':' 다시 멀리 보기'; $('pBack').hidden=b.hidden; navSync()}
@@ -1852,32 +1853,30 @@ const live=[]; let nextNoteAt=0, cursor=0, focusUntil=0;
 const SLOTS=[-.9,-.3,.35,.95,2.2,2.8,3.5,4.1];
 function clearChips(){$('chipRow').innerHTML=''; document.documentElement.classList.remove('chips'); stackOff()}
 let stackT=0;
-function stackOff(){clearTimeout(stackT); $('fstack').innerHTML=''; document.documentElement.classList.remove('fs')}
-function stackOn(rs){const F=$('fstack'); F.innerHTML=rs.map((r,i)=>`<button class="fnote" data-i="${i}" style="animation-delay:${i*.14}s"><span class="ft" style="color:${emoCol(r)}">${emoShape(r,13)}${emoName(r)}</span><span class="fx">${revText(r,true)}</span></button>`).join('');
-  F.querySelectorAll('.fnote').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation(); openReview(rs[+b.dataset.i]); touch()}));
-  document.documentElement.classList.add('fs'); clearTimeout(stackT); stackT=setTimeout(stackOff,7600)}
+function stackOff(){clearTimeout(stackT); document.documentElement.classList.remove('fs')}
 function clearNotes(){stackOff(); live.splice(0).forEach(n=>{n.el.remove();n.ln&&n.ln.remove()});cursor=0;document.querySelectorAll('.dcap').forEach(e=>e.remove())}
-const winRects=()=>{const s=stage.getBoundingClientRect(); return Object.values(W).filter(w=>!w.hidden).map(w=>{const r=w.getBoundingClientRect(); return {l:r.left-s.left-8,t:r.top-s.top-8,r:r.right-s.left+8,b:r.bottom-s.top+8}}).concat([{l:0,t:0,r:s.width,b:118}],isPort()?['joy','zbar','pBack'].map(id=>{const r=$(id).getBoundingClientRect(); return {l:r.left-s.left,t:r.top-s.top,r:r.right-s.left,b:r.bottom-s.top}}):[])};
+const winRects=()=>{const s=stage.getBoundingClientRect(); return Object.values(W).filter(w=>!w.hidden).map(w=>{const r=w.getBoundingClientRect(); return {l:r.left-s.left-8,t:r.top-s.top-8,r:r.right-s.left+8,b:r.bottom-s.top+8}}).concat(isPort()?(()=>{const F=document.documentElement.classList.contains('fs'), Q=F?[...stage.querySelectorAll('.tools-row,#sysCar,.dcap'),$('chipRow'),$('pBack')]:[$('joy'),$('zbar'),$('pBack')];
+  return Q.map(e=>{const r=e.getBoundingClientRect(); return {l:r.left-s.left,t:r.top-s.top,r:r.right-s.left,b:r.bottom-s.top}}).concat(F?[]:[{l:0,t:0,r:s.width,b:118}])})():[{l:0,t:0,r:s.width,b:118}])};
 const ovl=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
 function placeNote(r,p,gap,order,avoid,anchor){
   const n=document.createElement('div'); n.className='note'+(r.pro?' pro':'');
   n.style.setProperty('--rot',((Math.random()-.5)*2).toFixed(2)+'deg');
-  n.innerHTML=`<div class="ntab" style="color:${emoCol(r)}">${emoShape(r,17)}${emoName(r)}</div><div class="nbody">${proBy(r)}${revText(r,true)}${r.orig?` <em class="trn">(${r.lang}에서 번역됨)</em>`:''}</div>`;
+  n.innerHTML=`<div class="ntab" style="color:${emoCol(r)}">${emoShape(r,17)}${emoName(r)}</div><div class="nbody"><span class="ctx">${proBy(r)}${revText(r,true)}${r.orig?` <em class="trn">(${r.lang}에서 번역됨)</em>`:''}</span></div>`;
   n.addEventListener('click',()=>{openReview(r);touch()});
   n.style.visibility='hidden'; stage.appendChild(n);
-  const bw=n.offsetWidth,bh=n.offsetHeight, WR=winRects(); let spot=null;
+  const bw=n.offsetWidth,bh=n.offsetHeight, WR=winRects(), pd=isPort()?3:8; let spot=null;
   const hitsCircle=(bx,o)=>{if(!o) return false; const cx=Math.max(bx.l,Math.min(o.x,bx.r)), cy=Math.max(bx.t,Math.min(o.y,bx.b)); return Math.hypot(cx-o.x,cy-o.y)<o.r};
   for(const slot of order){
     for(const extra of [14,46,86,130,180,240,310]){
       const ang=SLOTS[slot],d=gap+extra;
       let x=p.x+Math.cos(ang)*d-(Math.cos(ang)<0?bw:0), y=p.y+Math.sin(ang)*d-bh/2;
       x=Math.max(10,Math.min(p.w-bw-10,x)); y=Math.max(10,Math.min(p.h-bh-10,y));
-      const box={l:x-8,t:y-8,r:x+bw+8,b:y+bh+8};
+      const box={l:x-pd,t:y-pd,r:x+bw+pd,b:y+bh+pd};
       if(!hitsCircle(box,avoid)&&!WR.some(w=>ovl(box,w))&&!live.some(l=>ovl(box,l.box))){spot={x,y,slot,box};break}
     }
     if(spot) break;
   }
-  if(!spot&&anchor){let bd=1e9; for(let y=10;y<=p.h-bh-10;y+=16) for(let x=10;x<=p.w-bw-10;x+=22){const box={l:x-8,t:y-8,r:x+bw+8,b:y+bh+8};
+  if(!spot&&anchor){let bd=1e9; for(let y=10;y<=p.h-bh-10;y+=isPort()?7:16) for(let x=isPort()?6:10;x<=p.w-bw-(isPort()?6:10);x+=isPort()?8:22){const box={l:x-pd,t:y-pd,r:x+bw+pd,b:y+bh+pd};
     if(hitsCircle(box,avoid)||WR.some(w=>ovl(box,w))||live.some(l=>ovl(box,l.box))) continue; const d=Math.hypot(x+bw/2-p.x,y+bh/2-p.y); if(d<bd){bd=d;spot={x,y,slot:-1,box}}}}
   if(!spot){n.remove();return false}
   n.style.left=spot.x+'px'; n.style.top=spot.y+'px'; n.style.visibility='';
@@ -1921,7 +1920,12 @@ function showDamage(owner,key,quiet){
   stage.appendChild(cap); setTimeout(()=>cap.remove(),5200);
   const out=Math.atan2(pt.y-p.y,pt.x-p.x), dist=a=>Math.abs(Math.atan2(Math.sin(a-out),Math.cos(a-out)));
   const order=SLOTS.map((_,i)=>i).sort((a,b)=>dist(SLOTS[a])-dist(SLOTS[b]));
-  if(isPort()){const u=new Set(), pick=rs.filter(r=>!u.has(r.text)&&u.add(r.text)).slice(0,3); stackOn(pick); focusUntil=performance.now()+7600; nextNoteAt=focusUntil; return}
+  if(isPort()){const u=new Set(), pick=rs.filter(r=>!u.has(r.text)&&u.add(r.text)).sort((a,b)=>(a.text.length>45)+(a.text.length>90)-(b.text.length>45)-(b.text.length>90)).slice(0,3);
+    document.documentElement.classList.add('fs'); ZP.c=base; ZP.x=ZP.y=0; ZP.f=1; zoomFor(base);
+    const sr=stage.getBoundingClientRect(), sc=Math.min(sr.width/vbT.w,sr.height/vbT.h), at=(X,Y)=>({x:(X-vbT.x)*sc,y:(Y-vbT.y)*sc,sc,w:sr.width,h:sr.height});
+    const P=at(base.cur.x,base.cur.y), A=at(x,y), B=base.cur.R*sc*1.08+4;
+    pick.forEach((r,i)=>setTimeout(()=>{if(state.sel===base&&document.documentElement.classList.contains('fs')) placeNote(r,P,B,order.filter(sl=>!live.some(l=>l.slot===sl)),{x:P.x,y:P.y,r:B},A)},450+i*280));
+    clearTimeout(stackT); stackT=setTimeout(clearNotes,8200); focusUntil=performance.now()+8200; nextNoteAt=focusUntil; return}
   rs.slice().sort((a,b)=>(a.text.length>110)-(b.text.length>110)).slice(0,3).forEach((r,i)=>setTimeout(()=>placeNote(r,p,body,order.filter(sl=>!live.some(l=>l.slot===sl)),{x:p.x,y:p.y,r:body},pt),i*280));
   focusUntil=performance.now()+7000; nextNoteAt=focusUntil;
 }
