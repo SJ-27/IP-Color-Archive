@@ -32,9 +32,12 @@ html.port .tools{left:.6rem;top:.6rem;max-width:calc(100% - 1.2rem)}
 html.port .navArr{display:none!important}
 html.port #deck{display:flex}
 html.port #pad{display:flex}
-html.port #deck{order:-2}
-html.port #dots{order:-1}
-html.port header > .ctrls:not(.right){margin-right:0!important;flex-wrap:nowrap}
+html.port #deck{order:1}
+html.port #dots{order:2}
+html.port #pad{order:3}
+html.port #vCtrls{order:4;flex:none;margin:0!important;flex-wrap:nowrap;justify-content:center;gap:.4rem .7rem;padding-bottom:.2rem}
+html.port .tsub{display:none}
+html.port header h1{padding-right:7rem}
 html.port .swg{margin-left:0;gap:.55rem}
 html.port .scale button{padding:.3rem .6rem}
 html.port .swg .switch svg{width:1.5rem}
@@ -444,12 +447,21 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
 .win .wb .gselx{width:auto;max-width:62%;margin:0;height:1.25rem;padding:0 .3rem;line-height:1.2}
 .gitem small{display:block;color:var(--muted);font-size:var(--t-xs);margin-top:.1rem}
 @media (prefers-reduced-motion:reduce){.note,.chip,#bg{transition:none}.tourBar .live::before{animation:none}}
+#qGo{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(3,5,12,.55)}
+#qGo[hidden]{display:none}
+.qgc{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:1.6rem 2.2rem;border-radius:14px;background:rgba(14,17,28,.96);border:1px solid var(--line-2);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.qgc p{margin:0;font-size:1.05rem;color:var(--fg)}
+.qbar{width:11rem;height:3px;border-radius:2px;background:#262C40;overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:var(--gold)}
+#qGo.on .qbar i{width:100%;transition:width 1.4s linear}
+#qStay{border:0;background:none;color:var(--muted);font-size:.9rem;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;padding:.2rem .4rem}
 </style>
 
+<div id="qGo" hidden><div class="qgc"><p>질문 상자로 이동합니다</p><span class="qbar"><i></i></span><button id="qStay">취소</button></div></div>
 <div class="app">
   <header>
     <h1><span class="ttl"><span class="tmain"><svg class="tsvg" viewBox="43.97 86.76 785.2 93.9" fill="currentColor" role="img" aria-label="원작이 낫다던데?"><path d="M105.97,133.66h4.3v-46.8h23.5v68.3h-23.5v-7h-16.5v-8.4h-7.6l-2.2,9.4h-24.2l2.4-9.4h-18.2v-15.4h63.6L105.97,133.66ZM52.32,117.51q-7.45-4.45-7.45-12.35v-1.6q0-7.8,7.45-12.3t22.55-4.5q14.6,0,21.85,4.5,7.25,4.5,7.25,12.3v1.6q0,7.9-7.2,12.35-7.2,4.45-21.9,4.45Q59.77,121.96,52.32,117.51ZM62.07,180.16v-27.2h23.3v9.7h49.4v17.5H62.07ZM83.37,104.66q0-3.4-8.7-3.4-8.8,0-8.8,3.4,0,3.5,8.8,3.5Q83.37,108.16,83.37,104.66Z"/><path d="M141.57,88.36h58.8v17.9h-15.9l-3.3,4.9h18.7v25.6h-22.5v-18.1h-.8l-12.1,18.1h-25.5v-.3l21.9-29.9v-.3h-15.6L141.57,88.36ZM205.97,158.96h-44.9v-17.7h68.7v38.9h-23.8V158.96ZM229.77,86.86v15.9h8.9v19h-8.9v15.9h-23.5v-50.8H229.77Z"/><path d="M252.57,150.96q-7.2-7.3-7.2-23.5v-9.3q0-16.1,7.2-23.45t23.1-7.35q15.4,0,22.35,7.35,6.95,7.35,6.95,23.45v9.3q0,16.2-6.95,23.5-6.95,7.3-22.35,7.3Q259.77,158.26,252.57,150.96ZM280.52,136.41q1.55-3.05,1.55-10.85v-5.5q0-7.7-1.55-10.75-1.55-3.05-5.05-3.05-3.7,0-5.25,3.05-1.55,3.05-1.55,10.75v5.5q0,7.8,1.55,10.85,1.55,3.05,5.25,3.05Q278.97,139.46,280.52,136.41ZM333.27,86.86v79.3h-23.5v-79.3H333.27Z"/><path d="M375.27,88.36h23.4l-3.8,29.5h31v18.3h-58L375.27,88.36ZM427.47,157.06l-17.9,23.1-30.7.5v-.6l33.8-39.8h27.6v.5l-8.8,10.4h22.8v29h-25.9v-23.1H427.47ZM453.77,86.86v15.4h8.9v19h-8.9v15.9h-23v-50.3H453.77Z"/><path d="M523.57,88.36v21.2h-25.5l-3.6,25.4h30.2v21.2h-57.7l10.3-67.8H523.57ZM553.27,86.86v24.9h9.4v21h-9.4v33.4h-23.5v-79.3H553.27Z"/><path d="M657.77,86.86v63.3h-23.5v-32.4h-16.8v-11.6h-22.7l-2.2,15.3h32.4v17.2h-57.6l7.7-50.3h45.9v12.4h13.3v-13.9H657.77ZM586.07,180.16v-35.9h23.3v16.5h49.4v19.4H586.07Z"/><path d="M711.07,88.36v21.2h-16.7l-3.4,25.4h20.7v21.2h-45.7l10.3-67.8H711.07ZM717.77,112.46v-25.6h18v76.8h-18v-31.7h-11.5v-19.5H717.77ZM759.27,86.86v84.8h-19.5v-84.8H759.27Z"/><path d="M802.17,131.66l-.1,6.4h-22.9l-.4-21.6,16.6-.9q5.8-.3,7.9-1.25t2.1-3.35q0-2.6-2.1-3.5-2.1-.9-6.6-.9h-27.9l-4-19.7h29q18.6,0,27,5.8,8.4,5.8,8.4,16.7,0,9.7-6.3,15.5-6.3,5.8-19.2,6.7L802.17,131.66ZM802.17,143.06v20.5h-23v-20.5H802.17Z"/></svg></span><span class="tsub">한국 콘텐츠의 OSMU 전개 양상 — 매체별 추이와 댓글을 중심으로</span></span></h1>
-    <div class="ctrls">
+    <div class="ctrls" id="vCtrls">
       <div class="scale" id="viewSeg" role="group" aria-label="보는 배율">
         <button id="vMap" data-v="map" aria-pressed="true">성단 지도</button>
         <span class="chev" aria-hidden="true">›</span>
@@ -462,7 +474,7 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
       </div>
     </div>
     <div class="ctrls right">
-            <button class="sqBtn" id="guideBtn"><span class="q">?</span>설명 보기</button>
+            <button class="sqBtn" id="guideBtn"><span class="q">?</span>질문 상자</button>
       <button class="sqBtn" id="fsBtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>전체 화면</button>
     </div>
   </header>
@@ -925,9 +937,10 @@ const svg=$('svg'),gChips=$('chips'),gBg=$('bg'),gUnder=$('under'),gOver=$('over
 const stage=$('stage'),tip=$('tip'),card=$('card'),modal=$('modal');
 const PORT=()=>innerWidth<760||innerWidth/innerHeight<.9;
 const isPort=()=>document.documentElement.classList.contains('port');
-function setPort(){const on=PORT(), deck=$('deck'); document.documentElement.classList.toggle('port',on);
+function setPort(){const on=PORT(), deck=$('deck'), vc=$('vCtrls'), hd=document.querySelector('header'); document.documentElement.classList.toggle('port',on);
+  if(on&&vc.parentNode!==$('main')) $('main').appendChild(vc); if(!on&&vc.parentNode!==hd) hd.insertBefore(vc,hd.querySelector('.ctrls.right'));
   ['wDesc','wStat','wChart','wRev'].forEach(id=>{const w=$(id); if(on&&w.parentNode!==deck) deck.appendChild(w); if(!on&&w.parentNode!==stage) stage.insertBefore(w,$('tourBar'))})}
-function fitStage(){setPort(); if(document.documentElement.classList.contains('port')){const H=$('main').clientHeight, W=stage.getBoundingClientRect().width, rem=parseFloat(getComputedStyle(document.documentElement).fontSize); const h=Math.round(Math.min(W*1.33,Math.max(W*.95,H-rem*17))); stage.style.height=h+'px'; stage.style.setProperty('--cut','0px'); return}
+function fitStage(){setPort(); if(document.documentElement.classList.contains('port')){const H=$('main').clientHeight, W=stage.getBoundingClientRect().width, rem=parseFloat(getComputedStyle(document.documentElement).fontSize); const h=Math.round(Math.min(W*1.12,Math.max(W*.85,H-rem*20))); stage.style.height=h+'px'; stage.style.setProperty('--cut','0px'); return}
   stage.style.height=''; const H=$('main').clientHeight, W=stage.getBoundingClientRect().width; stage.style.setProperty('--cut',Math.max(0,Math.round(H-W/2.39))+'px')}
 function placeDesc(){
   const W=$('wDesc'), C=$('wChart'); if(!W||!C) return; if(document.documentElement.classList.contains('port')){W.classList.remove('lowered');W.style.top='';W.style.bottom='';return}
@@ -1018,7 +1031,7 @@ const homeVB=()=>clusterMode()?OVER:(state.view==='sys'&&isPort())?SYSV:VB0;
 function goHome(){Object.assign(vbT,homeVB()); state.mapOver=clusterMode(); backLabel()}
 function clampMap(){if(!clusterMode()) return; ['x','y'].forEach(k=>{const W=k==='x'?'w':'h', lo=OVER[k], hi=OVER[k]+OVER[W]-vbT[W]; vbT[k]=hi<lo?(lo+hi)/2:Math.max(lo,Math.min(hi,vbT[k]))})}
 const MAP_OUT=1.25;
-function nearAt(x,y){vbT.w=VB0.w*.8; vbT.h=VB0.h*.8; vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); state.mapOver=false; backLabel()}
+function nearAt(x,y){const f=isPort()?.62:.8; vbT.w=VB0.w*f; vbT.h=VB0.h*f; vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); state.mapOver=false; backLabel()}
 const clusterMode=()=>state.view==='map'&&state.layout!=='ring';
 const SYS={cx:0,cy:375,starR:215,r0:400,gap:130};
 const CO={cx:610,cy:375,a:300,b:205,tilt:.45};
@@ -1085,7 +1098,7 @@ function fitVB(){
   VB0.h=750; VB0.w=Math.max(1000,750*ar); if(ar<4/3){VB0.w=1000;VB0.h=1000/ar}
   VB0.x=500-VB0.w/2; VB0.y=375-VB0.h/2;
   SYS.cx=VB0.x+VB0.w/4; CO.cx=SYS.cx+640;
-  {const w=SYS.r0+3*SYS.gap+120, h=w/ar; Object.assign(SYSV,{w,h,x:SYS.cx-8,y:SYS.cy-h/2})}
+  {const w=SYS.r0+SYS.gap+110, h=w/ar; Object.assign(SYSV,{w,h,x:SYS.cx-8,y:SYS.cy-h/2})}
   layoutClusters();
   if(!state.zoomed){if(state.mapOver||!clusterMode()) goHome(); else clampMap()}
 }
@@ -1674,7 +1687,9 @@ const noteBtn=$('noteBtn'), tourBtn=$('tourBtn'), descBtn=$('descBtn');
 descBtn.addEventListener('click',()=>{state.desc=!state.desc;descBtn.setAttribute('aria-checked',state.desc);showWins(...winKs);touch()});
 noteBtn.addEventListener('click',()=>{state.notes=!state.notes;noteBtn.setAttribute('aria-checked',state.notes);touch();if(!state.notes)clearNotes()});
 tourBtn.addEventListener('click',()=>{state.tour=!state.tour;tourBtn.setAttribute('aria-checked',state.tour);touch()});
-$('guideBtn').addEventListener('click',()=>{if(/github\.io$/.test(location.hostname)){const u=new URL('question/',new URL('./',location.href)).href; try{(window.top||window).location.href=u}catch(e){location.href=u} return} openGuide();touch()});
+let qT=0; function goQna(u){const g=$('qGo'); g.hidden=false; g.classList.remove('on'); void g.offsetWidth; g.classList.add('on'); clearTimeout(qT); qT=setTimeout(()=>{try{(window.top||window).location.href=u}catch(e){location.href=u}},1500)}
+$('qStay').addEventListener('click',()=>{clearTimeout(qT); $('qGo').hidden=true});
+$('guideBtn').addEventListener('click',()=>{if(/github\.io$/.test(location.hostname)){const u=new URL('question/',new URL('./',location.href)).href; goQna(u); return} openGuide();touch()});
 const fsBtn=$('fsBtn');
 const FRAMED=window.parent!==window;
 fsBtn.addEventListener('click',async()=>{if(FRAMED){parent.postMessage({t:'fs'},'*');return} try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}});

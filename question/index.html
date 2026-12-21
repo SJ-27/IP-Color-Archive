@@ -237,22 +237,43 @@ body.demo #demoAsk{display:inline-flex}
 .top i{font-style:normal}.top i.sm{display:none}.back,.voice,.auto{white-space:nowrap}
 @media (max-aspect-ratio:1/1){.top i.lg{display:none}.top i.sm{display:inline-block;text-align:left;line-height:1.25}.voice svg,.auto svg{width:2.1rem;height:2.1rem}.back svg{width:1.6rem;height:1.6rem}.voice,.auto{gap:.55rem;padding:.6rem 1rem}}
 @media (max-aspect-ratio:1/1){
-  :root{font-size:min(2.05vw,1.15vh)}
-  .top{top:2.4rem;bottom:auto;left:3rem;right:3rem;flex-wrap:wrap;row-gap:1.6rem}
+  :root{font-size:min(3vw,1.6vh)}
+  .top{top:2.2rem;left:2.2rem;right:2.2rem;bottom:auto;flex-wrap:nowrap;gap:.6rem}
   .tr{display:contents}
-  .mini{order:-1;width:100%;display:flex;justify-content:center}
-  .mini svg{width:19rem}
-  #demoAsk{top:auto;bottom:6rem;font-size:1.7rem}
-  #index{padding-top:12rem;padding-bottom:5rem}
-  #vid{justify-content:center;padding:12rem 0 4rem}
-  .screen{height:calc((100vw - 15rem)*9/16);width:calc(100vw - 15rem)}
-  .navb.prev{left:-5.6rem}.navb.next{right:-5.6rem}
-  .navb{width:3.8rem;height:3.8rem;margin-top:-1.9rem}
-  .cols{padding:0 11rem;gap:3rem}
-  .col{width:max(var(--cw,21rem),calc(100vw - 22rem))}
-  .scard{width:calc(100vw - 10rem)}
-  .scard small{white-space:nowrap}
-  .secs{position:relative;top:-3.05rem}
+  .back{order:0;font-size:1rem;padding:.7rem .9rem}
+  .mini{order:1;width:auto;flex:1;display:flex;justify-content:center}
+  .mini svg{width:10.5rem}
+  .voice{order:2}.auto{order:3}
+  .top i{display:none!important}
+  .voice,.auto{padding:.7rem}
+  #demoAsk{top:auto;bottom:6rem;font-size:1.6rem}
+  #title .tsvg{width:calc(100vw - 7rem)}
+  #title .sub{font-size:1.2rem;margin-top:1.4rem}
+  #askBtn{margin-top:4.5rem;font-size:1.6rem}
+  #title .toMain{font-size:1.1rem;margin-top:1.8rem}
+  .secs{gap:1rem}
+  .scard{width:calc(100vw - 5.6rem);height:auto;padding:1.4rem;flex-wrap:wrap;row-gap:.35rem}
+  .scard b{font-size:1.45rem;flex:1;min-width:0}
+  .scard small{white-space:nowrap;flex-basis:100%;margin-left:4.6rem}
+  .scard.key{margin-top:5.5rem;flex-wrap:nowrap}
+  .scard.key small{flex-basis:auto;margin-left:0}
+  .sbot{bottom:3.2rem}
+  #index{padding:6.8rem 0 0;justify-content:flex-start}
+  .rail{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 1.6rem,#000 calc(100% - 3rem),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 1.6rem,#000 calc(100% - 3rem),transparent 100%);margin:0;padding:1.6rem 2.8rem 5rem;height:calc(100vh - 6.8rem);overflow-x:hidden;overflow-y:auto;touch-action:pan-y;box-sizing:border-box;cursor:auto}
+  .cols{flex-direction:column;width:auto;padding:0;gap:2.4rem}
+  .col{width:100%!important}
+  .col h3{font-size:1.45rem;margin-left:1.6rem;white-space:normal}
+  .q{height:auto;min-height:3.8rem;padding:.8rem 1rem;white-space:normal;font-size:1.1rem}
+  #index .swipe{display:none}
+  #vid{justify-content:center;padding:6rem 0 9rem}
+  .screen{height:calc((100vw - 5.6rem)*9/16);width:calc(100vw - 5.6rem)}
+  .navb{position:fixed;top:calc(100vh*5/6);margin-top:-2rem;width:4rem;height:4rem}
+  .navb.prev{left:auto;right:7.6rem}.navb.next{right:2.8rem}
+  .cap{width:calc(100vw - 5.6rem);margin-top:2rem}
+  .cap small{font-size:.95rem}
+  .cap b{font-size:1.7rem}
+  .cap p{font-size:1.12rem}
+}
 }
 @media (max-width:820px) and (min-aspect-ratio:1/1){
   :root{font-size:15px}
@@ -1302,7 +1323,7 @@ addEventListener('resize',fitCols);
 
 const rail=$('rail'), colsEl=$('cols');
 let P=0, T=0;
-let pull=0, wheelT=0, md=null, dragged=false, fr=0; const MOB=matchMedia('(max-width:820px)'); const SPD=.75;
+let pull=0, wheelT=0, md=null, dragged=false, fr=0; const MOB=matchMedia('(max-width:820px), (max-aspect-ratio:1/1)'); const SPD=.75;
 function edge(){const m=rail.scrollWidth-rail.clientWidth; return rail.scrollLeft<=1?-1:rail.scrollLeft>=m-1?1:0}
 function setPull(p,ease){colsEl.style.transition=ease?'transform .45s cubic-bezier(.25,1,.5,1)':'none'; colsEl.style.transform=p?`translateX(${p}px)`:''}
 function follow(){
@@ -1459,6 +1480,7 @@ function demoCat(i){
   if(!Q[i]){demo.s++; demoSec(); return}
   const col=document.querySelectorAll('#cols .col')[i], m=rail.scrollWidth-rail.clientWidth;
   if(col&&m>0){T=Math.max(0,Math.min(m,col.offsetLeft-(rail.clientWidth-col.offsetWidth)/2)); P=rail.scrollLeft; follow()}
+  else if(col&&rail.scrollHeight>rail.clientHeight+2) rail.scrollTo({top:Math.max(0,col.offsetTop-rail.offsetTop-16),behavior:reduce?'auto':'smooth'});
   demoLater(()=>{const q=document.querySelector(`#cols .q[data-i="${i}"][data-j="0"]`); const [x,y]=q?ctr(q):[innerWidth/2,innerHeight/2]; demo.i=i; play(i,0,x,y)},900);
 }
 function demoEnd(){
