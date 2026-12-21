@@ -1209,10 +1209,10 @@ svg.addEventListener('click',e=>{if(justDragged||e.target.closest('.chip,.spec,.
   if(state.view!=='sys'){if(state.sel){deselect();touch()} else if(clusterMode()&&state.mapOver){const P=svgPt(e); if(P){nearAt(P.p.x,P.p.y);touch()}} return}
   const P=svgPt(e); if(!P){if(state.sel){deselect();touch()} return}
   const ip=IPS.find(i=>i.id===state.sysIp); let best=null,bd=Infinity;
-  [...planets.filter(c=>!c.origin),...COMETS.filter(c=>c.ip===ip)].forEach(c=>{if(!c.cur) return; const d=Math.hypot(P.p.x-c.cur.x,P.p.y-c.cur.y)-(c.cur.R||6); if(d<34/P.k&&d<bd){bd=d;best=c}});
+  [...planets.filter(c=>!c.origin),...COMETS.filter(c=>c.ip===ip)].forEach(c=>{if(!c.cur) return; const d=Math.hypot(P.p.x-c.cur.x,P.p.y-c.cur.y)-(c.cur.R||6); if(d<(isPort()?44:34)/P.k&&d<bd){bd=d;best=c}});
   if(best){if(best!==state.sel) select(best); touch(); return}
   if(state.sel){deselect();touch();return}
-  if(isPort()) return;
+  if(isPort()){stepBack();touch();return}
   const out=Math.max(SYS.starR,...ORB.map(o=>+o.o.getAttribute('r')));
   if(Math.hypot(P.p.x-SYS.cx,P.p.y-SYS.cy)>out+SYS.gap*.5){stepBack();touch()}
 });
