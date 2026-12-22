@@ -77,6 +77,8 @@ html.port.fs .note .ntab svg{width:.85rem;height:.85rem}
 html.port.fs .note .nbody{font-size:.78rem;line-height:1.42;padding:.32rem .5rem .36rem;word-break:break-word}
 html.port.fs .note .nbody .ctx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 html.port.fs .dcap{top:3.2rem}
+html.port .dcap.spec{top:4.9rem}
+.demoTag{transition:opacity .25s} #stage:has(.dcap) .demoTag{opacity:0!important}
 html.port .car{transition:width .3s}
 html.port .systitle{transition:opacity .2s}
 html.port:has(.car.open) .systitle{opacity:0}
@@ -95,15 +97,7 @@ html.port #filterBtn .lbl{display:none}
 html.port #filterBtn[aria-expanded="true"] .lbl,html.port #filterBtn .cnt:not([hidden]){display:inline}
 html.port .search{width:1.1rem;transition:width .25s}
 html.port .search:focus-within,html.port .search.has{width:7.5rem}
-#reti{display:none;position:absolute;left:50%;top:50%;z-index:6;pointer-events:none}
-html.port #reti{display:none}
 @media (pointer:coarse){html.port #tip{display:none!important}}
-#reti i{position:absolute;left:-1.1rem;top:-1.1rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid rgba(242,201,96,.75);box-shadow:0 0 10px rgba(242,201,96,.3)}
-#reti i::before,#reti i::after{content:"";position:absolute;background:rgba(242,201,96,.75)}
-#reti i::before{left:50%;top:-.45rem;width:1.5px;height:3.1rem;margin-left:-.75px}
-#reti i::after{top:50%;left:-.45rem;height:1.5px;width:3.1rem;margin-top:-.75px}
-#retiL{position:absolute;left:1.6rem;top:-.75rem;white-space:nowrap;font-size:.85rem;color:var(--gold);background:rgba(6,8,15,.75);padding:.15rem .45rem;border-radius:4px}
-#retiL:empty{display:none}
 #pcNote{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(4,6,12,.86);padding:1.5rem}
 #pcNote[hidden]{display:none}
 #pcNote .box{max-width:22rem;text-align:center;padding:1.6rem 1.4rem 1.3rem;border-radius:14px;background:rgba(17,21,34,.95);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5)}
@@ -235,7 +229,7 @@ svg :focus,svg :focus-visible{outline:none}
 .trn{font-style:normal;color:var(--muted,#8E94AA);font-size:.85em}
 .card p.trn{margin:.8rem 0 .2rem}
 .card .orig{font-family:var(--cmt);margin:0;font-size:var(--t-sm,.9rem);line-height:1.55;color:#C9CDDB;user-select:text;-webkit-user-select:text}
-.dcap.info b,.dcap.info span{color:#E8EAF2}
+.dcap.info b,.dcap.info span{color:#E8EAF2} .dcap.spec{color:#fff;width:max-content;max-width:92%}
 .dcap.info span{font-size:var(--f3);font-weight:500}
 .ptag.live{border-style:solid;border-color:rgba(255,226,150,.6);color:#FFE7A8}
 .emo [data-k]{cursor:pointer}
@@ -560,8 +554,6 @@ html.port:has(#tourAsk:not([hidden])) .dcap{display:none}
       <section class="win" id="wStat" hidden><div class="wb" id="wStatB"></div></section>
       <section class="win" id="wChart" hidden><div class="wb" id="wChartB"></div></section>
       <section class="win" id="wRev" hidden><div class="wb" id="wRevB"></div></section>
-
-      <div id="reti" aria-hidden="true"><i></i><span id="retiL"></span></div>
       <div class="tourBar" id="tourBar" hidden><span class="live">자동 관측</span><span id="tourTxt"></span></div>
       <div class="tourBar tourAsk" id="tourAsk" hidden><span>처음 화면으로 돌아갈까요?</span><button id="askHome">돌아가기</button><button id="askStay">여기서 둘러보기</button></div>
       <div id="pad" role="group" aria-label="조작"><div id="joy" aria-label="이동"><svg class="ar" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#A3A8BC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 13 50 7l6 6"/><path d="M44 87l6 6 6-6"/><path d="M13 44 7 50l6 6"/><path d="M87 44l6 6-6 6"/></g></svg><i id="knob"></i></div><div class="pbtn"><button id="pBack" aria-label="나가기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ECEDF4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5 4 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg></button></div><div id="zbar" role="slider" tabindex="0" aria-label="확대·축소" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg class="zi" viewBox="0 0 12 12" stroke="#C9CDDC" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h8M6 2v8"/></svg><div id="ztr"><i id="zkn"></i></div><svg class="zo" viewBox="0 0 12 12" stroke="#C9CDDC" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h8"/></svg></div></div>
@@ -580,7 +572,10 @@ html.port:has(#tourAsk:not([hidden])) .dcap{display:none}
 </div>
 
 <div id="rot"><div><b>휴대폰을 세로로 돌려 주세요</b>세로 화면에 맞춰 보여 드려요</div></div>
-<script>const LITE=/[?&]lite\b/.test(location.search);
+<script>const HAND=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600;
+const LITE=/[?&]lite\b/.test(location.search)||(HAND&&!/[?&]full\b/.test(location.search));
+const SA=(n,k,v)=>{const m=n.__a||(n.__a={}); if(m[k]!==v){m[k]=v; n.setAttribute(k,v)}};
+const SF=(n,v)=>{if(n.__f!==v){n.__f=v; n.style.fontSize=v}}, ST=(n,v)=>{if(n.__t!==v){n.__t=v; n.textContent=v}};
 const grayOf=c=>{const m=String(c).match(/[\d.]+/g)||[0,0,50], h=+m[0]/360, sa=+m[1]/100, l=+m[2]/100, q=l<.5?l*(1+sa):l+sa-l*sa, p=2*l-q, f=t=>{t=(t+1)%1; return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p}, y=Math.round(255*(.3*f(h+1/3)+.59*f(h)+.11*f(h-1/3))); return `rgb(${y},${y},${y})`};
 if(LITE) document.documentElement.classList.add('lite');
 const NS='http://www.w3.org/2000/svg';
@@ -866,8 +861,8 @@ function drawChip(ref,c,cx,cy,R,t,N,rot,breath){
     if(c.dist){const off=Rb*DIST[c.dist][1];ref.ring.setAttribute('cx',-off*.62);ref.ring.setAttribute('cy',-off*.55);ref.ring.setAttribute('r',Rb)}
   }
   const sc=(breath||1)*R/Rb;
-  ref.geo.setAttribute('transform',`translate(${cx.toFixed(1)} ${cy.toFixed(1)})${rot?` rotate(${rot.toFixed(2)})`:''}${Math.abs(sc-1)>.002?` scale(${sc.toFixed(3)})`:''}`);
-  if(!LITE){
+  SA(ref.geo,'transform',`translate(${cx.toFixed(1)} ${cy.toFixed(1)})${rot?` rotate(${rot.toFixed(2)})`:''}${Math.abs(sc-1)>.002?` scale(${sc.toFixed(3)})`:''}`);
+  if(!LITE||(HAND&&N>=420)){
   for(const b of ref.blobs){const a=t*.35*(b.j?-1:1)+c.seed+b.j*2.4; b.ci.setAttribute('cx',(Rb*.55*Math.cos(a)).toFixed(1)); b.ci.setAttribute('cy',(Rb*.55*Math.sin(a*1.1)).toFixed(1)); b.ci.setAttribute('r',(Rb*(.7+1.1*b.w)).toFixed(1))}
   ref.lg.setAttribute('gradientTransform',`rotate(${((t*6+c.seed*40)%360).toFixed(1)})`);
   if(ref.hasDeb){ref.debRot=(t*14)%360; const tr=`rotate(${ref.debRot.toFixed(1)})`; ref.debG.setAttribute('transform',tr); if(ref.debHit) ref.debHit.setAttribute('transform',tr)}
@@ -876,8 +871,8 @@ function drawChip(ref,c,cx,cy,R,t,N,rot,breath){
   }
   const L=lightFor?lightFor(c):null;
   if(L){const dx=L.x-cx, dy=L.y-cy, dl=Math.hypot(dx,dy)||1, r0=(rot||0)*Math.PI/180, ux=(dx*Math.cos(-r0)-dy*Math.sin(-Math.PI*0+r0))/dl, uy=(dx*Math.sin(-r0)+dy*Math.cos(r0))/dl;
-    ref.shade.setAttribute('display','inline'); ref.shG.setAttribute('cx',(ux*Rb*.9).toFixed(1)); ref.shG.setAttribute('cy',(uy*Rb*.9).toFixed(1)); ref.shG.setAttribute('fx',(ux*Rb*.9).toFixed(1)); ref.shG.setAttribute('fy',(uy*Rb*.9).toFixed(1))}
-  else ref.shade.setAttribute('display','none');
+    const q=LITE&&N<420?.08:.01, gx=(Math.round(ux/q)*q*Rb*.9).toFixed(1), gy=(Math.round(uy/q)*q*Rb*.9).toFixed(1); SA(ref.shade,'display','inline'); SA(ref.shG,'cx',gx); SA(ref.shG,'cy',gy); SA(ref.shG,'fx',gx); SA(ref.shG,'fy',gy)}
+  else SA(ref.shade,'display','none');
   if(LITE) liteImg(ref,c,Rb,N<420);
 }
 function missPath(f,r){const a0=-Math.PI/2+f*2*Math.PI, a1=Math.PI*1.5, big=(a1-a0)>Math.PI?1:0;
@@ -1157,7 +1152,7 @@ function fitVB(){
   VB0.h=750; VB0.w=Math.max(1000,750*ar); if(ar<4/3){VB0.w=1000;VB0.h=1000/ar}
   VB0.x=500-VB0.w/2; VB0.y=375-VB0.h/2;
   SYS.cx=VB0.x+VB0.w/4; CO.cx=SYS.cx+640;
-  {const w=(SYS.r0+240)*1.8, h=w/ar; Object.assign(SYSV,{w,h,x:SYS.cx-w/3,y:SYS.cy-h/4}); if(isPort()){CO.cx=SYS.cx+500; CO.cy=SYS.cy+60} else CO.cy=375}
+  {const w=(SYS.r0+240)*1.8, h=w/ar; Object.assign(SYSV,{w,h,x:SYS.cx-h/4,y:SYS.cy-h/4}); if(isPort()){CO.cx=SYS.cx+500; CO.cy=SYS.cy+60} else CO.cy=375}
   layoutClusters();
   if(!state.zoomed){if(state.mapOver||!clusterMode()) goHome(); else clampMap()}
 }
@@ -1239,7 +1234,7 @@ svg.addEventListener('click',e=>{if(justDragged||e.target.closest('.chip,.spec,.
 });
 function enterSystem(ip,c){state.view='sys';state.sysIp=ip.id;carGo(ip.id);syncPressed();setView();if(c) setTimeout(()=>select(c),450)}
 function toScreen(x,y){
-  const r=stage.getBoundingClientRect(),sc=Math.min(r.width/vb.w,r.height/vb.h);
+  const r=stageRect(),sc=Math.min(r.width/vb.w,r.height/vb.h);
   return {x:(r.width-vb.w*sc)/2+(x-vb.x)*sc,y:(r.height-vb.h*sc)/2+(y-vb.y)*sc,sc,w:r.width,h:r.height};
 }
 const isStar=c=>state.view==='sys'&&c.origin;
@@ -1504,9 +1499,17 @@ function selectPending(c){
   $('wDescB').innerHTML=descHTML({ip:c.ip,cat:c.cat+(c.label?' '+c.label:''),yearTxt:c.yearTxt,thumb:c.thumb,sum:c.sum||'',col:1,halt:c.halt||'',more:linesHTML(c.ip.brief,'top')+linesHTML(c.lines)});
   hookMore(); setHud({rate:'진행 전'}); showWins('desc');
 }
+const specStage=o=>/발매 준비/.test(o.status)?'발매 준비 중':/제작 준비/.test(o.status)?'제작 준비 중':'제작 중';
+function specCap(o){
+  const belt=o.kind==='belt', cap=document.createElement('div'); cap.className='dcap spec';
+  const b=document.createElement('b'), sp=document.createElement('span'), sn=(o.tags||[]).find(t=>/^시즌 \d+$/.test(t));
+  b.textContent=belt?'매체화를 바라는 목소리':`${specStage(o)}: ${o.cat}${sn?' '+sn:''}`;
+  sp.textContent=belt?`${o.total.toLocaleString()}건`:o.nodata?'반응 수집 중':`반응 ${o.n.toLocaleString()}개`;
+  cap.append(b,sp); stage.appendChild(cap); setTimeout(()=>cap.remove(),5200);
+}
 function selectSpecial(o){
   state.sel=o; state.pi=0; state.zoomed=true; backLabel();
-  clearNotes(); nextNoteAt=performance.now()+1300;
+  clearNotes(); specCap(o); nextNoteAt=performance.now()+1300;
   if(o.kind==='comet'){
     $('wDescB').innerHTML=`
       <div class="d1">${o.thumb?`<button class="thumb sq" data-full="${esc(o.thumb)}" aria-label="${esc(o.ip.title)} ${o.cat} 이미지 크게 보기"><img src="${esc(o.thumb)}" alt="${esc(o.ip.title)} ${o.cat} 썸네일"></button>`:'<div class="thumb sq">썸네일<br>준비 중</div>'}
@@ -1741,9 +1744,7 @@ $('backBtn').addEventListener('click',()=>{stepBack();touch()});
   ['pointerdown','wheel','touchstart'].forEach(t=>deck.addEventListener(t,()=>{pause=performance.now()+9000},{passive:true}));
   new MutationObserver(()=>{paint(); setTimeout(()=>{const v=vis(); if(v.length) deck.scrollTo({left:v[Math.min(cur(),v.length-1)].offsetLeft-v[0].offsetLeft})},60)}).observe(deck,{subtree:true,attributes:true,attributeFilter:['hidden']});
   setInterval(()=>{if(!document.documentElement.classList.contains('port')) return; paint(); if(performance.now()<pause) return; const v=vis(); if(v.length<2) return; const n=v[(cur()+1)%v.length]; deck.scrollTo({left:n.offsetLeft-v[0].offsetLeft,behavior:'smooth'})},4500);
-  const TG=()=>{const r=stage.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2; let best=null,bd=r.width*.22;
-    document.querySelectorAll('#svg [aria-label][tabindex]').forEach(e=>{const b=e.getBoundingClientRect(); if(!b.width) return; const d=Math.hypot(b.left+b.width/2-cx,b.top+b.height/2-cy)-Math.min(b.width,b.height)/2; if(d<bd){bd=d;best=e}}); return best};
-  setInterval(()=>{const R=document.documentElement; if(!R.classList.contains('port')){R.classList.remove('far'); return} const far=clusterMode()&&state.mapOver&&!state.sel; R.classList.toggle('far',far); const t=far?null:TG(); $('retiL').textContent=t?t.getAttribute('aria-label').split(/[:,(]/)[0].trim():''},200);
+  setInterval(()=>{const R=document.documentElement; if(!R.classList.contains('port')){R.classList.remove('far'); return} const far=clusterMode()&&state.mapOver&&!state.sel; R.classList.toggle('far',far)},200);
   const joy=$('joy'), knob=$('knob'); let jv=null, jl=0;
   const jset=e=>{const r=joy.getBoundingClientRect(), R=r.width/2, x=e.clientX-r.left-R, y=e.clientY-r.top-R, m=Math.hypot(x,y), k=m>R*.62?R*.62/m:1; knob.style.transform=`translate(${x*k}px,${y*k}px)`; jv=[x*k/(R*.62),y*k/(R*.62)]};
   const jloop=t=>{if(!jv) return; const dt=Math.min(.05,(t-(jl||t))/1000); jl=t; if(state.zoomed){zpBy(jv[0]*dt*.9,jv[1]*dt*.9); touch(); requestAnimationFrame(jloop); return} const L=LIM(), sp=vb.w*.9; vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x+jv[0]*sp*dt)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y+jv[1]*sp*dt)); touch(); requestAnimationFrame(jloop)};
@@ -2010,7 +2011,9 @@ function dmgKeys(c){
   return d;
 }
 const sky=$('sky'), sctx=sky.getContext('2d'); let stars=[], skyK='';
-function skyDim(){return [sky.clientWidth||stage.clientWidth||1, sky.clientHeight||stage.clientHeight||1, LITE?1:Math.min(2,devicePixelRatio||1)]}
+let DIM=null;
+function skyDim(){return DIM||(DIM=skyNow())}
+function skyNow(){return [sky.clientWidth||stage.clientWidth||1, sky.clientHeight||stage.clientHeight||1, LITE&&!HAND?1:Math.min(2,devicePixelRatio||1)]}
 function sizeSky(){
   const [W,H,d]=skyDim(); skyK='';
   sky.width=Math.round(W*d); sky.height=Math.round(H*d);
@@ -2033,7 +2036,7 @@ function drawSky(t){
   }
 }
 let resizeT=0;
-new ResizeObserver(()=>{STR=null; ROOT=parseFloat(getComputedStyle(document.documentElement).fontSize)||16; sizeSky(); clearTimeout(resizeT); resizeT=setTimeout(()=>{fitVB(); if(state.view==='sys') setupSystem(); drawBg()},120)}).observe(stage);
+new ResizeObserver(()=>{STR=null; DIM=null; ROOT=parseFloat(getComputedStyle(document.documentElement).fontSize)||16; sizeSky(); clearTimeout(resizeT); resizeT=setTimeout(()=>{fitVB(); if(state.view==='sys') setupSystem(); drawBg()},120)}).observe(stage);
 const spd=c=>{const d=Math.min(1,Math.abs(c.pos-50)/50); return (c.pos>=50?1:-1)*(.012+.988*Math.pow(d,1.6))};
 let lastTs=0, sf=1, fno=0, fsRL=null, fsK=0, fsN=0, lastVB='';
 let fsT=1, farS=1, farK='';
@@ -2046,8 +2049,9 @@ function titleScale(){
     while(farS>.56&&hit(farS)) farS-=.04}
   const t=Math.max(0,Math.min(1,Math.log(vb.w/(VB0.w*.8))/Math.log(OVER.w/(VB0.w*.8)))); return 1+(farS-1)*t}
 function setFS(K){const T=titleScale(); if(RL===fsRL&&K===fsK&&RL.length===fsN&&T===fsT) return; fsRL=RL; fsK=K; fsN=RL.length; fsT=T; RL.forEach(o=>o.t.style.fontSize=(o.fs*K*(o.dy?T:1)).toFixed(2)+'px')}
+let mvUntil=0;
 function frame(ts){
-  if(LITE&&ts-lastTs<LIV){requestAnimationFrame(frame);return}
+  if(LITE&&ts-lastTs<(HAND&&ts<mvUntil?12:LIV)){requestAnimationFrame(frame);return}
   if(LITE&&lastTs&&!FPSQ&&ts>8000){lAvg=lAvg*.96+Math.min(200,ts-lastTs)*.04; if(lAvg>46&&LIV<40) LIV=48}
   const t=reduce?0:ts/1000, dt=Math.min(.05,(ts-lastTs)/1000||0); lastTs=ts;
   const wantStop=reduce||!!state.sel||(state.view==='map'&&state.layout==='ring'&&false);
@@ -2059,7 +2063,7 @@ function frame(ts){
       o.z+=((state.layout==='time'?o.zd:1)-o.z)*Math.min(1,dt*3); o.ds=.84+.22*o.z; o.op=.6+.4*o.z;
       const pf=(1-o.z)*.12; o.px=o.x+ccx*pf; o.py=o.y+ccy*pf;
       o.pl.forEach(c=>{c.clAng+=spd(c)*1.2*dt*sf}); if(o.star&&!o.star.pending){o.star.clRot=(o.star.clRot||0)-spd(o.star)*120*dt*sf}});
-    CLG.forEach(({g,o})=>{g.setAttribute('transform',`translate(${o.px.toFixed(1)} ${o.py.toFixed(1)}) scale(${o.ds.toFixed(3)})`); g.setAttribute('opacity',o.op.toFixed(2))}); RL.forEach(o=>{if(o.dy) o.t.setAttribute('y',(o.t.__r||(o.t.__r=+o.t.getAttribute('y')))+o.fs*K*fsT*.9)});
+    CLG.forEach(({g,o})=>{SA(g,'transform',`translate(${o.px.toFixed(1)} ${o.py.toFixed(1)}) scale(${o.ds.toFixed(3)})`); SA(g,'opacity',o.op.toFixed(2))}); RL.forEach(o=>{if(o.dy) SA(o.t,'y',((o.t.__r||(o.t.__r=+o.t.getAttribute('y')))+o.fs*K*fsT*.9).toFixed(1))});
     setFS(K);
   } else if(state.view==='map'){
     for(let k=1;k<=6;k++) phase[k]+=OMEGA(k)*dt*sf;
@@ -2078,7 +2082,7 @@ function frame(ts){
       c.ang+=(vis?v*.26*(SYS.r0/rr):(v>=0?1:-1)*2.2)*dt*sf;
       if(c.ang>Math.PI) c.ang-=2*Math.PI; if(c.ang<-Math.PI) c.ang+=2*Math.PI;
     });
-    ORB.forEach(({o,c})=>{const on=state.sel===c, dim=state.sel&&!on; o.setAttribute('stroke',on?'#4E5980':dim?'#171B2A':'#2A3149'); o.setAttribute('stroke-width',on?1.4:1)});
+    ORB.forEach(({o,c})=>{const on=state.sel===c, dim=state.sel&&!on; SA(o,'stroke',on?'#4E5980':dim?'#171B2A':'#2A3149'); SA(o,'stroke-width',on?1.4:1)});
     beltRot+=dt*sf*1.2;
     if(SPEC.belt) SPEC.belt.g.setAttribute('transform',`translate(${SYS.cx} ${SYS.cy}) rotate(${(-beltRot).toFixed(2)})`);
     SPEC.comets.forEach(o=>{
@@ -2096,7 +2100,8 @@ function frame(ts){
   if(state.sel&&state.zoomed) zoomFor(state.sel);
   const k=reduce?1:Math.min(1,dt*3.2);
   vb.x+=(vbT.x-vb.x)*k; vb.y+=(vbT.y-vb.y)*k; vb.w+=(vbT.w-vb.w)*k; vb.h+=(vbT.h-vb.h)*k;
-  const vbs=`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`; if(vbs!==lastVB){lastVB=vbs; svg.setAttribute('viewBox',vbs); if(isPort()) zSync(); LPX=Math.round(innerWidth/vb.w*4)/4}
+  if(Math.abs(vbT.x-vb.x)+Math.abs(vbT.y-vb.y)+Math.abs(vbT.w-vb.w)<vb.w*.0012){vb.x=vbT.x; vb.y=vbT.y; vb.w=vbT.w; vb.h=vbT.h}
+  const vbs=`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`; if(vbs!==lastVB){lastVB=vbs; mvUntil=ts+260; svg.setAttribute('viewBox',vbs); if(isPort()) zSync(); LPX=Math.round(innerWidth/vb.w*4)/4}
   ITEMS.forEach((c,i)=>{
     const ref=REFS[i];
     let tg=null;
@@ -2109,14 +2114,15 @@ function frame(ts){
     const kk=reduce?1:Math.min(1,dt*5);
     c.cur.x+=(tg.x-c.cur.x)*kk; c.cur.y+=(tg.y-c.cur.y)*kk; c.cur.R+=(tg.R-c.cur.R)*kk; if(Math.abs(tg.R-c.cur.R)<.05) c.cur.R=tg.R; c.cur.rot=tg.rot;
     const big=c.cur.R>100, br=reduce||big||LITE?1:1+.03*Math.sin(t*.9+c.seed);
+    if(HAND&&!big&&ref.kR&&state.sel!==c){const m=c.cur.R*3+vb.w*.06, off=c.cur.x<vb.x-m||c.cur.x>vb.x+vb.w+m||c.cur.y<vb.y-m||c.cur.y>vb.y+vb.h+m; if(off){SA(ref.g,'visibility','hidden'); return} SA(ref.g,'visibility','visible')}
     drawChip(ref,c,c.cur.x,c.cur.y,c.cur.R,t,big?720:(state.sel===c?420:240),c.cur.rot,br);
     const showHits=state.sel===c&&state.pi===0; if(ref.hitShown!==showHits){ref.hitG.setAttribute('display',showHits?'inline':'none');ref.hitShown=showHits}
     const R=c.cur.R*br;
-    ref.halo.setAttribute('display','none');
+    SA(ref.halo,'display','none');
     if(state.view==='sys'&&!c.origin){
-      ref.lab.setAttribute('display','inline');ref.lab.setAttribute('x',c.cur.x.toFixed(1));ref.lab.setAttribute('y',(c.cur.y+R*1.55+1.1*K).toFixed(1));ref.lab.style.fontSize=(.9*K).toFixed(2)+'px';ref.lab.textContent=nm(c);
-      ref.lab2.setAttribute('display','inline');ref.lab2.setAttribute('x',c.cur.x.toFixed(1));ref.lab2.setAttribute('y',(c.cur.y-R*1.55-.5*K).toFixed(1));ref.lab2.style.fontSize=(.76*K).toFixed(2)+'px';ref.lab2.textContent=c.yearTxt||c.year}
-    else{ref.lab.setAttribute('display','none');ref.lab2.setAttribute('display','none')}
+      SA(ref.lab,'display','inline');SA(ref.lab,'x',c.cur.x.toFixed(1));SA(ref.lab,'y',(c.cur.y+R*1.55+1.1*K).toFixed(1));SF(ref.lab,(.9*K).toFixed(2)+'px');ST(ref.lab,nm(c));
+      SA(ref.lab2,'display','inline');SA(ref.lab2,'x',c.cur.x.toFixed(1));SA(ref.lab2,'y',(c.cur.y-R*1.55-.5*K).toFixed(1));SF(ref.lab2,(.76*K).toFixed(2)+'px');ST(ref.lab2,c.yearTxt||c.year)}
+    else{SA(ref.lab,'display','none');SA(ref.lab2,'display','none')}
     if(!tip.hidden&&tip.dataset.i!==''&&+tip.dataset.i===i){const p=toScreen(c.cur.x,c.cur.y-(big?0:R*1.3));tip.style.left=p.x+'px';tip.style.top=p.y+'px'}
   });
   if(!tip.hidden&&String(tip.dataset.i).startsWith('cl')){const o=CL[+tip.dataset.i.slice(2)]; const p=toScreen(o.px,o.py-o.rad*o.ds*.7); tip.style.left=p.x+'px'; tip.style.top=p.y+'px'}
