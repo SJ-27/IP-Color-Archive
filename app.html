@@ -178,8 +178,8 @@ main{min-height:0;display:flex}
   background:radial-gradient(ellipse 60% 50% at 28% 32%,rgba(88,70,170,.16),transparent 70%),radial-gradient(ellipse 50% 45% at 78% 74%,rgba(30,110,160,.12),transparent 70%),var(--stage)}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:10px}
 .stage > svg,#sky{clip-path:inset(0 round 10px)}
-.stage > svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#svg{cursor:grab}
+.stage > svg,#svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#clip{position:absolute;inset:0;overflow:hidden;border-radius:10px}#svg{cursor:grab;overflow:visible}
 .stage.dragging #svg{cursor:grabbing}
 #links{pointer-events:none;z-index:3}
 #links .lk{stroke:rgba(214,222,245,.5);stroke-width:1;fill:none;stroke-dasharray:2 3;opacity:0;transition:opacity .5s}
@@ -517,10 +517,10 @@ html.port:has(#tourAsk:not([hidden])) .dcap{display:none}
       <div class="galTag" id="galTag" hidden></div>
       <div class="galWrap off"><button class="sqBtn" id="galBtn" aria-expanded="false" aria-controls="galPop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg><span id="galLbl">다른 성단 구경하기</span></button><div class="pop galPop" id="galPop" hidden></div></div>
       <canvas id="sky" aria-hidden="true"></canvas>
-      <svg id="svg" viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet" role="img" aria-label="작품별 인상 천체 배치">
+      <div id="clip"><svg id="svg" viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet" role="img" aria-label="작품별 인상 천체 배치">
         <rect id="hit" x="-5000" y="-5000" width="11000" height="11000" fill="transparent"></rect>
         <g id="bg"></g><g id="under"></g><g id="chips"></g><g id="over"></g><g id="ringTop"></g>
-      </svg>
+      </svg></div>
       <svg id="links" aria-hidden="true"></svg>
       <div class="tools">
         <div class="tools-row">
@@ -822,13 +822,15 @@ function buildChip(parent,c,uid,big){
   parent.appendChild(g);
   return {body,accr,g,geo,cpp,base,miss,blobs,edge,ring,halo,lab,lab2,fade,stain,crack,debris,debG,aura,lg,hitG,glG,rim,shade,shG,sp:[],hasDeb:(c.marks||[]).some(m=>m.k==='debris')};
 }
-let LPX=1;
+let LPX=1, mvUntil=0, imBud=0;
 const FPSQ=+((location.search.match(/[?&]fps=(\d+)/)||[])[1]||0);
 let LIV=FPSQ?1000/FPSQ-2:31, lAvg=33;
 function liteImg(ref,c,Rb,on){
   if(!on){if(ref.imOn){ref.imOn=false; ref.body.removeAttribute('display'); ref.img.setAttribute('display','none')} ref.imK=''; return}
   const px=Math.min(3,Math.max(1,LPX*(window.devicePixelRatio||1))), key=Rb+'|'+px.toFixed(1);
-  if(ref.imK===key) return; ref.imK=key; const tok=ref.imT=(ref.imT||0)+1;
+  if(ref.imK===key) return;
+  if(HAND){if(ref.imOn&&ref.imR===Rb&&px<=ref.imP*1.15) return; if((ref.imOn&&performance.now()<mvUntil)||imBud<=0) return; imBud--}
+  ref.imR=Rb; ref.imP=px; ref.imK=key; const tok=ref.imT=(ref.imT||0)+1;
   const S=Rb*1.5, W=Math.max(2,Math.ceil(2*S*px)), defs=ref.g.querySelector('defs');
   const src=`<svg xmlns="${NS}" width="${W}" height="${W}" viewBox="${-S} ${-S} ${2*S} ${2*S}">${defs?defs.outerHTML:''}${ref.body.outerHTML.replace(/ display="none"/,'')}</svg>`;
   const im=new Image();
@@ -1243,11 +1245,12 @@ const zpMove=()=>{if(live.length) clearNotes(); nextNoteAt=performance.now()+900
 const zpBy=(dx,dy)=>{zpMove(); ZP.x=Math.max(-1,Math.min(1,ZP.x+dx)); ZP.y=Math.max(-1,Math.min(1,ZP.y+dy))};
 const zRange=()=>state.zoomed?[.45,2.4]:clusterMode()?[VB0.w*.45,OVER.w]:state.view==='sys'?[SYSV.w*.28,SYSV.w]:[VB0.w*.45,VB0.w*1.25];
 const zGet=()=>{const [a,b]=zRange(), v=state.zoomed?ZP.f:vbT.w; return Math.max(0,Math.min(1,Math.log(b/v)/Math.log(b/a)))};
-function zSet(v,mx,my){const [a,b]=zRange(); v=Math.max(a,Math.min(b,v));
+let zAct=0, noFz=0, fz=false, FB=null;
+function zSet(v,mx,my){if(HAND) zAct=performance.now()+220; const [a,b]=zRange(); v=Math.max(a,Math.min(b,v));
   if(state.zoomed){zpMove(); ZP.f=v; return}
   if(mx==null){mx=vbT.x+vbT.w/2; my=vbT.y+vbT.h/2}
   const k=v/vbT.w; vbT.x=mx-(mx-vbT.x)*k; vbT.y=my-(my-vbT.y)*k; vbT.w=v; vbT.h*=k;
-  if(clusterMode()){const o=v>OVER.w*.8; if(o!==state.mapOver){const X=vbT.x+vbT.w/2, Y=vbT.y+vbT.h/2, q=mapTo(X,Y,!o); setOver(o); vbT.x+=q[0]-X; vbT.y+=q[1]-Y; backLabel()} clampMap()}
+  if(clusterMode()){const o=v>OVER.w*.8; if(o!==state.mapOver){noFz=performance.now()+700; const X=vbT.x+vbT.w/2, Y=vbT.y+vbT.h/2, q=mapTo(X,Y,!o); setOver(o); vbT.x+=q[0]-X; vbT.y+=q[1]-Y; backLabel()} clampMap()}
   else{const L=LIM(); vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y))}}
 let zShown=-1;
 function zSync(){const t=zGet(); if(Math.abs(t-zShown)<.002) return; zShown=t; $('zkn').style.top=((1-t)*100).toFixed(1)+'%'; $('zbar').setAttribute('aria-valuenow',Math.round(t*100))}
@@ -2049,14 +2052,35 @@ function titleScale(){
     while(farS>.56&&hit(farS)) farS-=.04}
   const t=Math.max(0,Math.min(1,Math.log(vb.w/(VB0.w*.8))/Math.log(OVER.w/(VB0.w*.8)))); return 1+(farS-1)*t}
 function setFS(K){const T=titleScale(); if(RL===fsRL&&K===fsK&&RL.length===fsN&&T===fsT) return; fsRL=RL; fsK=K; fsN=RL.length; fsT=T; RL.forEach(o=>o.t.style.fontSize=(o.fs*K*(o.dy?T:1)).toFixed(2)+'px')}
-let mvUntil=0;
+let KQ=0;
+function vbEase(dt){
+  const k=reduce?1:Math.min(1,dt*3.2);
+  vb.x+=(vbT.x-vb.x)*k; vb.y+=(vbT.y-vb.y)*k; vb.w+=(vbT.w-vb.w)*k; vb.h+=(vbT.h-vb.h)*k;
+  if(Math.abs(vbT.x-vb.x)+Math.abs(vbT.y-vb.y)+Math.abs(vbT.w-vb.w)<vb.w*.0012){vb.x=vbT.x; vb.y=vbT.y; vb.w=vbT.w; vb.h=vbT.h}
+}
+function zoomFast(ts,dt){
+  const on=HAND&&FB&&ts>noFz&&(ts<zAct||(fz&&Math.abs(vb.w-vbT.w)>vb.w*.01));
+  if(!on) return false;
+  const r=stageRect(), W=r.width, H=r.height, s0=Math.min(W/FB.w,H/FB.h);
+  if(state.sel&&state.zoomed) zoomFor(state.sel);
+  const nx={...vb}; vbEase(dt);
+  const s1=Math.min(W/vb.w,H/vb.h), k=s1/s0;
+  if(k>1.5||k<.8){Object.assign(vb,nx); return false}
+  const tx=(W-vb.w*s1)/2+(FB.x-vb.x)*s1-k*(W-FB.w*s0)/2, ty=(H-vb.h*s1)/2+(FB.y-vb.y)*s1-k*(H-FB.h*s0)/2;
+  if(!fz){fz=true; svg.style.transformOrigin='0 0'; svg.style.willChange='transform'}
+  svg.style.transform=`translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${k.toFixed(4)})`;
+  mvUntil=ts+260; if(isPort()) zSync();
+  return true;
+}
 function frame(ts){
   if(LITE&&ts-lastTs<(HAND&&ts<mvUntil?12:LIV)){requestAnimationFrame(frame);return}
   if(LITE&&lastTs&&!FPSQ&&ts>8000){lAvg=lAvg*.96+Math.min(200,ts-lastTs)*.04; if(lAvg>46&&LIV<40) LIV=48}
   const t=reduce?0:ts/1000, dt=Math.min(.05,(ts-lastTs)/1000||0); lastTs=ts;
+  if(zoomFast(ts,dt)){requestAnimationFrame(frame); return}
+  imBud=3;
   const wantStop=reduce||!!state.sel||(state.view==='map'&&state.layout==='ring'&&false);
   sf+=((wantStop?0:1)-sf)*Math.min(1,dt*2.5);
-  const zs=vb.w/1000, K=remUnits();
+  const zs=vb.w/1000, K0=remUnits(), K=HAND&&KQ&&ts<mvUntil&&Math.abs(K0/KQ-1)<.08?KQ:K0; KQ=K;
   if(clusterMode()){
     const PB=mapB(), ccx=vb.x+vb.w/2-(PB.x+PB.w/2), ccy=vb.y+vb.h/2-(PB.y+PB.h/2);
     CL.forEach(o=>{o.x+=(o.tx-o.x)*Math.min(1,dt*3); o.y+=(o.ty-o.y)*Math.min(1,dt*3);
@@ -2098,10 +2122,9 @@ function frame(ts){
     });
   }
   if(state.sel&&state.zoomed) zoomFor(state.sel);
-  const k=reduce?1:Math.min(1,dt*3.2);
-  vb.x+=(vbT.x-vb.x)*k; vb.y+=(vbT.y-vb.y)*k; vb.w+=(vbT.w-vb.w)*k; vb.h+=(vbT.h-vb.h)*k;
-  if(Math.abs(vbT.x-vb.x)+Math.abs(vbT.y-vb.y)+Math.abs(vbT.w-vb.w)<vb.w*.0012){vb.x=vbT.x; vb.y=vbT.y; vb.w=vbT.w; vb.h=vbT.h}
-  const vbs=`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`; if(vbs!==lastVB){lastVB=vbs; mvUntil=ts+260; svg.setAttribute('viewBox',vbs); if(isPort()) zSync(); LPX=Math.round(innerWidth/vb.w*4)/4}
+  vbEase(dt);
+  const vbs=`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`; if(fz){svg.style.transform=''; if(ts>zAct){fz=false; svg.style.willChange=''}}
+  if(vbs!==lastVB){lastVB=vbs; FB={...vb}; mvUntil=ts+260; svg.setAttribute('viewBox',vbs); if(isPort()) zSync(); LPX=Math.round(innerWidth/vb.w*4)/4}
   ITEMS.forEach((c,i)=>{
     const ref=REFS[i];
     let tg=null;
@@ -2114,7 +2137,7 @@ function frame(ts){
     const kk=reduce?1:Math.min(1,dt*5);
     c.cur.x+=(tg.x-c.cur.x)*kk; c.cur.y+=(tg.y-c.cur.y)*kk; c.cur.R+=(tg.R-c.cur.R)*kk; if(Math.abs(tg.R-c.cur.R)<.05) c.cur.R=tg.R; c.cur.rot=tg.rot;
     const big=c.cur.R>100, br=reduce||big||LITE?1:1+.03*Math.sin(t*.9+c.seed);
-    if(HAND&&!big&&ref.kR&&state.sel!==c){const m=c.cur.R*3+vb.w*.06, off=c.cur.x<vb.x-m||c.cur.x>vb.x+vb.w+m||c.cur.y<vb.y-m||c.cur.y>vb.y+vb.h+m; if(off){SA(ref.g,'visibility','hidden'); return} SA(ref.g,'visibility','visible')}
+    if(HAND&&!big&&ref.kR&&state.sel!==c){const m=c.cur.R*3+vb.w*.16, off=c.cur.x<vb.x-m||c.cur.x>vb.x+vb.w+m||c.cur.y<vb.y-m||c.cur.y>vb.y+vb.h+m; if(off){SA(ref.g,'visibility','hidden'); return} SA(ref.g,'visibility','visible')}
     drawChip(ref,c,c.cur.x,c.cur.y,c.cur.R,t,big?720:(state.sel===c?420:240),c.cur.rot,br);
     const showHits=state.sel===c&&state.pi===0; if(ref.hitShown!==showHits){ref.hitG.setAttribute('display',showHits?'inline':'none');ref.hitShown=showHits}
     const R=c.cur.R*br;
