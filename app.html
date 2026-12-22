@@ -1774,14 +1774,14 @@ function stepIn(){
     ITEMS.filter(c=>c.ip.id===state.sysIp&&c.cur&&!c.kind).forEach(c=>{const d=Math.hypot(c.cur.x-cx,c.cur.y-cy); if(d<bd){bd=d;best=c}}); if(best){select(best); return true}}
   return false}
 $('backBtn').addEventListener('click',()=>{stepBack();touch()});
-(()=>{const deck=$('deck'), dots=$('dots'); let pause=0, last=-1;
+(()=>{const deck=$('deck'), dots=$('dots'); let pause=performance.now()+4500, last=-1;
   const vis=()=>[...deck.children].filter(w=>!w.hidden&&w.offsetWidth);
   const cur=()=>{const v=vis(); if(!v.length) return 0; const x=deck.scrollLeft; let b=0,d=1e9; v.forEach((w,i)=>{const k=Math.abs(w.offsetLeft-v[0].offsetLeft-x); if(k<d){d=k;b=i}}); return b};
   const paint=()=>{const v=vis(), c=cur(); if(dots.childElementCount!==v.length) dots.innerHTML=v.map(()=>'<i></i>').join(''); [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===c))};
   deck.addEventListener('scroll',paint,{passive:true});
-  ['pointerdown','wheel','touchstart'].forEach(t=>deck.addEventListener(t,()=>{pause=performance.now()+9000},{passive:true}));
-  new MutationObserver(()=>{paint(); setTimeout(()=>{const v=vis(); if(v.length) deck.scrollTo({left:v[Math.min(cur(),v.length-1)].offsetLeft-v[0].offsetLeft})},60)}).observe(deck,{subtree:true,attributes:true,attributeFilter:['hidden']});
-  setInterval(()=>{if(!document.documentElement.classList.contains('port')) return; paint(); if(performance.now()<pause) return; const v=vis(); if(v.length<2) return; const n=v[(cur()+1)%v.length]; deck.scrollTo({left:n.offsetLeft-v[0].offsetLeft,behavior:'smooth'})},4500);
+  ['pointerdown','wheel','touchstart'].forEach(t=>deck.addEventListener(t,()=>{pause=performance.now()+5000},{passive:true}));
+  new MutationObserver(()=>{pause=Math.max(pause,performance.now()+4500); paint(); setTimeout(()=>{const v=vis(); if(v.length) deck.scrollTo({left:v[Math.min(cur(),v.length-1)].offsetLeft-v[0].offsetLeft})},60)}).observe(deck,{subtree:true,attributes:true,attributeFilter:['hidden']});
+  setInterval(()=>{if(!document.documentElement.classList.contains('port')) return; if(performance.now()<pause) return; pause=performance.now()+4500; paint(); const v=vis(); if(v.length<2) return; const n=v[(cur()+1)%v.length]; deck.scrollTo({left:n.offsetLeft-v[0].offsetLeft,behavior:'smooth'})},200);
   setInterval(()=>{const R=document.documentElement; if(!R.classList.contains('port')){R.classList.remove('far'); return} const far=clusterMode()&&state.mapOver&&!state.sel; R.classList.toggle('far',far)},200);
   const joy=$('joy'), knob=$('knob'); let jv=null, jl=0;
   const jset=e=>{const r=joy.getBoundingClientRect(), R=r.width/2, x=e.clientX-r.left-R, y=e.clientY-r.top-R, m=Math.hypot(x,y), k=m>R*.62?R*.62/m:1; knob.style.transform=`translate(${x*k}px,${y*k}px)`; jv=[x*k/(R*.62),y*k/(R*.62)]};
