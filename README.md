@@ -14,11 +14,11 @@
 | `data.json` | 작품·매체·댓글 자료 |
 | `img/nw/` | 매체 썸네일 |
 | `question/index.html` | 질문 상자 화면, 질문과 답, 크레딧 |
-| `question/img/` | 답 화면 그림 (`img/slot/01~42.jpg`, `img/qr.png`을 넣으면 자동 표시) |
+| `question/img/` | 답 화면 그림 (`img/slot/01~44.jpg`을 바꾸면 자동 표시) |
 | `question/clips/` | 화면 조작법 영상 |
 
 ## 메모
 
 - LG webOS 브라우저(스탠바이미 등)에서는 자동으로 절전 모드(초당 30장)로 돕니다. 다른 기기에서는 `app.html?lite`로 확인할 수 있습니다.
 - 다른 성단(일본·미국·폴란드)은 숨겨 두었습니다. `app.html`의 `SHOW_GAL=false`와 `class="galWrap off"`를 바꾸면 다시 보입니다.
-- 질문 상자의 안내 음성은 `question/audio/<질문 코드>.mp3`, 질문별 영상은 `question/videos/<질문 코드>.mp4`를 넣으면 재생됩니다.
+- 질문 상자의 안내 음성은 `question/audio/<질문 코드>.m4a`, 질문별 영상은 `question/videos/<질문 코드>.mp4`를 넣으면 재생됩니다.
