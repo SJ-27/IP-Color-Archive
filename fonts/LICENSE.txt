@@ -3,6 +3,7 @@
 - SpaceGrotesk.woff2 : Space Grotesk (Florian Karsten)
 - Pretendard-*.woff2 : Pretendard (Kil Hyung-jin)
 - woojuR.otf : 학교안심 우주 R (한국교육학술정보원 KERIS 공모 폰트)
+- wooju-core.woff2 : 위 우주 R에서 사이트에 쓰는 글자만 남겨 줄인 파일
 
 ===== Space Grotesk =====
 Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
