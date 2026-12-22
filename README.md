@@ -14,7 +14,7 @@
 | `data.json` | 작품·매체·댓글 자료 |
 | `img/nw/` | 매체 썸네일 |
 | `question/index.html` | 질문 상자 화면, 질문과 답, 크레딧 |
-| `question/img/` | 답 화면 그림 (`img/slot/01~44.jpg`을 바꾸면 자동 표시) |
+| `question/img/` | 답 화면 그림 (`img/slot/01~45.jpg`을 바꾸면 자동 표시) |
 | `question/clips/` | 화면 조작법 영상 |
 
 ## 메모

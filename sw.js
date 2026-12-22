@@ -1,4 +1,4 @@
-const V='ica-20261223080818';
+const V='ica-20261223082854';
 const FILES=[];
 const T=ms=>new Promise((_,j)=>setTimeout(()=>j(new Error('t')),ms));
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.allSettled(FILES.map(f=>c.add(new Request(f,{cache:'reload'}))))))});

@@ -652,7 +652,7 @@ return {buildChip,drawChip,tilt,KIND,KIND_SHAPE,SHAPE,DIST,HUES,HUE_ORDER,magImg
 const SEC=[
   {name:'IP 확장... 그게 뭔데?',cats:[
     {name:'아직 매체화가 낯선 당신에게',items:[
-      ['base1','원작이 뭔데?','드라마나 영화가 만들어지기 전에 먼저 있던 이야기입니다. 웹툰, 웹소설, 소설처럼 처음 세상에 나온 모습을 원작이라고 부릅니다.','img/media.png'],
+      ['base1','원작이 뭔데?','드라마나 영화가 만들어지기 전에 먼저 있던 이야기입니다. 웹툰, 웹소설, 소설처럼 처음 세상에 나온 모습을 원작이라고 부릅니다.','img/origin.png'],
       ['base2','매체가 뭐야?','이야기를 담아 전하는 그릇입니다. 책, 웹툰, 드라마, 영화, 게임, 뮤지컬이 모두 매체입니다.','img/media.png'],
       ['base3','만화, 드라마, 게임… 다 달라?','즐기는 방식부터 다릅니다. 소설과 만화는 내 속도로 넘겨 보고, 드라마·영화·애니는 정해진 시간 동안 흘러가고, 게임은 내가 직접 움직이고, 공연은 그 자리에서 한 번뿐입니다. 그래서 같은 이야기도 다르게 느껴집니다.','img/kinds.png'],
       ['base4','매체가 왜 중요해?','같은 이야기도 그릇에 따라 잘 전해지는 부분이 다릅니다. 속마음은 글이, 액션은 영상이, 선택하는 재미는 게임이 잘 살립니다. 그래서 옮길 때 무엇을 바꿀지가 중요합니다.','img/why.png']]},
@@ -701,7 +701,7 @@ const SEC=[
     {name:'화면 조작법',items:[
       ['ctrl1','어떻게 움직여?','손가락으로 밀어 둘러보고, 두 손가락을 벌리거나 모아 확대·축소합니다. 천체를 누르면 그 매체의 감상과 댓글이 열립니다.','viz:bd_ctrl1'],
       ['ctrl2','작품은 어떻게 찾아?','왼쪽 위 검색 칸에 작품 이름을 입력하면, 그 작품이 있는 곳으로 바로 이동합니다.','viz:bd_ctrl2'],
-      ['ctrl3','성단 지도란?','모든 작품의 모든 매체를 한눈에 보는 지도입니다. 타임라인, 장르 별자리, 호평과 세기, 인상별 궤도로 배치를 바꿔 볼 수 있습니다.','viz:cl_ctrl3'],
+      ['ctrl3','성단 지도란?','모든 작품의 모든 매체를 한눈에 보는 지도입니다. 왼쪽일수록 오래된 작품, 오른쪽일수록 최근 작품이고, 가까이 다가가면 원작 둘레에 모인 각색 매체가 보입니다.','viz:cl_ctrl3'],
       ['ctrl4','작품 행성계란?','작품 하나를 골라, 원작을 가운데 별로 두고 각색 매체를 그 둘레를 도는 행성으로 보여 줍니다.','viz:cl_ctrl4'],
       ['ctrl5','원하는 것만 볼 수 있어?','‘필터’를 누르면 감정, 반응 세기, 원작과의 거리, 아쉬움 같은 조건으로 원하는 천체만 골라 볼 수 있습니다.','viz:bd_ctrl5'],
       ['ctrl6','자동 관측은 뭐야?','한동안 아무도 조작하지 않으면 화면이 스스로 작품을 하나씩 둘러봅니다. 화면을 만지면 멈춥니다.','viz:bd_ctrl6']]},
@@ -997,9 +997,9 @@ const BOARDS={
   {t:'img',d:'굿즈 사진',x:250,y:560,w:210,h:160,at:2},{t:'txt',s:'굿즈',x:355,y:755,size:26,c:'#A3A8BC',at:2.2},
   {t:'img',d:'영화 포스터',x:1140,y:560,w:210,h:160,at:2.15},{t:'txt',s:'영화',x:1245,y:755,size:26,c:'#A3A8BC',at:2.35}],
  kr1:[
-  {t:'arr',x1:150,y1:640,x2:1460,y2:640,at:.2,dur:1.4},
-  ...[['2000년대','출판 만화','출판 만화 단행본'],['2010년대','웹툰','웹툰 연재 화면'],['2020년대','OTT 드라마','OTT 드라마 포스터'],['지금','세계로','해외 진출 사례']].flatMap(([y,s,d],i)=>{const x=280+i*340, a=.8+i*.7;return[
-   {t:'img',d,x:x-110,y:290,w:220,h:290,at:a},{t:'dot',x,y:640,r:9,h:'hot',at:a},{t:'txt',s:y,x,y:700,size:30,at:a+.15},{t:'txt',s,x,y:742,size:24,c:'#A3A8BC',at:a+.25}]})],
+  {t:'arr',x1:110,y1:640,x2:1500,y2:640,at:.2,dur:1.4},
+  ...[['1990년대','PC통신 소설','퇴마록','45'],['2000년대','웹툰','이끼'],['2010년대','TV 드라마','미생'],['2020년대','OTT 드라마','지금 우리 학교는'],['지금','해외 리메이크','롯폰기 클라쓰']].flatMap(([y,s,d,n],i)=>{const x=230+i*280, a=.8+i*.7;return[
+   {t:'img',d,...(n?{n}:{}),x:x-105,y:300,w:210,h:277,at:a},{t:'dot',x,y:640,r:9,h:'hot',at:a},{t:'txt',s:y,x,y:700,size:30,at:a+.15},{t:'txt',s,x,y:742,size:24,c:'#A3A8BC',at:a+.25},{t:'txt',s:d,x,y:268,size:24,at:a+.25}]})],
  kr2:[
   ...[['미생',180,'미생 웹툰 표지','미생 드라마 포스터','93%','94%'],['유미의 세포들',880,'유미의 세포들 웹툰 표지','유미의 세포들 드라마 포스터','84%','92%']].flatMap(([n,x,d1,d2,a,b],i)=>{const o=i*1.4;return[
    {t:'txt',s:n,x:x+300,y:230,size:34,w:700,at:.2+o},
@@ -1015,7 +1015,7 @@ const BOARDS={
   {t:'img',d:'옮겨 간 매체의 대표 장면',x:1120,y:230,w:300,h:400,at:.8},{t:'txt',s:'매체의 역할',x:1270,y:700,at:1.1},
   {t:'arr',x1:500,y1:430,x2:700,y2:430,at:1.6},{t:'arr',x1:1100,y1:430,x2:900,y2:430,at:1.6},
   {t:'planet',x:800,y:430,r:80,h:'fresh',at:2.2},
-  {t:'pop',s:'원작 팬인데도 만족',x:800,y:250,h:'hot',at:3},{t:'pop',s:'이건 드라마로 봐야 함',x:610,y:610,h:'fun',at:3.6},{t:'pop',s:'배우가 찰떡',x:1000,y:600,h:'flutter',at:4.2},{t:'pop',s:'원작보다 연출이 살았다',x:800,y:740,h:'fresh',at:4.8}],
+  {t:'pop',s:'원작 팬인데도 만족',x:690,y:250,h:'hot',at:3},{t:'pop',s:'이건 드라마로 봐야 함',x:800,y:610,h:'fun',at:3.6},{t:'pop',s:'배우가 찰떡',x:985,y:310,h:'flutter',at:4.2},{t:'pop',s:'원작보다 연출이 살았다',x:800,y:740,h:'fresh',at:4.8}],
  dif2:[
   ...Array.from({length:8},(_,i)=>{const x=150+(i%4)*340, y=170+Math.floor(i/4)*330, a=.3+i*.35;return[
    {t:'img',d:`점검 기준 ${i+1} 그림`,x,y,w:280,h:200,at:a},{t:'txt',s:String(i+1).padStart(2,'0'),x:x+24,y:y+250,size:30,anchor:'start',font:'Num',at:a+.1},{t:'chk',x:x+250,y:y+240,at:3.6+i*.25}]}).flat()],
@@ -1032,7 +1032,7 @@ const BOARDS={
   {t:'img',d:'사이트 성단 지도 화면',x:200,y:80,w:1200,h:675,at:.2},
   {t:'touch',at:1,out:3.6,kf:[[1,620,420],[1.6,620,420],[3.2,920,360]],drag:[1.6,3.2]},
   {t:'touch',at:3.8,out:5.4,kf:[[3.8,860,420],[4.2,860,420],[5.2,760,500]]},{t:'touch',at:3.8,out:5.4,kf:[[3.8,940,380],[4.2,940,380],[5.2,1040,300]]},
-  {t:'touch',at:5.8,kf:[[5.8,1040,500]],tap:5.9},
+  {t:'touch',at:5.8,kf:[[5.8,999,530]],tap:5.9},
   {t:'badge',s:'밀어서 이동',x:500,y:820,h:'plain',at:1.8},{t:'badge',s:'두 손가락으로 확대',x:800,y:820,h:'plain',at:4.2},{t:'badge',s:'눌러서 자세히',x:1100,y:820,h:'plain',at:6}],
  ctrl2:[
   {t:'box',x:450,y:150,w:700,h:90,rx:45,at:.2},{t:'icon',k:'search',x:510,y:195,at:.3},{t:'typed',s:'킹덤',x:560,y:207,size:38,at:1,dur:1},
@@ -1043,7 +1043,7 @@ const BOARDS={
   ...BD_SCAT(46,160,260,1280,560,{at:.6,f:i=>i%3?{h:['fun','flutter','letdown','anger'][i%4],out:2.8}:{h:'hot'}})],
  ctrl6:[
   {t:'img',d:'사이트 성단 지도 화면',x:200,y:80,w:1200,h:675,at:.2},
-  {t:'box',x:-150,y:-110,w:300,h:220,stroke:'#E7A94C',at:1,corner:true,kf:[[1,560,300],[2.6,560,300],[3.6,980,280],[5,980,280],[6,760,560],[8,760,560]]},
+  {t:'box',x:-150,y:-110,w:300,h:220,stroke:'#E7A94C',at:1,corner:true,kf:[[1,425,235],[2.6,425,235],[3.6,1070,365],[5,1070,365],[6,517,545],[8,517,545]]},
   {t:'blink',s:'자동 관측 중',x:800,y:690,at:.8}],
  aim1:[
   {t:'img',d:'원작 표지',x:200,y:290,w:300,h:400,at:.2},{t:'img',d:'각색 작품 포스터',x:1100,y:290,w:300,h:400,at:.5},
@@ -1215,11 +1215,11 @@ function sceneMagRow(box){
     hi.forEach((e,i)=>e.setAttribute('opacity',cl((t-6.4-i*.12)/.4).toFixed(2)))}};
 }
 const WZ={
-  win2:{img:'img/cap/win.jpg',b:[1142,642,90,30],act:'calc'},
-  win3:{img:'img/cap/win.jpg',b:[1145,796,410,70],act:'tap',taps:[[1176,826],[1300,826]]},
-  win4:{img:'img/cap/win_ox.jpg',b:[1145,808,410,56],act:'rows',rows:[835,853]},
-  win5:{img:'img/cap/win.jpg',b:[1338,252,230,26],act:'time'},
-  win6:{img:'img/cap/win_pend.jpg',b:[1388,132,64,26],act:'pulse'}
+  win2:{img:'img/cap/win.jpg',b:[1059,599,78,28],act:'calc'},
+  win3:{img:'img/cap/win.jpg',b:[1059,780,490,82],act:'tap',taps:[[1099,818],[1260,818]]},
+  win4:{img:'img/cap/win_ox.jpg',b:[1059,795,494,66],act:'rows',rows:[828,850]},
+  win5:{img:'img/cap/win.jpg',b:[1338,277,230,27],act:'time'},
+  win6:{img:'img/cap/win_pend.jpg',b:[1357,136,67,29],act:'pulse'}
 };
 function sceneWinZoom(box,key){
   const C=WZ[key], d=document.createElement('div'); d.className='vslide vscene vwz'; box.appendChild(d);
@@ -1245,8 +1245,8 @@ function sceneWinZoom(box,key){
   return {el:d,dur:TA+8,frame:t=>{const k=io(cl((t-TZ)/1.4)), s=1+(S-1)*k; Wg.setAttribute('transform',`translate(${(800-cx*s)*k+(0)*(1-k)} ${(450-cy*s)*k}) scale(${s.toFixed(3)})`); dim.setAttribute('opacity',(.55*k).toFixed(2)); hl.setAttribute('opacity',cl((t-TZ-1.2)/.4).toFixed(2)); fr.forEach(f=>f(t))}};
 }
 const CLIPS={
-  ctrl3:{src:'clips/ctrl3.mp4',len:10.4,co:[[411,156,560,250,'배치 바꾸기'],[836,464,330,560,'천체 하나 = 매체 하나'],[1150,790,900,700,'전체 통계']]},
-  ctrl4:{src:'clips/ctrl4.mp4',len:7.3,co:[[420,330,680,270,'원작'],[868,407,1080,320,'각색 매체'],[827,629,1040,650,'원작과의 거리']]}
+  ctrl3:{src:'clips/ctrl3.mp4',len:9,co:[[172,338,330,220,'왼쪽일수록 오래된 작품'],[1450,365,1330,180,'천체 하나 = 매체 하나'],[1080,740,900,690,'전체 통계']]},
+  ctrl4:{src:'clips/ctrl4.mp4',len:7.4,co:[[440,400,690,310,'원작'],[812,208,1080,300,'각색 매체'],[830,663,1040,620,'원작과의 거리']]}
 };
 function sceneClip(box,key){
   const C=CLIPS[key], d=document.createElement('div'); d.className='vslide vscene vclip'; box.appendChild(d);
