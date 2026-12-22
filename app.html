@@ -72,11 +72,11 @@ html.port.chips #joy{bottom:3.5rem}
 html.port.chips .pbtn{bottom:3.5rem}
 html.port.chips #zbar{bottom:8.4rem}
 html.port.fs #joy,html.port.fs #zbar{opacity:0;pointer-events:none}
-html.port.fs .note{max-width:9.6rem}
-html.port.fs .note .ntab{font-size:.78rem;padding:.2rem .55rem .15rem .45rem;gap:.25rem}
-html.port.fs .note .ntab svg{width:.85rem;height:.85rem}
-html.port.fs .note .nbody{font-size:.78rem;line-height:1.42;padding:.32rem .5rem .36rem;word-break:break-word}
-html.port.fs .note .nbody .ctx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+html.port .note{max-width:9.6rem}
+html.port .note .ntab{font-size:.78rem;padding:.2rem .55rem .15rem .45rem;gap:.25rem}
+html.port .note .ntab svg{width:.85rem;height:.85rem}
+html.port .note .nbody{font-size:.78rem;line-height:1.42;padding:.32rem .5rem .36rem;word-break:break-word}
+html.port .note .nbody .ctx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 html.port.fs .dcap{top:3.2rem}
 html.port .dcap.spec{top:4.9rem}
 .demoTag{transition:opacity .25s} #stage:has(.dcap) .demoTag{opacity:0!important}
@@ -1913,8 +1913,8 @@ function clearChips(){$('chipRow').innerHTML=''; document.documentElement.classL
 let stackT=0;
 function stackOff(){clearTimeout(stackT); document.documentElement.classList.remove('fs')}
 function clearNotes(){stackOff(); live.splice(0).forEach(n=>{n.el.remove();n.ln&&n.ln.remove()});cursor=0;document.querySelectorAll('.dcap').forEach(e=>e.remove())}
-const winRects=()=>{const s=stage.getBoundingClientRect(); return Object.values(W).filter(w=>!w.hidden).map(w=>{const r=w.getBoundingClientRect(); return {l:r.left-s.left-8,t:r.top-s.top-8,r:r.right-s.left+8,b:r.bottom-s.top+8}}).concat(isPort()?(()=>{const F=document.documentElement.classList.contains('fs'), Q=F?[...stage.querySelectorAll('.tools-row,#sysCar,.dcap,.tourBar:not([hidden])'),$('chipRow'),$('pBack')]:[$('joy'),$('zbar'),$('pBack')];
-  return Q.map(e=>{const r=e.getBoundingClientRect(); return {l:r.left-s.left,t:r.top-s.top,r:r.right-s.left,b:r.bottom-s.top}}).concat(F?[]:[{l:0,t:0,r:s.width,b:118}])})():[{l:0,t:0,r:s.width,b:118}])};
+const winRects=()=>{const s=stage.getBoundingClientRect(); return Object.values(W).filter(w=>!w.hidden).map(w=>{const r=w.getBoundingClientRect(); return {l:r.left-s.left-8,t:r.top-s.top-8,r:r.right-s.left+8,b:r.bottom-s.top+8}}).concat(isPort()?(()=>{const F=document.documentElement.classList.contains('fs'), Q=F?[...stage.querySelectorAll('.tools-row,#sysCar,.dcap,.tourBar:not([hidden])'),$('chipRow'),$('pBack')]:[...stage.querySelectorAll('.tools-row,#sysCar,.dcap,.tourBar:not([hidden])'),$('chipRow'),$('joy'),$('zbar'),$('pBack')].filter(e=>e&&e.offsetWidth);
+  return Q.map(e=>{const r=e.getBoundingClientRect(); return {l:r.left-s.left,t:r.top-s.top,r:r.right-s.left,b:r.bottom-s.top}})})():[{l:0,t:0,r:s.width,b:118}])};
 const ovl=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
 function placeNote(r,p,gap,order,avoid,anchor){
   const n=document.createElement('div'); n.className='note'+(r.pro?' pro':'');
@@ -1936,6 +1936,11 @@ function placeNote(r,p,gap,order,avoid,anchor){
   }
   if(!spot&&anchor){let bd=1e9; for(let y=10;y<=p.h-bh-10;y+=isPort()?7:16) for(let x=isPort()?6:10;x<=p.w-bw-(isPort()?6:10);x+=isPort()?8:22){const box={l:x-pd,t:y-pd,r:x+bw+pd,b:y+bh+pd};
     if(hitsCircle(box,avoid)||WR.some(w=>ovl(box,w))||live.some(l=>ovl(box,l.box))) continue; const d=Math.hypot(x+bw/2-p.x,y+bh/2-p.y); if(d<bd){bd=d;spot={x,y,slot:-1,box}}}}
+  if(!spot&&!anchor&&isPort()) for(const hard of [true,false]){
+    let bd=1e9; for(let y=8;y<=p.h-bh-8;y+=10) for(let x=6;x<=p.w-bw-6;x+=12){const box={l:x-pd,t:y-pd,r:x+bw+pd,b:y+bh+pd};
+      if((hard&&hitsCircle(box,avoid))||WR.some(w=>ovl(box,w))||live.some(l=>ovl(box,l.box))) continue;
+      const d=Math.hypot(x+bw/2-p.x,y+bh/2-p.y), v=(hard?d:-d)+Math.random()*60; if(v<bd){bd=v;spot={x,y,slot:-1,box}}}
+    if(spot) break}
   if(!spot){n.remove();return false}
   n.style.left=spot.x+'px'; n.style.top=spot.y+'px'; n.style.visibility='';
   const a=anchor||p, bx=Math.max(spot.x,Math.min(a.x,spot.x+bw)), by=Math.max(spot.y,Math.min(a.y,spot.y+bh));
@@ -1951,7 +1956,7 @@ function placeNote(r,p,gap,order,avoid,anchor){
 function bodyScreen(c){const p=toScreen(c.cur.x,c.cur.y); return {p,Rs:c.cur.R*p.sc}}
 function spawnNote(){
   if(performance.now()<focusUntil) return;
-  const c=state.sel; if(!c||!c.cur||!state.notes||live.length>=4) return;
+  const c=state.sel; if(!c||!c.cur||!state.notes||live.length>=(isPort()?3:4)) return;
   const rs=(c.kind?c:c.parts[state.pi]).reviews.filter(r=>!live.some(l=>l.r===r)); if(!rs.length) return;
   const r=rs[cursor++%rs.length];
   const used=new Set(live.map(l=>l.slot)), free=SLOTS.map((_,i)=>i).filter(i=>!used.has(i)); if(!free.length) return;
