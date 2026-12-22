@@ -430,6 +430,15 @@ button.mchip:hover{text-decoration:underline;text-underline-offset:3px}
 .tourAsk{padding:.45rem .5rem .45rem 1.2rem;border-color:var(--glass-line)}
 .tourAsk button{font:inherit;font-size:var(--t-xs);padding:.35rem .9rem;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--fg);cursor:pointer}
 .tourAsk #askHome{background:var(--gold);border-color:var(--gold);color:#17130A;font-weight:700}
+html.port .tourBar{top:5.4rem;bottom:auto;max-width:calc(100% - 1.4rem);box-sizing:border-box;z-index:9;background:rgba(10,12,20,.9)}
+html.port .tourBar #tourTxt{overflow:hidden;text-overflow:ellipsis}
+html.port .tourBar .live{flex:none}
+html.port .tourAsk{flex-wrap:wrap;justify-content:center;gap:.55rem .6rem;width:max-content;padding:.7rem 1.1rem .75rem;border-radius:14px}
+html.port .tourAsk{max-width:17.5rem}
+html.port .tourAsk span{flex:1 0 100%;text-align:center}
+html.port .tourAsk[hidden],html.port .tourBar[hidden]{display:none}
+html.port:has(#tourBar:not([hidden])) .dcap{top:8.2rem}
+html.port:has(#tourAsk:not([hidden])) .dcap{display:none}
 .modal{position:fixed;inset:0;background:rgba(4,5,9,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
 .card{background:var(--panel);border:1px solid var(--line-2);border-radius:12px;width:min(44rem,100%);max-height:90%;overflow:auto;padding:1.6rem 1.8rem 1.2rem;display:flex;flex-direction:column;gap:1.1rem}
 .card.wide{width:min(74rem,100%)}
@@ -1023,7 +1032,12 @@ IPS.forEach(ip=>{
   ms.forEach(c=>c.cl=o); CL.push(o);
 });
 {const lg=CL.map(o=>Math.log(o.n)), a=Math.min(...lg), b=Math.max(...lg); CL.forEach((o,i)=>o.zd=b>a?(lg[i]-a)/(b-a):1)}
-const WS=2.0; const OVER={x:0,y:0,w:1000,h:750};
+const WS=2.0; const OVER={x:0,y:0,w:1000,h:750}, NEAR={x:0,y:0,w:1000,h:750};
+const mapB=()=>state.mapOver?OVER:NEAR;
+function mapPos(){CL.forEach(o=>{if(o.fx==null) return; if(state.mapOver){o.tx=o.fx;o.ty=o.fy}else{o.tx=o.nx;o.ty=o.ny}})}
+function mapTo(x,y,toNear){let b=null,bd=1e18; CL.forEach(o=>{const d=Math.hypot((toNear?o.fx:o.nx)-x,(toNear?o.fy:o.ny)-y); if(d<bd){bd=d;b=o}}); if(!b||b.fx==null) return [x,y];
+  return toNear?[b.nx+x-b.fx,b.ny+y-b.fy]:[b.fx+x-b.nx,b.fy+y-b.ny]}
+function setOver(v){if(state.mapOver===v) return; state.mapOver=v; mapPos()}
 let DECO=[];
 function layoutClusters(){
   const B=VB0, L=B.x+110, Rr=B.x+B.w*.9, T=130, Bt=640, lay=state.layout;
@@ -1057,16 +1071,20 @@ function layoutClusters(){
       for(let i=0;i<CL.length;i++) for(let j=i+1;j<CL.length;j++){const A=CL[i],Z=CL[j], ha=A.ip.title.length*fs*.48, hz=Z.ip.title.length*fs*.48; if(Math.abs(A.tx-Z.tx)>=ha+hz) continue;
         const d=(Z.ty+Z.rad)-(A.ty+A.rad), k=fs*1.35-Math.abs(d); if(k>0){const g=(d<0?-1:1)*(k/2+.5); A.ty-=g; Z.ty+=g; mv=true}}
       if(!mv) break}}
+  const nk=.8, nky=isPort()?.6:.8;
+  CL.forEach(o=>{o.fx=o.tx;o.fy=o.ty;o.nx=cx0+(o.tx-cx0)*nk;o.ny=cy0+(o.ty-cy0)*nky});
+  for(let it=0;it<300;it++){let mv=false; for(let i=0;i<CL.length;i++) for(let j=i+1;j<CL.length;j++){const A=CL[i],Z=CL[j], dx=Z.nx-A.nx, dy=Z.ny-A.ny, d=Math.hypot(dx,dy)||1, need=A.rad+Z.rad+34; if(d<need){const k=(need-d)/2/d; A.nx-=dx*k;A.ny-=dy*k;Z.nx+=dx*k;Z.ny+=dy*k; mv=true}} if(!mv) break}
+  {const a=Math.min(...CL.map(o=>o.nx-o.rad))-140, b=Math.max(...CL.map(o=>o.nx+o.rad))+140, c=Math.min(...CL.map(o=>o.ny-o.rad))-110, d=Math.max(...CL.map(o=>o.ny+o.rad))+150; Object.assign(NEAR,{x:a,y:c,w:b-a,h:d-c})}
   const x0=Math.min(...CL.map(o=>o.tx-o.rad))-140, x1=Math.max(...CL.map(o=>o.tx+o.rad))+140, y0=Math.min(...CL.map(o=>o.ty-o.rad))-110, y1=Math.max(...CL.map(o=>o.ty+o.rad))+150;
   const ar=B.w/B.h, w=Math.max(x1-x0,(y1-y0)*ar,B.w*1.25), h=w/ar;
-  Object.assign(OVER,{w,h,x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2});
+  Object.assign(OVER,{w,h,x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2}); mapPos();
 }
 const SYSV={x:0,y:0,w:1000,h:750};
 const homeVB=()=>clusterMode()?OVER:(state.view==='sys'&&isPort())?SYSV:VB0;
-function goHome(){Object.assign(vbT,homeVB()); state.mapOver=clusterMode(); backLabel()}
-function clampMap(){if(!clusterMode()) return; ['x','y'].forEach(k=>{const W=k==='x'?'w':'h', lo=OVER[k], hi=OVER[k]+OVER[W]-vbT[W]; vbT[k]=hi<lo?(lo+hi)/2:Math.max(lo,Math.min(hi,vbT[k]))})}
+function goHome(){Object.assign(vbT,homeVB()); state.mapOver=clusterMode(); mapPos(); backLabel()}
+function clampMap(){if(!clusterMode()) return; ['x','y'].forEach(k=>{const O=mapB(), W=k==='x'?'w':'h', lo=O[k], hi=O[k]+O[W]-vbT[W]; vbT[k]=hi<lo?(lo+hi)/2:Math.max(lo,Math.min(hi,vbT[k]))})}
 const MAP_OUT=1.25;
-function nearAt(x,y){const f=isPort()?Math.sqrt(.45*OVER.w/VB0.w):.8; vbT.w=VB0.w*f; vbT.h=VB0.h*f; vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); state.mapOver=false; backLabel()}
+function nearAt(x,y){if(state.mapOver){[x,y]=mapTo(x,y,true); setOver(false)} const f=isPort()?Math.sqrt(.45*OVER.w/VB0.w):.8; vbT.w=VB0.w*f; vbT.h=VB0.h*f; vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); backLabel()}
 const clusterMode=()=>state.view==='map'&&state.layout!=='ring';
 const SYS={cx:0,cy:375,starR:215,r0:400,gap:130};
 const SLOW=-.95;
@@ -1074,10 +1092,10 @@ const CO={cx:610,cy:375,a:300,b:205,tilt:.45};
 let planets=[], starRot=0, beltRot=0, SPEC={belt:null,comets:[],moons:[]}, ORB=[];
 function setupSystem(){
   const ip=IPS.find(i=>i.id===state.sysIp);
-  planets=ip.media.filter(m=>!m.origin); SYS.gap=isPort()?Math.max(66,Math.min(130,400/Math.max(1,planets.length-1))):130;
+  planets=ip.media.filter(m=>!m.origin); SYS.gap=isPort()?Math.max(105,Math.min(210,900/Math.max(1,planets.length-1))):130;
   const key={dist:c=>DIST[c.dist][2]*1e4+c.year,year:c=>c.year,pos:c=>(c.pending?1e3:-c.pos)*1e4+c.year}[state.psort];
   planets.sort((a,b)=>key(a)-key(b));
-  planets.forEach((c,i)=>{c.orbitIdx=i; if(c.ang==null) c.ang=isPort()?SLOW+((i*2)%3-1)*.24:-.35+i*.28});
+  planets.forEach((c,i)=>{c.orbitIdx=i; if(c.ang==null) c.ang=isPort()?SLOW+((i*2)%3-1)*.42:-.35+i*.28});
   buildSpecials(ip);
 }
 function portVis(c,a){const rr=SYS.r0+c.orbitIdx*SYS.gap, x=SYS.cx+rr*Math.cos(a), y=SYS.cy-rr*Math.sin(a), m=c.R*2.4;
@@ -1136,7 +1154,7 @@ function fitVB(){
   VB0.h=750; VB0.w=Math.max(1000,750*ar); if(ar<4/3){VB0.w=1000;VB0.h=1000/ar}
   VB0.x=500-VB0.w/2; VB0.y=375-VB0.h/2;
   SYS.cx=VB0.x+VB0.w/4; CO.cx=SYS.cx+640;
-  {const w=SYS.r0+240, h=w/ar; Object.assign(SYSV,{w,h,x:SYS.cx-SYS.starR/3,y:SYS.cy-SYS.starR/2}); if(isPort()){CO.cx=SYS.cx+500; CO.cy=SYS.cy+60} else CO.cy=375}
+  {const w=(SYS.r0+240)*1.8, h=w/ar; Object.assign(SYSV,{w,h,x:SYS.cx-w/3,y:SYS.cy-h/4}); if(isPort()){CO.cx=SYS.cx+500; CO.cy=SYS.cy+60} else CO.cy=375}
   layoutClusters();
   if(!state.zoomed){if(state.mapOver||!clusterMode()) goHome(); else clampMap()}
 }
@@ -1225,13 +1243,13 @@ const isStar=c=>state.view==='sys'&&c.origin;
 const ZP={c:null,x:0,y:0,f:1};
 const zpMove=()=>{if(live.length) clearNotes(); nextNoteAt=performance.now()+900};
 const zpBy=(dx,dy)=>{zpMove(); ZP.x=Math.max(-1,Math.min(1,ZP.x+dx)); ZP.y=Math.max(-1,Math.min(1,ZP.y+dy))};
-const zRange=()=>state.zoomed?[.45,2.4]:clusterMode()?[VB0.w*.45,OVER.w]:state.view==='sys'?[SYSV.w*.5,SYSV.w*1.8]:[VB0.w*.45,VB0.w*1.25];
+const zRange=()=>state.zoomed?[.45,2.4]:clusterMode()?[VB0.w*.45,OVER.w]:state.view==='sys'?[SYSV.w*.28,SYSV.w]:[VB0.w*.45,VB0.w*1.25];
 const zGet=()=>{const [a,b]=zRange(), v=state.zoomed?ZP.f:vbT.w; return Math.max(0,Math.min(1,Math.log(b/v)/Math.log(b/a)))};
 function zSet(v,mx,my){const [a,b]=zRange(); v=Math.max(a,Math.min(b,v));
   if(state.zoomed){zpMove(); ZP.f=v; return}
   if(mx==null){mx=vbT.x+vbT.w/2; my=vbT.y+vbT.h/2}
   const k=v/vbT.w; vbT.x=mx-(mx-vbT.x)*k; vbT.y=my-(my-vbT.y)*k; vbT.w=v; vbT.h*=k;
-  if(clusterMode()){clampMap(); const o=v>OVER.w*.8; if(o!==state.mapOver){state.mapOver=o; backLabel()}}
+  if(clusterMode()){const o=v>OVER.w*.8; if(o!==state.mapOver){const X=vbT.x+vbT.w/2, Y=vbT.y+vbT.h/2, q=mapTo(X,Y,!o); setOver(o); vbT.x+=q[0]-X; vbT.y+=q[1]-Y; backLabel()} clampMap()}
   else{const L=LIM(); vbT.x=Math.max(L.x0,Math.min(L.x1,vbT.x)); vbT.y=Math.max(L.y0,Math.min(L.y1,vbT.y))}}
 let zShown=-1;
 function zSync(){const t=zGet(); if(Math.abs(t-zShown)<.002) return; zShown=t; $('zkn').style.top=((1-t)*100).toFixed(1)+'%'; $('zbar').setAttribute('aria-valuenow',Math.round(t*100))}
@@ -1696,7 +1714,7 @@ function setView(){
   refresh(); backLabel();
 }
 function stepBack(){if(state.sel)deselect();
-  else if(state.view==='sys'){const id=state.sysIp; state.view='map'; setView(); const o=clusterMode()&&CL.find(o=>o.ip.id===id); if(o) nearAt(o.tx,o.ty)}
+  else if(state.view==='sys'){const id=state.sysIp; state.view='map'; setView(); const o=clusterMode()&&CL.find(o=>o.ip.id===id); if(o) nearAt(o.fx,o.fy)}
   else if(clusterMode()&&!state.mapOver)goHome(); else return false; return true}
 let hoverItem=null, mouseC=null;
 addEventListener('pointermove',e=>{mouseC=[e.clientX,e.clientY]},{passive:true});
@@ -1795,7 +1813,7 @@ function carFrame(dt){
   const cur=IPS.findIndex(x=>x.id===state.sysIp); if(cur!==carCur){carCur=cur; carEls.forEach((e,j)=>e.classList.toggle('on',j%NI===cur)); if(cur>=0) $('sysCar').style.setProperty('--cw',(carEls[cur].offsetWidth+2)+'px')}
 }
 let drag=null, justDragged=false;
-const LIM=()=>{if(clusterMode()){const f=(k,W)=>{const lo=OVER[k],hi=OVER[k]+OVER[W]-vbT[W];return hi<lo?[(lo+hi)/2,(lo+hi)/2]:[lo,hi]},[x0,x1]=f('x','w'),[y0,y1]=f('y','h');return {x0,x1,y0,y1}} const H=homeVB(); return {x0:H.x-320,x1:H.x+320,y0:H.y-220,y1:H.y+220}};
+const LIM=()=>{if(clusterMode()){const O=mapB(), f=(k,W)=>{const lo=O[k],hi=O[k]+O[W]-vbT[W];return hi<lo?[(lo+hi)/2,(lo+hi)/2]:[lo,hi]},[x0,x1]=f('x','w'),[y0,y1]=f('y','h');return {x0,x1,y0,y1}} const H=homeVB(); if(H===SYSV){const m=SYSV.w*.15; return {x0:H.x-m,x1:H.x+H.w-vbT.w+m,y0:H.y-m,y1:H.y+H.h-vbT.h+m}} return {x0:H.x-320,x1:H.x+320,y0:H.y-220,y1:H.y+220}};
 const rubber=(v,a,b)=>v<a?a-(a-v)*.3:v>b?b+(v-b)*.3:v;
 svg.addEventListener('pointerdown',e=>{if((state.zoomed&&!isPort())||e.button!==0) return; drag={x:e.clientX,y:e.clientY,ly:e.clientY,vx:vbT.x,vy:vbT.y,zx:ZP.x,zy:ZP.y,moved:false}});
 addEventListener('pointermove',e=>{if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
@@ -1855,7 +1873,7 @@ function clearChips(){$('chipRow').innerHTML=''; document.documentElement.classL
 let stackT=0;
 function stackOff(){clearTimeout(stackT); document.documentElement.classList.remove('fs')}
 function clearNotes(){stackOff(); live.splice(0).forEach(n=>{n.el.remove();n.ln&&n.ln.remove()});cursor=0;document.querySelectorAll('.dcap').forEach(e=>e.remove())}
-const winRects=()=>{const s=stage.getBoundingClientRect(); return Object.values(W).filter(w=>!w.hidden).map(w=>{const r=w.getBoundingClientRect(); return {l:r.left-s.left-8,t:r.top-s.top-8,r:r.right-s.left+8,b:r.bottom-s.top+8}}).concat(isPort()?(()=>{const F=document.documentElement.classList.contains('fs'), Q=F?[...stage.querySelectorAll('.tools-row,#sysCar,.dcap'),$('chipRow'),$('pBack')]:[$('joy'),$('zbar'),$('pBack')];
+const winRects=()=>{const s=stage.getBoundingClientRect(); return Object.values(W).filter(w=>!w.hidden).map(w=>{const r=w.getBoundingClientRect(); return {l:r.left-s.left-8,t:r.top-s.top-8,r:r.right-s.left+8,b:r.bottom-s.top+8}}).concat(isPort()?(()=>{const F=document.documentElement.classList.contains('fs'), Q=F?[...stage.querySelectorAll('.tools-row,#sysCar,.dcap,.tourBar:not([hidden])'),$('chipRow'),$('pBack')]:[$('joy'),$('zbar'),$('pBack')];
   return Q.map(e=>{const r=e.getBoundingClientRect(); return {l:r.left-s.left,t:r.top-s.top,r:r.right-s.left,b:r.bottom-s.top}}).concat(F?[]:[{l:0,t:0,r:s.width,b:118}])})():[{l:0,t:0,r:s.width,b:118}])};
 const ovl=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
 function placeNote(r,p,gap,order,avoid,anchor){
@@ -2020,7 +2038,7 @@ function titleScale(){
   if(!isPort()||!clusterMode()) return 1;
   const W=stageRect().width, key=W+state.layout+CL.length+ROOT;
   if(key!==farK){farK=key; const q=W/OVER.w; farS=1;
-    const hit=f=>{const B=CL.map(o=>{const fs=1.06*ROOT*f, w=o.ip.title.length*fs*.92, x=o.tx*q, y=(o.ty+o.rad)*q; return [x-w/2,x+w/2,y,y+fs*1.15]});
+    const hit=f=>{const B=CL.map(o=>{const fs=1.06*ROOT*f, w=o.ip.title.length*fs*.92, x=o.fx*q, y=(o.fy+o.rad)*q; return [x-w/2,x+w/2,y,y+fs*1.15]});
       return B.some((a,i)=>B.some((b,j)=>j>i&&a[0]<b[1]&&b[0]<a[1]&&a[2]<b[3]&&b[2]<a[3]))};
     while(farS>.56&&hit(farS)) farS-=.04}
   const t=Math.max(0,Math.min(1,Math.log(vb.w/(VB0.w*.8))/Math.log(OVER.w/(VB0.w*.8)))); return 1+(farS-1)*t}
@@ -2033,7 +2051,7 @@ function frame(ts){
   sf+=((wantStop?0:1)-sf)*Math.min(1,dt*2.5);
   const zs=vb.w/1000, K=remUnits();
   if(clusterMode()){
-    const ccx=vb.x+vb.w/2-(OVER.x+OVER.w/2), ccy=vb.y+vb.h/2-(OVER.y+OVER.h/2);
+    const PB=mapB(), ccx=vb.x+vb.w/2-(PB.x+PB.w/2), ccy=vb.y+vb.h/2-(PB.y+PB.h/2);
     CL.forEach(o=>{o.x+=(o.tx-o.x)*Math.min(1,dt*3); o.y+=(o.ty-o.y)*Math.min(1,dt*3);
       o.z+=((state.layout==='time'?o.zd:1)-o.z)*Math.min(1,dt*3); o.ds=.84+.22*o.z; o.op=.6+.4*o.z;
       const pf=(1-o.z)*.12; o.px=o.x+ccx*pf; o.py=o.y+ccy*pf;
