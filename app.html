@@ -1087,7 +1087,7 @@ const homeVB=()=>clusterMode()?OVER:(state.view==='sys'&&isPort())?SYSV:VB0;
 function goHome(){Object.assign(vbT,homeVB()); state.mapOver=clusterMode(); mapPos(); backLabel()}
 function clampMap(){if(!clusterMode()) return; ['x','y'].forEach(k=>{const O=mapB(), W=k==='x'?'w':'h', lo=O[k], hi=O[k]+O[W]-vbT[W]; vbT[k]=hi<lo?(lo+hi)/2:Math.max(lo,Math.min(hi,vbT[k]))})}
 const MAP_OUT=1.25;
-function nearAt(x,y){if(state.mapOver){[x,y]=mapTo(x,y,true); setOver(false)} const f=isPort()?Math.sqrt(.45*OVER.w/VB0.w):.8; vbT.w=VB0.w*f; vbT.h=VB0.h*f; if(isPort()) [x,y]=pullIn(x,y,vbT.w,vbT.h); vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); backLabel()}
+function nearAt(x,y){if(state.mapOver){[x,y]=mapTo(x,y,true); setOver(false)} const f=isPort()?Math.pow(OVER.w/VB0.w,1/3)*Math.pow(.45,2/3):.8; vbT.w=VB0.w*f; vbT.h=VB0.h*f; if(isPort()) [x,y]=pullIn(x,y,vbT.w,vbT.h); vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); backLabel()}
 const clusterMode=()=>state.view==='map'&&state.layout!=='ring';
 const SYS={cx:0,cy:375,starR:215,r0:400,gap:130};
 const SLOW=-.95;
