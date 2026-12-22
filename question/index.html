@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="icon" href="../img/icon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/icon/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon/icon-180.png">
 <title>원작이 낫다던데? 질문 상자</title>
 <script>(()=>{if(!/github\.io$/.test(location.hostname)||window.parent!==window)return;let ok=false;try{ok=localStorage.getItem('ica_ok')==='431b37'}catch(e){}if(ok)return;const H='431b3735f40d8d50ed927bf0ff19d56550a74b0b5c35f2894b1f67a2496314c1';const st=document.createElement('style');st.textContent='html.locked body>*:not(#gate){visibility:hidden!important}#gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#05070F;color:#ECEDF4;font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;padding:24px}#gate form{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(420px,100%)}#gate .demo{margin:14px 0 18px;padding:14px 34px;border-radius:999px;background:rgba(36,29,11,.95);color:#F2C960;box-shadow:0 0 0 1px rgba(242,201,96,.55);font-size:16px;font-weight:700;text-decoration:none}#gate .pw{display:flex;align-items:center;gap:8px;width:100%;padding-top:18px;border-top:1px solid #1E2436}#gate .pw span{flex:none;color:#7D8399;font-size:13px}#gate .pw input{flex:1;min-width:0;padding:8px 12px;font-size:14px}#gate .pw button{flex:none;padding:8px 16px;font-size:13px;background:#141928;color:#C9CDDC;box-shadow:0 0 0 1px #2B3247}#gate h1{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}#gate p{margin:0;color:#A3A8BC;font-size:14px;text-align:center;line-height:1.7;word-break:keep-all}#gate input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:999px;border:1px solid #2B3247;background:#0F1320;color:#ECEDF4;font-size:16px;text-align:center;outline:none}#gate input:focus{border-color:#F2C960}#gate button{padding:11px 28px;border-radius:999px;border:0;background:rgba(36,29,11,.95);color:#F2C960;box-shadow:0 0 0 1px rgba(242,201,96,.55);font-size:15px;font-weight:700;cursor:pointer}#gate .err{color:#F19C96;font-size:13px;min-height:1em}';document.documentElement.appendChild(st);document.documentElement.classList.add('locked');const mk=()=>{const g=document.createElement('div');g.id='gate';const dh=location.pathname.replace(/question\/[^\/]*$/,'').replace(/[^\/]*$/,'')+'demo.html';g.innerHTML='<form><h1>원작이 낫다던데?</h1><p>이 사이트는 웹에서 수집한 실제 댓글을 바탕으로 만들어져, 지금은 비공개 처리되었습니다.</p><p>대신 가상의 작품으로 꾸민 체험용 성단에서 사이트의 기능을 모두 둘러볼 수 있습니다.</p><a class="demo" href="'+dh+'">체험용 성단 둘러보기</a><div class="pw"><span>비밀번호가 있다면</span><input type="password" autocomplete="current-password" aria-label="비밀번호" required><button type="submit">들어가기</button></div><div class="err" aria-live="polite"></div></form>';document.body.appendChild(g);const f=g.querySelector('form'),i=g.querySelector('input'),er=g.querySelector('.err');f.addEventListener('submit',async e=>{e.preventDefault();let h='';try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value.trim()));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(x){}if(h===H){try{localStorage.setItem('ica_ok','431b37')}catch(x){}g.remove();document.documentElement.classList.remove('locked')}else{er.textContent='비밀번호가 맞지 않아요.';i.select()}})};if(document.body)mk();else addEventListener('DOMContentLoaded',mk)})();</script>
 <style>
@@ -131,7 +134,7 @@ body.demo #demoAsk{display:inline-flex}
 .vgrid .vtile{width:calc((100% - (var(--cols) - 1)*2%)/var(--cols));height:calc((100% - (var(--rows) - 1)*3%)/var(--rows))}
 .vslide.nofade{transition:none}
 .sbot{position:absolute;left:50%;bottom:4.5vh;transform:translateX(-50%);display:flex;gap:1.6rem;white-space:nowrap}
-.crlink{display:block;margin:0;padding:.55rem .4rem;border-radius:8px;background:transparent;border:0;color:var(--muted,#A3A8BC);font-family:var(--body);font-size:1rem;cursor:pointer}
+.crlink{display:block;text-decoration:none;margin:0;padding:.55rem .4rem;border-radius:8px;background:transparent;border:0;color:var(--muted,#A3A8BC);font-family:var(--body);font-size:1rem;cursor:pointer}
 .crlink:hover,.crlink:focus-visible{color:#ECEDF4}
 .credits{position:fixed;inset:0;z-index:60;background:rgba(4,5,10,.94);overflow:hidden;opacity:0;transition:opacity .6s}
 .credits.on{opacity:1}
@@ -156,14 +159,6 @@ body.demo #demoAsk{display:inline-flex}
 .crbtn{margin:6rem 0 0;padding:.9rem 2rem;border-radius:999px;border:0;background:rgba(36,29,11,.86);color:#F2C960;box-shadow:0 0 0 1px rgba(242,201,96,.35),0 0 18px rgba(242,201,96,.14);font-family:var(--body);font-size:1.15rem;cursor:pointer}
 .crbtn.sm{margin:1.2rem 0 0;padding:.6rem 1.6rem;font-size:1rem}
 .crclose{position:absolute;right:24px;top:20px;padding:.5rem 1.1rem;border-radius:999px;background:rgba(236,237,244,.08);border:1px solid rgba(236,237,244,.22);color:#ECEDF4;font-family:var(--body);font-size:.95rem;cursor:pointer}
-.qrbox{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(4,5,10,.6)}
-.qrbox[hidden]{display:none}
-.qrcard{background:#10131F;border-radius:20px;padding:2rem 2.4rem;text-align:center;color:#ECEDF4;font-family:var(--body);box-shadow:0 0 0 1px rgba(236,237,244,.12),0 20px 50px rgba(0,0,0,.5)}
-.qrimg{width:15rem;height:15rem;margin:0 auto;border-radius:12px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.qrimg span{color:#8A90A6;font-size:1rem}
-.qrimg.ph{background:#2A3044}
-.qrimg svg,.qrimg img{width:100%;height:100%}
-.qrcard p{margin:1rem 0 0;color:#A3A8BC}
 @media (prefers-reduced-motion:reduce){.credits{transition:none}}
 
 .vboard{padding:2.5%;box-sizing:border-box}
@@ -328,7 +323,7 @@ body.demo #demoAsk{display:inline-flex}
 <section class="page" id="sec">
   <div class="top"><button class="back" data-to="title"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg>처음으로</button><span class="tr"><button class="voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span><i class="lg">안내 음성 켜기</i><i class="sm">안내<br>음성</i></span></button><button class="auto" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6"/><path d="M12 6l6 6-6 6"/></svg><span><i class="lg">질문 자동 넘기기</i><i class="sm">질문 자동<br>넘기기</i></span></button><span class="mini"><svg class="tsvg" viewBox="43.97 86.76 785.2 93.9" fill="currentColor" role="img" aria-label="원작이 낫다던데?"><path d="M105.97,133.66h4.3v-46.8h23.5v68.3h-23.5v-7h-16.5v-8.4h-7.6l-2.2,9.4h-24.2l2.4-9.4h-18.2v-15.4h63.6L105.97,133.66ZM52.32,117.51q-7.45-4.45-7.45-12.35v-1.6q0-7.8,7.45-12.3t22.55-4.5q14.6,0,21.85,4.5,7.25,4.5,7.25,12.3v1.6q0,7.9-7.2,12.35-7.2,4.45-21.9,4.45Q59.77,121.96,52.32,117.51ZM62.07,180.16v-27.2h23.3v9.7h49.4v17.5H62.07ZM83.37,104.66q0-3.4-8.7-3.4-8.8,0-8.8,3.4,0,3.5,8.8,3.5Q83.37,108.16,83.37,104.66Z"/><path d="M141.57,88.36h58.8v17.9h-15.9l-3.3,4.9h18.7v25.6h-22.5v-18.1h-.8l-12.1,18.1h-25.5v-.3l21.9-29.9v-.3h-15.6L141.57,88.36ZM205.97,158.96h-44.9v-17.7h68.7v38.9h-23.8V158.96ZM229.77,86.86v15.9h8.9v19h-8.9v15.9h-23.5v-50.8H229.77Z"/><path d="M252.57,150.96q-7.2-7.3-7.2-23.5v-9.3q0-16.1,7.2-23.45t23.1-7.35q15.4,0,22.35,7.35,6.95,7.35,6.95,23.45v9.3q0,16.2-6.95,23.5-6.95,7.3-22.35,7.3Q259.77,158.26,252.57,150.96ZM280.52,136.41q1.55-3.05,1.55-10.85v-5.5q0-7.7-1.55-10.75-1.55-3.05-5.05-3.05-3.7,0-5.25,3.05-1.55,3.05-1.55,10.75v5.5q0,7.8,1.55,10.85,1.55,3.05,5.25,3.05Q278.97,139.46,280.52,136.41ZM333.27,86.86v79.3h-23.5v-79.3H333.27Z"/><path d="M375.27,88.36h23.4l-3.8,29.5h31v18.3h-58L375.27,88.36ZM427.47,157.06l-17.9,23.1-30.7.5v-.6l33.8-39.8h27.6v.5l-8.8,10.4h22.8v29h-25.9v-23.1H427.47ZM453.77,86.86v15.4h8.9v19h-8.9v15.9h-23v-50.3H453.77Z"/><path d="M523.57,88.36v21.2h-25.5l-3.6,25.4h30.2v21.2h-57.7l10.3-67.8H523.57ZM553.27,86.86v24.9h9.4v21h-9.4v33.4h-23.5v-79.3H553.27Z"/><path d="M657.77,86.86v63.3h-23.5v-32.4h-16.8v-11.6h-22.7l-2.2,15.3h32.4v17.2h-57.6l7.7-50.3h45.9v12.4h13.3v-13.9H657.77ZM586.07,180.16v-35.9h23.3v16.5h49.4v19.4H586.07Z"/><path d="M711.07,88.36v21.2h-16.7l-3.4,25.4h20.7v21.2h-45.7l10.3-67.8H711.07ZM717.77,112.46v-25.6h18v76.8h-18v-31.7h-11.5v-19.5H717.77ZM759.27,86.86v84.8h-19.5v-84.8H759.27Z"/><path d="M802.17,131.66l-.1,6.4h-22.9l-.4-21.6,16.6-.9q5.8-.3,7.9-1.25t2.1-3.35q0-2.6-2.1-3.5-2.1-.9-6.6-.9h-27.9l-4-19.7h29q18.6,0,27,5.8,8.4,5.8,8.4,16.7,0,9.7-6.3,15.5-6.3,5.8-19.2,6.7L802.17,131.66ZM802.17,143.06v20.5h-23v-20.5H802.17Z"/></svg></span></span></div>
   <div class="secs" id="secs"></div>
-  <div class="sbot"><button class="crlink qrb" id="qrBtn">더 질문하기</button><button class="crlink qrb" id="rvBtn">후기 남기기</button><button class="crlink" id="crBtn">크레딧 보기</button></div>
+  <div class="sbot"><a class="crlink qrb" id="qrBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSd9Teu3Tzh6cQGpQpj1S5tBVOpAJ-ycfz11VLKffLRE_NWayw/viewform" target="_blank" rel="noopener">더 질문하기</a><a class="crlink qrb" id="rvBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSd9Teu3Tzh6cQGpQpj1S5tBVOpAJ-ycfz11VLKffLRE_NWayw/viewform" target="_blank" rel="noopener">후기 남기기</a><button class="crlink" id="crBtn">크레딧 보기</button></div>
 </section>
 <div class="credits" id="credits" hidden>
   <div class="crroll" id="crroll">
@@ -343,7 +338,6 @@ body.demo #demoAsk{display:inline-flex}
     <section class="crend" id="crEnd"><h4>전시</h4><p class="crname">SNU DESIGN WEEK 2026</p><p class="crsm">《무주소 無住所》</p><p class="crsm">서울대학교 68동 제1파워플랜트</p><p class="crig">Instagram @sj_oo7o</p></section>
   </div>
 </div>
-<div class="qrbox" id="qrBox" hidden><div class="qrcard"><div class="qrimg" id="qrImg"><span>QR 준비 중</span></div><p>의견함으로 연결됩니다</p><button class="crbtn sm" id="qrClose">닫기</button></div></div>
 
 
 <section class="page" id="index">
@@ -1301,12 +1295,11 @@ function stopViz(){if(vizRun){cancelAnimationFrame(vizRun.raf); vizRun=null} con
 let voiceOn=false; const voice=document.getElementById('voice');
 
 let crRun=null;
-function openCredits(){if(crRun) return; const C=$('credits'), R=$('crroll'); C.hidden=false; $('qrBox').hidden=true; requestAnimationFrame(()=>C.classList.add('on'));
+function openCredits(){if(crRun) return; const C=$('credits'), R=$('crroll'); C.hidden=false; requestAnimationFrame(()=>C.classList.add('on'));
   const H=innerHeight, E=$('crEnd'), stop=-(E.offsetTop+E.offsetHeight/2-H*.5), v=reduce?1e6:Math.max(110,H/6.5), t0=performance.now();
   crRun={stop,hold:0}; const f=now=>{if(!crRun) return; const y=Math.max(stop,H-(now-t0)/1000*v); R.style.transform=`translate(-50%,${y.toFixed(1)}px)`;
     if(y<=stop){if(!crRun.hold) crRun.hold=now; if(now-crRun.hold>1500){closeCredits();return}} crRun.raf=requestAnimationFrame(f)}; crRun.raf=requestAnimationFrame(f)}
 function closeCredits(){if(crRun) cancelAnimationFrame(crRun.raf); crRun=null; const C=$('credits'); C.classList.remove('on'); setTimeout(()=>{C.hidden=true},600)}
-function openQR(){if(crRun) return; const q=$('qrImg'); if(!q.dataset.tried){q.dataset.tried=1; q.classList.add('ph'); const im=new Image(); im.alt='더 질문하기 · 후기 남기기 QR 코드'; im.onload=()=>{q.innerHTML=''; q.appendChild(im); q.classList.remove('ph')}; im.src='img/qr.png'} $('qrBox').hidden=false}
 let autoOn=false;
 function setAuto(on){autoOn=on; document.querySelectorAll('.auto').forEach(b=>{b.setAttribute('aria-pressed',on); b.querySelector('span').innerHTML=on?'<i class="lg">자동 넘기기 끄기</i><i class="sm">질문 자동<br>넘기기</i>':'<i class="lg">질문 자동 넘기기</i><i class="sm">질문 자동<br>넘기기</i>'})}
 function setVoice(on){voiceOn=on; document.querySelectorAll('.voice').forEach(b=>{b.setAttribute('aria-pressed',on); b.querySelector('span').innerHTML=on?'<i class="lg">안내 음성 끄기</i><i class="sm">안내<br>음성</i>':'<i class="lg">안내 음성 켜기</i><i class="sm">안내<br>음성</i>'}); video.muted=!on; if(cur==='vid'&&on){voice.currentTime=0; const p=voice.play(); if(p&&p.catch) p.catch(()=>{})} if(!on) voice.pause()}
@@ -1442,8 +1435,7 @@ addEventListener('click',e=>{
   if(t.closest('.voice')){setVoice(!voiceOn);return}
   if(t.closest('.auto')){setAuto(!autoOn);return}
   if(t.closest('#crBtn')){openCredits();return}
-  if(t.closest('.qrb')){openQR();return}
-  if(t.closest('#qrClose')||(t.closest('#qrBox')&&!t.closest('.qrcard'))){$('qrBox').hidden=true; return}
+  if(t.closest('.qrb')) return;
   if(t.closest('#closeBtn')&&cur==='vid'){setTimeout(endVideo,200);return}
   if(t.closest('#prevBtn')){step(-1);return}
   if(t.closest('#nextBtn')){step(1);return}
@@ -1457,7 +1449,7 @@ $('vid').addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('but
   if(o.onSeek&&Math.hypot(dx,dy)<10){const r=$('screen').getBoundingClientRect(); seekTo((e.clientX-r.left)/r.width); return}
   if(o.onScreen&&Math.hypot(dx,dy)<10&&!busy&&!swBusy) setPaused(!paused);
 }));
-addEventListener('keydown',e=>{if(!$('credits').hidden){e.preventDefault(); return} if(e.key==='Escape'&&!$('qrBox').hidden){$('qrBox').hidden=true; return} if(cur!=='vid') return; if(e.key==='ArrowRight') step(1); else if(e.key==='ArrowLeft') step(-1); else if(e.key===' '){e.preventDefault(); setPaused(!paused)}});
+addEventListener('keydown',e=>{if(!$('credits').hidden){e.preventDefault(); return} if(cur!=='vid') return; if(e.key==='ArrowRight') step(1); else if(e.key==='ArrowLeft') step(-1); else if(e.key===' '){e.preventDefault(); setPaused(!paused)}});
 addEventListener('pointerdown',e=>{const b=e.target.closest('.q,.back,.scard,#askBtn,#demoAsk,.voice,.auto,.navb'); if(b){b.classList.remove('pop','lit'); b.classList.add('down')}},{passive:true});
 ['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{document.querySelectorAll('.down').forEach(b=>{b.classList.remove('down'); b.classList.add('lit','pop'); setTimeout(()=>b.classList.remove('lit','pop'),480)})},{passive:true}));
 ['pointerdown','pointermove','keydown','wheel','touchmove','scroll'].forEach(ev=>addEventListener(ev,e=>{lastInput=performance.now(); if(demo&&e.isTrusted&&ev!=='scroll'&&!(e.target&&e.target.closest&&e.target.closest('#demoAsk'))) demoStop()},{passive:true,capture:true}));
@@ -1491,7 +1483,7 @@ function demoEnd(){
 setInterval(()=>{
   const now=performance.now();
   if(cur==='vid'&&['missing','still','vizon'].some(k=>$('vid').classList.contains(k))) $('bar').style.width=Math.min(100,((paused?pauseAt:now)-waitStart)/curDur*100)+'%';
-  if(cur==='title'&&!demo&&!busy&&$('credits').hidden&&$('qrBox').hidden&&now-Math.max(lastInput,titleAt)>DEMO_WAIT){demoStart(); return}
+  if(cur==='title'&&!demo&&!busy&&$('credits').hidden&&now-Math.max(lastInput,titleAt)>DEMO_WAIT){demoStart(); return}
   if(demo) return;
   if(cur==='title'||busy) return;
   if(cur==='vid'&&!video.paused) return;
