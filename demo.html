@@ -1037,6 +1037,9 @@ const mapB=()=>state.mapOver?OVER:NEAR;
 function mapPos(){CL.forEach(o=>{if(o.fx==null) return; if(state.mapOver){o.tx=o.fx;o.ty=o.fy}else{o.tx=o.nx;o.ty=o.ny}})}
 function mapTo(x,y,toNear){let b=null,bd=1e18; CL.forEach(o=>{const d=Math.hypot((toNear?o.fx:o.nx)-x,(toNear?o.fy:o.ny)-y); if(d<bd){bd=d;b=o}}); if(!b||b.fx==null) return [x,y];
   return toNear?[b.nx+x-b.fx,b.ny+y-b.fy]:[b.fx+x-b.nx,b.fy+y-b.ny]}
+function pullIn(x,y,w,h){let b=null,bd=1e18; CL.forEach(o=>{const d=Math.hypot(o.nx-x,o.ny-y); if(d<bd){bd=d;b=o}}); if(!b||b.nx==null) return [x,y];
+  const fit=(v,c,m)=>Math.max(c-m,Math.min(c+m,v)), box=(v,k,m)=>{const a=Math.min(...CL.map(o=>o[k]))+m, z=Math.max(...CL.map(o=>o[k]))-m; return a>z?(a+z)/2:Math.max(a,Math.min(z,v))};
+  return [fit(box(fit(x,b.nx,w*.2),'nx',w*.3),b.nx,w*.26),fit(box(fit(y,b.ny,h*.16),'ny',h*.26),b.ny,h*.22)]}
 function setOver(v){if(state.mapOver===v) return; state.mapOver=v; mapPos()}
 let DECO=[];
 function layoutClusters(){
@@ -1084,7 +1087,7 @@ const homeVB=()=>clusterMode()?OVER:(state.view==='sys'&&isPort())?SYSV:VB0;
 function goHome(){Object.assign(vbT,homeVB()); state.mapOver=clusterMode(); mapPos(); backLabel()}
 function clampMap(){if(!clusterMode()) return; ['x','y'].forEach(k=>{const O=mapB(), W=k==='x'?'w':'h', lo=O[k], hi=O[k]+O[W]-vbT[W]; vbT[k]=hi<lo?(lo+hi)/2:Math.max(lo,Math.min(hi,vbT[k]))})}
 const MAP_OUT=1.25;
-function nearAt(x,y){if(state.mapOver){[x,y]=mapTo(x,y,true); setOver(false)} const f=isPort()?Math.sqrt(.45*OVER.w/VB0.w):.8; vbT.w=VB0.w*f; vbT.h=VB0.h*f; vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); backLabel()}
+function nearAt(x,y){if(state.mapOver){[x,y]=mapTo(x,y,true); setOver(false)} const f=isPort()?Math.sqrt(.45*OVER.w/VB0.w):.8; vbT.w=VB0.w*f; vbT.h=VB0.h*f; if(isPort()) [x,y]=pullIn(x,y,vbT.w,vbT.h); vbT.x=x-vbT.w/2; vbT.y=y-vbT.h/2; clampMap(); backLabel()}
 const clusterMode=()=>state.view==='map'&&state.layout!=='ring';
 const SYS={cx:0,cy:375,starR:215,r0:400,gap:130};
 const SLOW=-.95;
