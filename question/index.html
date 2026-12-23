@@ -1292,7 +1292,29 @@ function startViz(key){
   return total*1000;
 }
 function stopViz(){if(vizRun){cancelAnimationFrame(vizRun.raf); vizRun=null} const b=document.getElementById('viz'); if(b) b.innerHTML=''}
-let voiceOn=false; const voice=document.getElementById('voice');
+let voiceOn=false;
+const SY=window.speechSynthesis&&window.SpeechSynthesisUtterance?window.speechSynthesis:null;
+const SAY=[[/Intellectual Property/g,'인텔렉추얼 프로퍼티'],[/One Source,? Multi Use/g,'원 소스 멀티 유스'],[/OSMU/g,'오에스엠유'],[/OTT/g,'오티티'],[/IP/g,'아이피'],[/○로/g,'동그라미로'],[/[·/]/g,', '],[/[“”‘’"'「」『』〈〉《》]/g,' '],[/…/g,', '],[/\s+/g,' ']];
+const koVoice=()=>{const L=SY?SY.getVoices().filter(v=>/^ko([-_]|$)/i.test(v.lang)):[], sc=v=>(/premium|enhanced|natural|neural|고급|프리미엄|향상/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/yuna|유나/i.test(v.name)?1:0); return L.sort((a,b)=>sc(b)-sc(a))[0]||null};
+if(SY){SY.getVoices(); addEventListener('pagehide',()=>SY.cancel())}
+const voice=(()=>{
+  const el=document.getElementById('voice'); let noFile=false, tts=false, key='', L=[], k=0, run=0, on=false, done=false, t0=0, tm=0;
+  const next=id=>{if(id!==run||!on) return; if(k>=L.length){on=false; done=true; return}
+    const u=new SpeechSynthesisUtterance(L[k]), v=koVoice(); u.lang='ko-KR'; if(v) u.voice=v; u.rate=1.05;
+    u.onend=()=>{if(id===run&&on){k++; next(id)}}; u.onerror=()=>{if(id===run){on=false; done=true}}; voice.u=u; SY.speak(u)};
+  const say=()=>{if(!SY||!L.length) return; run++; SY.cancel(); on=true; done=false; t0=performance.now(); const id=run; setTimeout(()=>next(id),60)};
+  const hush=()=>{run++; on=false; clearTimeout(tm); if(SY) SY.cancel()};
+  el.addEventListener('error',()=>{if(!el.getAttribute('src')) return; noFile=tts=true; if(on){on=false; say()}});
+  return {u:null,
+    load(id,text){hush(); key=id; done=false; k=0; let t=text; SAY.forEach(([a,b])=>{t=t.replace(a,b)}); L=t.split(/(?<=[.?!])\s+/).map(x=>x.trim()).filter(Boolean); tts=noFile; if(noFile) el.removeAttribute('src'); else el.src=`audio/${id}.m4a`},
+    play(){if(tts){if(!done) say(); return} on=true; t0=performance.now(); const p=el.play(); if(p&&p.catch) p.catch(()=>{})},
+    pause(){hush(); if(!tts) el.pause()},
+    restart(){k=0; done=false; if(!tts) el.currentTime=0; this.play()},
+    seek(f){if(!tts){if(el.duration) el.currentTime=f*el.duration; return} const n=L.reduce((a,x)=>a+x.length,0); let a=0, i=0; while(i<L.length-1&&a+L[i].length<=f*n) a+=L[i++].length; if(i===k&&on) return; k=i; done=false; const was=on; hush(); if(was||(voiceOn&&!paused)) tm=setTimeout(say,220)},
+    prime(){if(!SY) return; const u=new SpeechSynthesisUtterance(' '); u.volume=0; u.lang='ko-KR'; SY.speak(u)},
+    get ended(){return tts?done:el.ended},
+    get busy(){return performance.now()-t0<60000&&(tts?on:!el.paused&&!el.ended)}};
+})();
 
 let crRun=null;
 function openCredits(){if(crRun) return; const C=$('credits'), R=$('crroll'); C.hidden=false; requestAnimationFrame(()=>C.classList.add('on'));
@@ -1302,7 +1324,7 @@ function openCredits(){if(crRun) return; const C=$('credits'), R=$('crroll'); C.
 function closeCredits(){if(crRun) cancelAnimationFrame(crRun.raf); crRun=null; const C=$('credits'); C.classList.remove('on'); setTimeout(()=>{C.hidden=true},600)}
 let autoOn=false;
 function setAuto(on){autoOn=on; document.querySelectorAll('.auto').forEach(b=>{b.setAttribute('aria-pressed',on); b.querySelector('span').innerHTML=on?'<i class="lg">자동 넘기기 끄기</i><i class="sm">질문 자동<br>넘기기</i>':'<i class="lg">질문 자동 넘기기</i><i class="sm">질문 자동<br>넘기기</i>'})}
-function setVoice(on){voiceOn=on; document.querySelectorAll('.voice').forEach(b=>{b.setAttribute('aria-pressed',on); b.querySelector('span').innerHTML=on?'<i class="lg">안내 음성 끄기</i><i class="sm">안내<br>음성</i>':'<i class="lg">안내 음성 켜기</i><i class="sm">안내<br>음성</i>'}); video.muted=!on; if(cur==='vid'&&on){voice.currentTime=0; const p=voice.play(); if(p&&p.catch) p.catch(()=>{})} if(!on) voice.pause()}
+function setVoice(on){voiceOn=on; document.querySelectorAll('.voice').forEach(b=>{b.setAttribute('aria-pressed',on); b.querySelector('span').innerHTML=on?'<i class="lg">안내 음성 끄기</i><i class="sm">안내<br>음성</i>':'<i class="lg">안내 음성 켜기</i><i class="sm">안내<br>음성</i>'}); video.muted=!on; if(on){if(cur==='vid'&&!paused) voice.restart(); else voice.prime()} else voice.pause()}
 
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1384,7 +1406,7 @@ function setPaused(on){
   else {const d=now-pauseAt; waitStart+=d; if(vizRun){vizRun.t0+=d; vizRun.pa=0}
     if(timed){const left=Math.max(0,curDur-(now-waitStart)); waitT=setTimeout(()=>{if(cur==='vid') endT=setTimeout(endVideo,HOLD)},left)}
     else if(!video.ended){const p=video.play(); if(p&&p.catch) p.catch(()=>{})} else endT=setTimeout(endVideo,HOLD)
-    if(voiceOn&&!voice.ended){const q=voice.play(); if(q&&q.catch) q.catch(()=>{})}}
+    if(voiceOn&&!voice.ended) voice.play()}
 }
 function seekTo(f){
   if(cur!=='vid') return; f=Math.max(0,Math.min(.999,f)); const now=performance.now(), base=paused?pauseAt:now;
@@ -1392,7 +1414,7 @@ function seekTo(f){
   clearTimeout(endT);
   if(timed){waitStart=base-f*curDur; if(vizRun) vizRun.t0=base-f*curDur; $('bar').style.width=(f*100)+'%'; if(!paused){clearTimeout(waitT); waitT=setTimeout(()=>{if(cur==='vid') endT=setTimeout(endVideo,HOLD)},curDur*(1-f))}}
   else if(video.duration){video.currentTime=f*video.duration; $('bar').style.width=(f*100)+'%'}
-  if(voice.duration) voice.currentTime=f*voice.duration;
+  voice.seek(f);
 }
 function flat(){const a=[]; Q.forEach((c,i)=>c.items.forEach((_,j)=>a.push([i,j]))); return a}
 function navState(){const a=flat(), k=a.findIndex(([i,j])=>i===curI&&j===curJ); $('prevBtn').disabled=k<=0; $('nextBtn').disabled=k>=a.length-1}
@@ -1400,11 +1422,11 @@ function load(i,j){
   curI=i; curJ=j; paused=false; $('screen').classList.remove('paused'); clearTimeout(endT);
   item=Q[i].items[j];
   $('capCat').textContent=Q[i].name; $('capQ').textContent=item[1]; $('capA').textContent=item[2];
-  stopViz(); $('vid').classList.remove('missing','still','vizon'); $('still').src=item[3]&&!item[3].startsWith('viz:')?item[3]:''; voice.src=`audio/${item[0]}.m4a`; video.muted=!voiceOn; $('bar').style.width='0'; clearTimeout(waitT);
+  stopViz(); $('vid').classList.remove('missing','still','vizon'); $('still').src=item[3]&&!item[3].startsWith('viz:')?item[3]:''; voice.load(item[0],item[2]); video.muted=!voiceOn; $('bar').style.width='0'; clearTimeout(waitT);
   video.src=VIDEO(item[0]); navState();
 }
 function startMedia(delay){
-  setTimeout(()=>{const p=video.play(); if(p&&p.catch) p.catch(()=>{}); if(voiceOn){const q=voice.play(); if(q&&q.catch) q.catch(()=>{})}},delay);
+  setTimeout(()=>{const p=video.play(); if(p&&p.catch) p.catch(()=>{}); if(voiceOn&&cur!=='title'&&!paused) voice.play()},delay);
 }
 function play(i,j,ox,oy){load(i,j); go('vid','in',ox,oy); startMedia(reduce?300:700)}
 let swBusy=false;
@@ -1422,7 +1444,8 @@ let curDur=NOVIDEO;
 video.addEventListener('error',()=>{if(!video.getAttribute('src')) return; const vz=item&&item[3]&&item[3].startsWith('viz:'); if(vz){$('vid').classList.add('vizon'); curDur=startViz(item[3].slice(4))} else {$('vid').classList.add(item&&item[3]?'still':'missing'); curDur=item&&item[3]?txtDur():NOVIDEO} waitStart=performance.now(); clearTimeout(waitT); waitT=setTimeout(()=>{if(cur==='vid') endT=setTimeout(endVideo,HOLD)},curDur)});
 video.addEventListener('timeupdate',()=>{lastInput=performance.now(); if(video.duration) $('bar').style.width=(video.currentTime/video.duration*100)+'%'});
 video.addEventListener('ended',()=>{clearTimeout(endT); endT=setTimeout(()=>{if(cur==='vid'&&!paused) endVideo()},HOLD)});
-function endVideo(){if(cur!=='vid') return; if(demo&&!paused){demoEnd(); return} if(autoOn&&!paused&&Q[curI]&&curJ<Q[curI].items.length-1){clearTimeout(waitT); clearTimeout(endT); step(1); return} clearTimeout(waitT); clearTimeout(endT); paused=false; $('screen').classList.remove('paused'); video.pause(); voice.pause(); go('index','out'); setTimeout(stopViz,700)}
+function endVideo(x){x=x===true; if(cur!=='vid') return; if(!x&&voiceOn&&!paused&&voice.busy){clearTimeout(endT); endT=setTimeout(endVideo,300); return} if(!x&&demo&&!paused){demoEnd(); return} if(!x&&autoOn&&!paused&&Q[curI]&&curJ<Q[curI].items.length-1){clearTimeout(waitT); clearTimeout(endT); step(1); return} clearTimeout(waitT); clearTimeout(endT); paused=false; $('screen').classList.remove('paused'); video.pause(); voice.pause(); go('index','out'); setTimeout(stopViz,700)}
+if(!SY) document.querySelectorAll('.voice').forEach(b=>{b.hidden=true;b.style.display='none'});
 openSec(0); document.fonts.ready.then(fitCols);
 
 addEventListener('click',e=>{
@@ -1436,7 +1459,7 @@ addEventListener('click',e=>{
   if(t.closest('.auto')){setAuto(!autoOn);return}
   if(t.closest('#crBtn')){openCredits();return}
   if(t.closest('.qrb')) return;
-  if(t.closest('#closeBtn')&&cur==='vid'){setTimeout(endVideo,200);return}
+  if(t.closest('#closeBtn')&&cur==='vid'){setTimeout(()=>endVideo(true),200);return}
   if(t.closest('#prevBtn')){step(-1);return}
   if(t.closest('#nextBtn')){step(1);return}
   const b=t.closest('.back[data-to]'); if(b){setTimeout(()=>go(b.dataset.to,'out'),200);return}
@@ -1486,6 +1509,7 @@ setInterval(()=>{
   if(cur==='title'&&!demo&&!busy&&$('credits').hidden&&now-Math.max(lastInput,titleAt)>DEMO_WAIT){demoStart(); return}
   if(demo) return;
   if(cur==='title'||busy) return;
+  if(voice.busy) lastInput=now;
   if(cur==='vid'&&!video.paused) return;
   if(now-lastInput>IDLE){paused=false; $('screen').classList.remove('paused'); clearTimeout(endT); video.pause(); voice.pause(); clearTimeout(waitT); stopViz(); setVoice(false); go('title','out')}
 },250);
