@@ -1300,7 +1300,7 @@ if(SY){SY.getVoices(); addEventListener('pagehide',()=>SY.cancel())}
 const voice=(()=>{
   const el=document.getElementById('voice'); let noFile=false, tts=false, key='', L=[], k=0, run=0, on=false, done=false, t0=0, tm=0;
   const next=id=>{if(id!==run||!on) return; if(k>=L.length){on=false; done=true; return}
-    const u=new SpeechSynthesisUtterance(L[k]), v=koVoice(); u.lang='ko-KR'; if(v) u.voice=v; u.rate=1.05;
+    const u=new SpeechSynthesisUtterance(L[k]), v=koVoice(); u.lang='ko-KR'; if(v) u.voice=v; const ask=/\?$/.test(L[k]); u.rate=ask?1:1.05; u.pitch=ask?1.25:1;
     u.onend=()=>{if(id===run&&on){k++; next(id)}}; u.onerror=()=>{if(id===run){on=false; done=true}}; voice.u=u; SY.speak(u)};
   const say=()=>{if(!SY||!L.length) return; run++; SY.cancel(); on=true; done=false; t0=performance.now(); const id=run; setTimeout(()=>next(id),60)};
   const hush=()=>{run++; on=false; clearTimeout(tm); if(SY) SY.cancel()};
